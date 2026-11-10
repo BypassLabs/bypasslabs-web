@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 16,
+    etiqueta: 'SOCKETS DE RED LOCAL',
+    titulo: 'Escucha Interna',
+    subtitulo: 'Interactúa con demonios de red que escuchan exclusivamente en la interfaz de bucle local (loopback).',
+    ticket: '[TICKET #VTX-4575 // TRANSMISIÓN TCP]',
+    severidad: 'ALTA',
+    hashObjetivo: '457b6b87087f4c46670cb444783b2acc654ee8d86eff7628ac795a86c9700cf3',
+    herramientas: ['nc', 'ss', 'netstat', 'telnet'],
+    enlaces: [
+        {
+            texto: '"como enviar texto a un puerto abierto en localhost usando netcat nc"',
+            url: 'https://www.google.com/search?q=como+enviar+texto+a+un+puerto+abierto+en+localhost+usando+netcat+nc'
+        },
+        {
+            texto: '"ver que puertos estan escuchando en localhost linux comando ss"',
+            url: 'https://www.google.com/search?q=ver+que+puertos+estan+escuchando+en+localhost+linux+comando+ss'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Existe un servicio automatizado corriendo internamente en el puerto TCP <code class="codigo-linea">30000</code> de la máquina local. El demonio espera recibir la contraseña actual de tu nivel y, si es válida, devuelve la llave del siguiente nodo.
+    </span>
+    <span slot="objetivo">
+        Conéctate como <code class="codigo-linea">genesis16</code>, abre una conexión de socket TCP cruda hacia el puerto interno en <code class="codigo-linea">127.0.0.1</code> y transmite tu credencial actual para recibir el hash.
+    </span>
+</ChallengeLayout>

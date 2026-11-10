@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 18,
+    etiqueta: 'RECONOCIMIENTO DE RED',
+    titulo: 'Escaneo de Puertos',
+    subtitulo: 'Descubre servicios ocultos en rangos de puertos altos e identifica aquellos que hablan TLS.',
+    ticket: '[TICKET #VTX-4655 // ENUMERACIÓN DE SERVICIOS]',
+    severidad: 'ALTA',
+    hashObjetivo: '09cb7278cbda946ccf1b942a11b0d8451361b0ed044f1055f31064db8ae591db',
+    herramientas: ['nmap', 'ss', 'openssl', 'nc'],
+    enlaces: [
+        {
+            texto: '"escanear un rango especifico de puertos en linux con nmap -p"',
+            url: 'https://www.google.com/search?q=escanear+un+rango+especifico+de+puertos+en+linux+con+nmap+-p'
+        },
+        {
+            texto: '"detectar versiones de servicios y ssl en puertos abiertos con nmap -sV"',
+            url: 'https://www.google.com/search?q=detectar+versiones+de+servicios+y+ssl+en+puertos+abiertos+con+nmap+-sV'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El demonio de validación ha sido ocultado en un puerto desconocido dentro del rango <code class="codigo-linea">31000</code> al <code class="codigo-linea">32000</code>. Hay varios puertos señuelo abiertos que simplemente devuelven lo que escribes, pero solo uno opera sobre SSL/TLS y entrega la credencial real.
+    </span>
+    <span slot="objetivo">
+        Conéctate como <code class="codigo-linea">genesis18</code>, escanea el rango de puertos indicado en <code class="codigo-linea">localhost</code>, identifica cuál requiere TLS y envíale tu contraseña actual para obtener el acceso.
+    </span>
+</ChallengeLayout>

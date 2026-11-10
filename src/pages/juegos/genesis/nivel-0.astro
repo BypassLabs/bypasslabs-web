@@ -1,0 +1,483 @@
+---
+import GameLayout from '../../../layouts/GameLayout.astro';
+---
+
+<GameLayout title="BypassLabs: Génesis - Nivel 00" gameName="Génesis" activeLevel={0}>
+    <header class="encabezado-nivel">
+        <span class="etiqueta-nivel">NIVEL 00 // RECONOCIMIENTO INICIAL</span>
+        <h1>Toma de Contacto</h1>
+        <p class="subtitulo">Establece tu primera conexión remota por SSH e inspecciona el sistema de archivos básico de una terminal UNIX.</p>
+    </header>
+
+    <section class="ticket-incidente">
+        <div class="ticket-cabecera">
+            <span class="ticket-id">[TICKET #VTX-4092 // ACCESO INICIAL]</span>
+            <span class="ticket-severidad">SEVERIDAD: BAJA</span>
+        </div>
+        <div class="ticket-cuerpo">
+            <p>
+                <strong>Contexto del Incidente:</strong> Se ha habilitado un nodo de acceso temporal en los servidores de Vórtex Corp para iniciar la auditoría. Un operador dejó olvidada la credencial de salto en una nota de texto plano dentro de su directorio personal antes de cerrar su sesión.
+            </p>
+            <p>
+                <strong>Objetivo Operativo:</strong> Establece conexión con el servidor mediante SSH. Una vez dentro de la consola, enumera los archivos alojados en tu directorio actual y vuelca en pantalla el contenido del documento encontrado para extraer el primer hash.
+            </p>
+        </div>
+    </section>
+
+    <section class="caja-inteligencia">
+        <div class="fila-inteligencia">
+            <span class="etiqueta-inteligencia">HERRAMIENTAS SUGERIDAS:</span>
+            <div class="herramientas-lista">
+                <code class="codigo-linea">ssh</code>
+                <code class="codigo-linea">ls</code>
+                <code class="codigo-linea">cat</code>
+                <code class="codigo-linea">pwd</code>
+            </div>
+        </div>
+        <div class="fila-inteligencia">
+            <span class="etiqueta-inteligencia">INVESTIGACIÓN RECOMENDADA:</span>
+            <ul class="enlaces-inteligencia">
+                <li><a href="https://www.google.com/search?q=como+listar+archivos+en+linux+terminal" target="_blank" rel="noopener noreferrer">"como listar archivos en linux terminal"</a></li>
+                <li><a href="https://www.google.com/search?q=como+leer+el+contenido+de+un+archivo+de+texto+en+linux" target="_blank" rel="noopener noreferrer">"como leer el contenido de un archivo de texto en linux"</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="caja-conexion">
+        <h3>Terminal de Acceso SSH</h3>
+        <div class="barra-ssh">
+            <code>ssh genesis0@genesis.bypasslabs.org -p 2220</code>
+            <button type="button" class="boton-copiar-ssh" id="boton-copiar-ssh" data-cmd="ssh genesis0@genesis.bypasslabs.org -p 2220">COPIAR</button>
+        </div>
+        <div class="cuadricula-credenciales">
+            <div class="item-credencial">
+                <span class="etiqueta-credencial">USUARIO</span>
+                <code class="codigo-linea">genesis0</code>
+            </div>
+            <div class="item-credencial">
+                <div class="cabecera-credencial">
+                    <span class="etiqueta-credencial">CONTRASEÑA SSH (INICIAL)</span>
+                    <button type="button" class="boton-copiar-mini" id="boton-copiar-clave">COPIAR</button>
+                </div>
+                <code class="codigo-linea" id="mostrar-bandera-anterior">genesis0</code>
+            </div>
+        </div>
+    </section>
+
+    <section class="envio-bandera">
+        <h3>Capturar Bandera de Nivel</h3>
+        <div class="grupo-entrada" id="caja-bandera">
+            <span class="prefijo">bypass{"{"}</span>
+            <input
+                type="text"
+                id="entrada-bandera"
+                maxlength="32"
+                placeholder="ingresar_hash_de_32_caracteres"
+                spellcheck="false"
+                autocomplete="off"
+            />
+            <span class="sufijo">{"}"}</span>
+            <button type="button" id="boton-verificar" class="boton-enviar">Verificar</button>
+        </div>
+        <div class="fila-respuesta">
+            <p id="mensaje-respuesta" class="mensaje-respuesta"></p>
+            <a href="/juegos/genesis/nivel-1" id="boton-siguiente-nivel" class="boton-siguiente oculto" data-astro-reload>Ir al Nivel 01 →</a>
+        </div>
+    </section>
+</GameLayout>
+
+<script is:inline>
+    (function () {
+        const NUMERO_NIVEL = 0;
+        const LLAVE_DESBLOQUEO = 'bypasslabs_genesis_unlocked';
+        const LLAVE_SIGUIENTE_BOVEDA = 'bypasslabs_key_0';
+        const HASH_OBJETIVO = 'f7efcd73d4587cc6fb2e39b74057993b41a33df749074436e7ccfd6a2f57ca88';
+
+        const entrada = document.getElementById('entrada-bandera');
+        const botonVerificar = document.getElementById('boton-verificar');
+        const respuesta = document.getElementById('mensaje-respuesta');
+        const cajaBandera = document.getElementById('caja-bandera');
+        const botonSiguiente = document.getElementById('boton-siguiente-nivel');
+        const botonCopiarSsh = document.getElementById('boton-copiar-ssh');
+        const botonCopiarClave = document.getElementById('boton-copiar-clave');
+
+        async function calcularSHA256(texto) {
+            const datos = new TextEncoder().encode(texto);
+            const bufferHash = await crypto.subtle.digest('SHA-256', datos);
+            const arregloHash = Array.from(new Uint8Array(bufferHash));
+            return arregloHash.map(function (b) {
+                return b.toString(16).padStart(2, '0');
+            }).join('');
+        }
+
+        if (botonCopiarClave) {
+            botonCopiarClave.addEventListener('click', function () {
+                navigator.clipboard.writeText('genesis0').then(function () {
+                    botonCopiarClave.textContent = '✓';
+                    setTimeout(function () {
+                        botonCopiarClave.textContent = 'COPIAR';
+                    }, 1200);
+                });
+            });
+        }
+
+        if (botonCopiarSsh) {
+            botonCopiarSsh.addEventListener('click', function () {
+                const comando = botonCopiarSsh.getAttribute('data-cmd');
+                if (!comando) return;
+                navigator.clipboard.writeText(comando).then(function () {
+                    botonCopiarSsh.textContent = '✓ COPIADO';
+                    setTimeout(function () {
+                        botonCopiarSsh.textContent = 'COPIAR';
+                    }, 1200);
+                });
+            });
+        }
+
+        function desbloquearSiguienteNivel(banderaCapturada) {
+            localStorage.setItem(LLAVE_SIGUIENTE_BOVEDA, banderaCapturada);
+            const desbloqueadoActual = parseInt(localStorage.getItem(LLAVE_DESBLOQUEO) || '0', 10);
+            if (desbloqueadoActual < NUMERO_NIVEL + 1) {
+                localStorage.setItem(LLAVE_DESBLOQUEO, String(NUMERO_NIVEL + 1));
+            }
+            window.dispatchEvent(new Event('bypasslabs:level-unlocked'));
+        }
+
+        const yaDesbloqueado = parseInt(localStorage.getItem(LLAVE_DESBLOQUEO) || '0', 10) > NUMERO_NIVEL;
+        if (yaDesbloqueado && respuesta && cajaBandera && botonSiguiente) {
+            respuesta.textContent = '[+] Nivel superado previamente. El Nivel 01 se encuentra desbloqueado.';
+            respuesta.style.color = 'var(--acento-terminal)';
+            cajaBandera.style.borderColor = 'var(--acento-terminal)';
+            botonSiguiente.classList.remove('oculto');
+        }
+
+        if (botonVerificar && entrada && respuesta && cajaBandera && botonSiguiente) {
+            botonVerificar.addEventListener('click', async function () {
+                const intentoUsuario = entrada.value.trim().toLowerCase();
+
+                if (intentoUsuario.length !== 32) {
+                    respuesta.textContent = '[-] Longitud inválida: el hash debe tener exactamente 32 caracteres.';
+                    respuesta.style.color = '#ffbd2e';
+                    cajaBandera.style.borderColor = '#ffbd2e';
+                    return;
+                }
+
+                const hashIntento = await calcularSHA256('bypass{' + intentoUsuario + '}');
+
+                if (hashIntento === HASH_OBJETIVO) {
+                    desbloquearSiguienteNivel(intentoUsuario);
+                    respuesta.textContent = '[+] Firma SHA-256 verificada. Acceso al Nivel 01 desbloqueado.';
+                    respuesta.style.color = 'var(--acento-terminal)';
+                    cajaBandera.style.borderColor = 'var(--acento-terminal)';
+                    botonSiguiente.classList.remove('oculto');
+                } else {
+                    respuesta.textContent = '[-] Hash incorrecto. Revisa las herramientas sugeridas e inspecciona tu directorio.';
+                    respuesta.style.color = '#ff5f56';
+                    cajaBandera.style.borderColor = '#ff5f56';
+                }
+            });
+
+            entrada.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    botonVerificar.click();
+                }
+            });
+        }
+    })();
+</script>
+
+<style>
+    .encabezado-nivel {
+        margin-bottom: 28px;
+    }
+    .etiqueta-nivel {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        color: var(--texto-atenuado);
+        margin-bottom: 6px;
+    }
+    h1 {
+        font-size: 2rem;
+        color: var(--texto-principal);
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+    }
+    .subtitulo {
+        color: var(--texto-secundario);
+        font-size: 0.98rem;
+    }
+    .ticket-incidente {
+        background: #0a0a0a;
+        border: 1px solid var(--borde-enfocado);
+        border-left: 4px solid var(--acento-terminal);
+        border-radius: 6px;
+        padding: 22px;
+        margin-bottom: 24px;
+    }
+    .ticket-cabecera {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px dashed var(--borde-sutil);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
+    }
+    .ticket-id {
+        color: var(--acento-resaltado);
+        font-weight: 700;
+    }
+    .ticket-severidad {
+        color: var(--acento-terminal);
+        background: rgba(0, 255, 102, 0.1);
+        border: 1px solid rgba(0, 255, 102, 0.3);
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 0.72rem;
+    }
+    .ticket-cuerpo {
+        color: var(--texto-secundario);
+        line-height: 1.65;
+        font-size: 0.94rem;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .ticket-cuerpo strong {
+        color: var(--texto-principal);
+    }
+    .caja-inteligencia {
+        background: #0d0d0d;
+        border: 1px solid var(--borde-sutil);
+        border-radius: 6px;
+        padding: 18px 22px;
+        margin-bottom: 36px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.85rem;
+    }
+    .fila-inteligencia {
+        margin-bottom: 16px;
+    }
+    .fila-inteligencia:last-child {
+        margin-bottom: 0;
+    }
+    .etiqueta-inteligencia {
+        color: var(--texto-atenuado);
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+    }
+    .herramientas-lista {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .enlaces-inteligencia {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        color: var(--texto-secundario);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .enlaces-inteligencia li::before {
+        content: "- ";
+        color: var(--acento-terminal);
+        margin-right: 4px;
+    }
+    .enlaces-inteligencia a {
+        color: var(--acento-resaltado);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+    .enlaces-inteligencia a:hover {
+        color: var(--acento-terminal);
+        text-decoration: underline;
+    }
+    .codigo-linea {
+        background: #1a1a1a;
+        color: var(--acento-terminal);
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
+        word-break: break-all;
+        border: 1px solid var(--borde-enfocado);
+    }
+    .caja-conexion {
+        margin-bottom: 36px;
+    }
+    h3 {
+        font-size: 0.92rem;
+        color: var(--texto-principal);
+        margin-bottom: 12px;
+        font-family: 'JetBrains Mono', monospace;
+    }
+    .barra-ssh {
+        background: #050505;
+        border: 1px solid var(--borde-enfocado);
+        padding: 12px 16px;
+        border-radius: 6px;
+        font-family: 'JetBrains Mono', monospace;
+        color: var(--acento-terminal);
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+    .boton-copiar-ssh {
+        background: var(--fondo-superficie);
+        border: 1px solid var(--borde-enfocado);
+        color: var(--texto-secundario);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        padding: 6px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .boton-copiar-ssh:hover {
+        border-color: var(--acento-terminal);
+        color: var(--acento-terminal);
+    }
+    .cuadricula-credenciales {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+    }
+    .item-credencial {
+        background: var(--fondo-superficie);
+        border: 1px solid var(--borde-sutil);
+        border-radius: 6px;
+        padding: 10px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .cabecera-credencial {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .etiqueta-credencial {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        color: var(--texto-atenuado);
+    }
+    .boton-copiar-mini {
+        background: transparent;
+        border: 1px solid var(--borde-enfocado);
+        color: var(--texto-secundario);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.62rem;
+        padding: 2px 6px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    .boton-copiar-mini:hover {
+        border-color: var(--acento-terminal);
+        color: var(--acento-terminal);
+    }
+    .envio-bandera {
+        border-top: 1px solid var(--borde-sutil);
+        padding-top: 28px;
+    }
+    .grupo-entrada {
+        display: flex;
+        align-items: center;
+        background: #0a0a0a;
+        border: 1px solid var(--borde-enfocado);
+        border-radius: 6px;
+        padding: 8px 14px;
+        font-family: 'JetBrains Mono', monospace;
+        transition: border-color 0.2s ease;
+    }
+    .grupo-entrada:focus-within {
+        border-color: var(--acento-terminal);
+    }
+    .prefijo,
+    .sufijo {
+        color: var(--texto-atenuado);
+        font-size: 0.95rem;
+    }
+    input {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: none;
+        color: var(--acento-resaltado);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.95rem;
+        padding: 0 8px;
+        outline: none;
+    }
+    input::placeholder {
+        color: #444444;
+    }
+    .boton-enviar {
+        background: var(--fondo-superficie-elevada);
+        color: var(--texto-principal);
+        border: 1px solid var(--borde-enfocado);
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .boton-enviar:hover {
+        background: rgba(0, 255, 102, 0.1);
+        border-color: var(--acento-terminal);
+        color: var(--acento-terminal);
+    }
+    .fila-respuesta {
+        margin-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        min-height: 28px;
+    }
+    .mensaje-respuesta {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
+    }
+    .boton-siguiente {
+        text-decoration: none;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        font-weight: 700;
+        background: var(--acento-terminal);
+        color: var(--fondo-puro);
+        padding: 8px 14px;
+        border-radius: 4px;
+        transition: box-shadow 0.2s ease;
+    }
+    .boton-siguiente:hover {
+        box-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
+    }
+    .oculto {
+        display: none;
+    }
+    @media (max-width: 600px) {
+        .barra-ssh {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .grupo-entrada {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .boton-enviar {
+            width: 100%;
+        }
+    }
+</style>

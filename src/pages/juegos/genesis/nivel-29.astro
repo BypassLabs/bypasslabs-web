@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 29,
+    etiqueta: 'SECUESTRO DE RUTA (PATH HIJACKING)',
+    titulo: 'Suplantación de Binarios',
+    subtitulo: 'Manipula la variable de entorno $PATH para engañar a un binario privilegiado y ejecutar tus propios comandos.',
+    ticket: '[TICKET #VTX-5055 // INYECCIÓN DE ENTORNO]',
+    severidad: 'CRÍTICA',
+    hashObjetivo: '67f606186beb98dbbbc0da782a05e14ef39d6336c5ce229341b7f1a71772276f',
+    herramientas: ['export', 'env', 'ln', 'chmod', 'cat'],
+    enlaces: [
+        {
+            texto: '"que es path hijacking en linux y como explotarlo en binarios SUID"',
+            url: 'https://www.google.com/search?q=que+es+path+hijacking+en+linux+y+como+explotarlo+en+binarios+SUID'
+        },
+        {
+            texto: '"como modificar la variable de entorno PATH en linux con export"',
+            url: 'https://www.google.com/search?q=como+modificar+la+variable+de+entorno+PATH+en+linux+con+export'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Existe un binario con permisos SUID que invoca internamente una utilidad del sistema (como <code class="codigo-linea">ls</code> o <code class="codigo-linea">hostname</code>) sin especificar su ruta absoluta (<code class="codigo-linea">/bin/...</code>), confiando ciegamente en la variable de entorno <code class="codigo-linea">$PATH</code> del usuario.
+    </span>
+    <span slot="objetivo">
+        Conéctate como <code class="codigo-linea">genesis29</code>, identifica qué comando externo llama el binario SUID, crea un script falso con ese mismo nombre en <code class="codigo-linea">/tmp</code>, antepón tu carpeta temporal a la variable <code class="codigo-linea">$PATH</code> y ejecuta el binario para capturar la llave final.
+    </span>
+</ChallengeLayout>

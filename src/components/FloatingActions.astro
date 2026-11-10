@@ -1,0 +1,83 @@
+---
+---
+<div class="contenedor-flotante">
+    <a href="/soporte" class="btn-flotante btn-neon" aria-label="Soporte" title="Soporte">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="18" height="18" fill="currentColor">
+            <path d="M440-120v-80h320v-284q0-117-81.5-198.5T480-764q-117 0-198.5 81.5T200-484v244h-40q-33 0-56.5-23.5T80-320v-80q0-21 10.5-39.5T120-469l3-53q8-68 39.5-126t79-101q47.5-43 109-67T480-840q68 0 129 24t109 66.5Q766-707 797-649t40 126l3 52q19 9 29.5 27t10.5 38v92q0 20-10.5 38T840-249v49q0 33-23.5 56.5T760-120H440ZM331.5-411.5Q320-423 320-440t11.5-28.5Q343-480 360-480t28.5 11.5Q400-457 400-440t-11.5 28.5Q377-400 360-400t-28.5-11.5Zm240 0Q560-423 560-440t11.5-28.5Q583-480 600-480t28.5 11.5Q640-457 640-440t-11.5 28.5Q617-400 600-400t-28.5-11.5ZM241-462q-7-106 64-182t177-76q89 0 156.5 56.5T720-519q-91-1-167.5-49T435-698q-16 80-67.5 142.5T241-462Z"/>
+        </svg>
+        <span class="texto-accion">Soporte</span>
+    </a>
+    <a href="https://ko-fi.com/bypasslabs" target="_blank" rel="noopener noreferrer" class="btn-flotante btn-neon" aria-label="Donaciones" title="Donaciones">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.11c-.473 0-.867.379-.953.844l-1.3 8.201a.64.64 0 0 1-.63.541zM20.657 7.649a5.21 5.21 0 0 0-.256-1.077c.361.643.528 1.411.453 2.378-.984 5.05-4.349 6.797-8.648 6.797h-2.11c-.473 0-.867.379-.952.844l-1.3 8.201a.64.64 0 0 1-.631.541h4.606c.524 0 .973-.382 1.055-.9l.865-5.467c.086-.465.48-.844.953-.844h1.002c4.298 0 7.664-1.747 8.647-6.797.164-.844.204-1.637.073-2.366-.464-.693-1.122-1.12-1.757-1.31z"/>
+        </svg>
+        <span class="texto-accion">Donaciones</span>
+    </a>
+</div>
+
+<style>
+    .contenedor-flotante {
+        position: fixed;
+        top: 84px;
+        right: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        z-index: 90;
+    }
+    .btn-flotante {
+        width: auto;
+        height: auto;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        white-space: nowrap;
+    }
+    .btn-neon {
+        background: rgba(0, 255, 102, 0.04);
+        color: var(--acento-terminal);
+        border: 1px solid rgba(0, 255, 102, 0.25);
+    }
+    .btn-neon:hover {
+        background: rgba(0, 255, 102, 0.12);
+        border-color: var(--acento-terminal);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 255, 102, 0.25);
+    }
+    .texto-accion {
+        display: inline-block;
+    }
+    :global(body:has(#espacio-juego:not(.colapsado))) .btn-flotante {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+    }
+    :global(body:has(#espacio-juego:not(.colapsado))) .texto-accion {
+        display: none;
+    }
+    @media (max-width: 768px) {
+        .contenedor-flotante {
+            top: 158px;
+            right: 16px;
+            flex-direction: row;
+            gap: 8px;
+        }
+        .btn-flotante {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+        }
+        .texto-accion {
+            display: none;
+        }
+    }
+</style>

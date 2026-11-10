@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 9,
+    etiqueta: 'EXPRESIONES REGULARES',
+    titulo: 'Minería de Logs',
+    subtitulo: 'Filtra patrones de texto específicos dentro de archivos de registro con miles de líneas.',
+    ticket: '[TICKET #VTX-4302 // EXTRACCIÓN EN LOGS]',
+    severidad: 'MEDIA',
+    hashObjetivo: '649f15bc6063ebcce97909367bd383732e05528d11c7bfd579dab165ab59460c',
+    herramientas: ['grep', 'cat', 'wc', 'less'],
+    enlaces: [
+        {
+            texto: '"como buscar una palabra dentro de un archivo de texto en linux grep"',
+            url: 'https://www.google.com/search?q=como+buscar+una+palabra+dentro+de+un+archivo+de+texto+en+linux+grep'
+        },
+        {
+            texto: '"filtrar lineas de texto usando expresiones regulares basicas en linux"',
+            url: 'https://www.google.com/search?q=filtrar+lineas+de+texto+usando+expresiones+regulares+basicas+en+linux'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Un volcado de memoria de autenticación generó un archivo de registro masivo repleto de entradas basura. Sabemos que la credencial válida fue registrada inmediatamente al lado de la palabra clave <code class="codigo-linea">millonésimo</code> (o el marcador de auditoría interno).
+    </span>
+    <span slot="objetivo">
+        Conéctate como <code class="codigo-linea">genesis9</code>, inspecciona el archivo de datos masivos sin intentar leerlo manualmente línea por línea y filtra la coincidencia exacta para obtener el hash.
+    </span>
+</ChallengeLayout>

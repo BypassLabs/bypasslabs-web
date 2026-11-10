@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 10,
+    etiqueta: 'TUBERÍAS Y ORDENAMIENTO',
+    titulo: 'Anomalía Estadística',
+    subtitulo: 'Encadena comandos mediante tuberías (pipes) para ordenar flujos de texto y aislar registros únicos.',
+    ticket: '[TICKET #VTX-4340 // DEDUPLICACIÓN DE DATOS]',
+    severidad: 'MEDIA',
+    hashObjetivo: '1e708ef11fc159dd2d1058cd11566a9b5bd8d6795f31c4fc6bc6afd29f868d24',
+    herramientas: ['sort', 'uniq', 'cat'],
+    enlaces: [
+        {
+            texto: '"como encontrar la unica linea que no se repite en un archivo linux sort uniq"',
+            url: 'https://www.google.com/search?q=como+encontrar+la+unica+linea+que+no+se+repite+en+un+archivo+linux+sort+uniq'
+        },
+        {
+            texto: '"como funcionan las tuberias o pipes | en la terminal de linux"',
+            url: 'https://www.google.com/search?q=como+funcionan+las+tuberias+o+pipes+%7C+en+la+terminal+de+linux'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Para camuflar la llave de acceso, un script automatizado generó un archivo con cientos de hashes falsos repetidos múltiples veces en orden aleatorio. Solo existe una línea en todo el documento que aparece una única vez.
+    </span>
+    <span slot="objetivo">
+        Ingresa como <code class="codigo-linea">genesis10</code>, ordena alfabéticamente las líneas del registro utilizando tuberías de sistema y filtra el único valor que no posee duplicados.
+    </span>
+</ChallengeLayout>

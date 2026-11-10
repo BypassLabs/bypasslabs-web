@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 26,
+    etiqueta: 'ESCAPE DE ENTORNOS RESTRINGIDOS',
+    titulo: 'Fuga del Paginador',
+    subtitulo: 'Escapa de consolas limitadas aprovechando las funciones de invocación de editores en visores de texto.',
+    ticket: '[TICKET #VTX-4945 // ESCAPE DE SHELL]',
+    severidad: 'CRÍTICA',
+    hashObjetivo: 'a284f288d48991ae7639f298a0bf64cace1d797bd86b59f8ead5e40cb4730423',
+    herramientas: ['more', 'vi', 'ssh', 'sh'],
+    enlaces: [
+        {
+            texto: '"como escapar del comando more en linux reduciendo el tamaño de la terminal"',
+            url: 'https://www.google.com/search?q=como+escapar+del+comando+more+en+linux+reduciendo+el+tama%C3%B1o+de+la+terminal'
+        },
+        {
+            texto: '"abrir una shell desde el editor vi usando :set shell y :shell"',
+            url: 'https://www.google.com/search?q=abrir+una+shell+desde+el+editor+vi+usando+:set+shell+y+:shell'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        La shell por defecto del usuario <code class="codigo-linea">genesis26</code> no es Bash, sino un script que ejecuta el paginador <code class="codigo-linea">more</code> sobre un banner de texto pequeño y luego cierra la sesión inmediatamente.
+    </span>
+    <span slot="objetivo">
+        Achica la altura de la ventana de tu terminal antes de conectarte por SSH para forzar que <code class="codigo-linea">more</code> pause la pantalla al no caber el texto. Desde esa pausa, invoca el editor integrado <code class="codigo-linea">vi</code> y escapa hacia una consola <code class="codigo-linea">/bin/sh</code> funcional.
+    </span>
+</ChallengeLayout>

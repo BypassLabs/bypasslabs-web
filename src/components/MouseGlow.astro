@@ -1,0 +1,39 @@
+<div id="mouse-glow"></div>
+
+<style is:global>
+    #mouse-glow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 600px; 
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 255, 102, 0.06) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+</style>
+
+<script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+        const glow = document.getElementById('mouse-glow');
+        
+        if (glow) {
+            window.addEventListener('mousemove', (e) => {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+                
+                if (glow.style.opacity === '0' || glow.style.opacity === '') {
+                    glow.style.opacity = '1';
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                glow.style.opacity = '0';
+            });
+        }
+    });
+</script>

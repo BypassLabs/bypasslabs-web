@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 27,
+    etiqueta: 'FORENSE EN REPOSITORIOS I',
+    titulo: 'Memoria Histórica',
+    subtitulo: 'Inspecciona el historial de confirmaciones (commits) de Git para recuperar credenciales borradas.',
+    ticket: '[TICKET #VTX-4980 // FUGA EN HISTORIAL GIT]',
+    severidad: 'ALTA',
+    hashObjetivo: '4378e7b8814cbce67cd659d60fe8c4dc16aaea223b063d4f3308e55bb9e98242',
+    herramientas: ['git', 'cat', 'ls'],
+    enlaces: [
+        {
+            texto: '"como ver el historial de commits y cambios borrados en git log -p"',
+            url: 'https://www.google.com/search?q=como+ver+el+historial+de+commits+y+cambios+borrados+en+git+log+-p'
+        },
+        {
+            texto: '"ver el contenido de un commit antiguo en git usando git show"',
+            url: 'https://www.google.com/search?q=ver+el+contenido+de+un+commit+antiguo+en+git+usando+git+show'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Un desarrollador subió por accidente la contraseña de producción a un repositorio local de Git. Aunque realizó un nuevo commit borrando la línea comprometida segundos después, el registro histórico permanece intacto en la base de objetos.
+    </span>
+    <span slot="objetivo">
+        Conéctate como <code class="codigo-linea">genesis27</code>, entra en el directorio del repositorio local, audita el registro de cambios pasados y extrae la credencial eliminada.
+    </span>
+</ChallengeLayout>

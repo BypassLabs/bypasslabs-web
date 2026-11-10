@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 3,
+    etiqueta: 'ESCAPADO DE CARACTERES',
+    titulo: 'Espacios en Blanco',
+    subtitulo: 'Maneja nombres de archivos con espacios y caracteres especiales que rompen los argumentos de la consola.',
+    ticket: '[TICKET #VTX-4129 // SINTAXIS DE ARGUMENTOS]',
+    severidad: 'BAJA',
+    hashObjetivo: '7cf3a87d61b4f5a3fcf5c0ccb433cfdef88cb71a41492065610f0f6118ef2c77',
+    herramientas: ['ls', 'cat'],
+    enlaces: [
+        {
+            texto: '"como abrir un archivo con espacios en el nombre en linux"',
+            url: 'https://www.google.com/search?q=como+abrir+un+archivo+con+espacios+en+el+nombre+en+linux'
+        },
+        {
+            texto: '"uso de comillas y barra invertida para escapar espacios en bash"',
+            url: 'https://www.google.com/search?q=uso+de+comillas+y+barra+invertida+para+escapar+espacios+en+bash'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El intérprete de comandos utiliza los espacios en blanco para separar distintos parámetros. En el servidor se ha detectado un documento cuyo nombre contiene múltiples espacios, provocando que los comandos de lectura fallen al interpretarlo como varios archivos separados.
+    </span>
+    <span slot="objetivo">
+        Inicia sesión como <code class="codigo-linea">genesis3</code>, identifica el archivo con espacios en su nombre dentro del directorio actual y emplea técnicas de escapado o entrecomillado para volcar su contenido.
+    </span>
+</ChallengeLayout>

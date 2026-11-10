@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 30,
+    etiqueta: 'EXPLOTACIÓN DE COMODINES',
+    titulo: 'El Origen Completado',
+    subtitulo: 'Domina la inyección de parámetros mediante expansión de comodines (Wildcard Injection) para comprometer la bóveda final.',
+    ticket: '[TICKET #VTX-5099 // COMPROMISO TOTAL]',
+    severidad: 'CRÍTICA',
+    hashObjetivo: '6a533abf6b26d7aac7492eb788b5c8736dd35909ddb8bf387a0ca78311df7b81',
+    herramientas: ['tar', 'touch', 'chmod', 'cat'],
+    enlaces: [
+        {
+            texto: '"explotacion de comodines wildcard injection en comando tar linux"',
+            url: 'https://www.google.com/search?q=explotacion+de+comodines+wildcard+injection+en+comando+tar+linux'
+        },
+        {
+            texto: '"usar checkpoint-action en tar para ejecutar comandos en linux"',
+            url: 'https://www.google.com/search?q=usar+checkpoint-action+en+tar+para+ejecutar+comandos+en+linux'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Has llegado al núcleo del módulo Génesis. Un script de respaldo automatizado ejecuta periódicamente <code class="codigo-linea">tar czf respaldo.tar.gz *</code> dentro de una carpeta compartida. Al usar el comodín asterisco (<code class="codigo-linea">*</code>), el intérprete expande los nombres de todos los archivos presentes como si fueran opciones de línea de comandos de <code class="codigo-linea">tar</code>.
+    </span>
+    <span slot="objetivo">
+        Ingresa como <code class="codigo-linea">genesis30</code>, crea archivos vacíos cuyos nombres coincidan con los parámetros de punto de control (<code class="codigo-linea">--checkpoint</code>) de <code class="codigo-linea">tar</code> para forzar que el proceso de respaldo ejecute tu propio script y extraiga la bandera maestra del módulo.
+    </span>
+</ChallengeLayout>

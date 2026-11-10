@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 24,
+    etiqueta: 'TAREAS PROGRAMADAS III',
+    titulo: 'Inyección en Cron',
+    subtitulo: 'Explota directorios de ejecución periódica con permisos de escritura para ejecutar tu propio código como otro usuario.',
+    ticket: '[TICKET #VTX-4870 // EJECUCIÓN ARBITRARIA CRON]',
+    severidad: 'CRÍTICA',
+    hashObjetivo: '978eddd7f81807701eed9abef3bffaaf0e6a5a021448029d8564177060a7a89c',
+    herramientas: ['cat', 'chmod', 'cp', 'mktemp', 'ls'],
+    enlaces: [
+        {
+            texto: '"como crear un script bash ejecutable con permisos chmod +x"',
+            url: 'https://www.google.com/search?q=como+crear+un+script+bash+ejecutable+con+permisos+chmod+%2Bx'
+        },
+        {
+            texto: '"explotar cron jobs con permisos de escritura en linux"',
+            url: 'https://www.google.com/search?q=explotar+cron+jobs+con+permisos+de+escritura+en+linux'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El demonio de tareas de <code class="codigo-linea">genesis25</code> ejecuta cada sesenta segundos absolutamente todos los scripts alojados en un directorio compartido y luego los elimina. Dicho directorio tiene permisos de escritura abiertos para tu usuario actual.
+    </span>
+    <span slot="objetivo">
+        Ingresa como <code class="codigo-linea">genesis24</code>, programa un script en Bash que copie la bandera del siguiente usuario hacia una carpeta temporal tuya, dale permisos de ejecución, colócalo en el directorio vigilado por Cron y espera un minuto a que se ejecute.
+    </span>
+</ChallengeLayout>

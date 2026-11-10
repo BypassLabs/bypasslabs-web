@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../images/logo.jpeg';
+---
+
+<header class="encabezado-cibernetico">
+    <div class="contenedor contenido-encabezado">
+        <a href="/" class="grupo-marca" aria-label="Inicio BypassLabs">
+            <Image src={logoImg} alt="BypassLabs" class="logo" width={32} height={32} loading="eager" />
+            <div class="texto-marca">
+                <span class="prompt-terminal">~/</span>bypasslabs
+            </div>
+            <span class="etiqueta-version">v0.3-beta</span>
+        </a>
+        <nav class="grupo-navegacion">
+            <ul class="enlaces-navegacion">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/reglas">Reglas</a></li>
+                <li><a href="/equipo">Equipo</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<style>
+    .encabezado-cibernetico {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        min-height: 64px;
+        background: rgba(0, 0, 0, 0.82);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--borde-sutil);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+    }
+    .contenido-encabezado {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+    .grupo-marca {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        transition: transform 0.2s ease;
+        flex-shrink: 0;
+    }
+    .grupo-marca:hover {
+        transform: translateX(2px);
+    }
+    .logo {
+        border-radius: 4px;
+        object-fit: cover;
+    }
+    .texto-marca {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--texto-principal);
+        letter-spacing: -0.5px;
+    }
+    .prompt-terminal {
+        color: var(--acento-terminal);
+    }
+    .etiqueta-version {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.65rem;
+        background: #00ff6615;
+        color: var(--acento-terminal);
+        border: 1px solid var(--acento-terminal);
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+    .grupo-navegacion {
+        display: flex;
+        align-items: center;
+    }
+    .enlaces-navegacion {
+        display: flex;
+        gap: 24px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .enlaces-navegacion a {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        color: var(--texto-secundario);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: color 0.2s ease, text-shadow 0.2s ease;
+        white-space: nowrap;
+    }
+    .enlaces-navegacion a:hover {
+        color: var(--acento-terminal);
+        text-shadow: 0 0 8px rgba(0, 255, 102, 0.3);
+    }
+    @media (max-width: 680px) {
+        .contenido-encabezado {
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+        .grupo-marca {
+            width: 100%;
+            justify-content: center;
+        }
+        .grupo-navegacion {
+            width: 100%;
+            justify-content: center;
+            border-top: 1px solid var(--borde-sutil);
+            padding-top: 8px;
+        }
+        .enlaces-navegacion {
+            width: 100%;
+            justify-content: space-around;
+            gap: 8px;
+        }
+        .enlaces-navegacion a {
+            font-size: 0.8rem;
+        }
+    }
+</style>

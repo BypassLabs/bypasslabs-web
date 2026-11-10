@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 6,
+    etiqueta: 'ENUMERACIÓN PROFUNDA',
+    titulo: 'Aguja en el Pajar',
+    subtitulo: 'Automatiza la búsqueda de archivos a través de cientos de subdirectorios anidados.',
+    ticket: '[TICKET #VTX-4201 // BÚSQUEDA EN ÁRBOL]',
+    severidad: 'MEDIA',
+    hashObjetivo: 'df5f781bbe6aabc7a562def7283805252a65148b1e0086caeb241b3fb5694ae1',
+    herramientas: ['find', 'file', 'ls', 'cat'],
+    enlaces: [
+        {
+            texto: '"como buscar archivos en subdirectorios con comando find linux"',
+            url: 'https://www.google.com/search?q=como+buscar+archivos+en+subdirectorios+con+comando+find+linux'
+        },
+        {
+            texto: '"ejecutar comando dentro de find usando parametro -exec"',
+            url: 'https://www.google.com/search?q=ejecutar+comando+dentro+de+find+usando+parametro+-exec'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El sistema de almacenamiento temporal ha generado un laberinto de carpetas y subcarpetas automáticas. Revisar cada directorio manualmente con <code class="codigo-linea">cd</code> y <code class="codigo-linea">ls</code> tomaría horas de trabajo improductivo.
+    </span>
+    <span slot="objetivo">
+        Conéctate como <code class="codigo-linea">genesis6</code> y realiza un barrido recursivo automatizado sobre todo el árbol de directorios actual hasta localizar el único archivo que contiene la credencial de acceso.
+    </span>
+</ChallengeLayout>

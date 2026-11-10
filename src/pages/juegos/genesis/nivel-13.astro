@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 13,
+    etiqueta: 'CRIPTOGRAFÍA CLÁSICA',
+    titulo: 'Rotación Alfabética',
+    subtitulo: 'Descifra textos ofuscados mediante desplazamiento simétrico de caracteres (ROT13) en consola.',
+    ticket: '[TICKET #VTX-4450 // SUSTITUCIÓN MONOALFABÉTICA]',
+    severidad: 'MEDIA',
+    hashObjetivo: 'c0814d701dd9f9e09e610f8a65d5678e8f9edaa0705d600f1c59149b76979569',
+    herramientas: ['tr', 'cat'],
+    enlaces: [
+        {
+            texto: '"como descifrar rot13 en linux usando el comando tr"',
+            url: 'https://www.google.com/search?q=como+descifrar+rot13+en+linux+usando+el+comando+tr'
+        },
+        {
+            texto: '"reemplazar rangos de letras mayusculas y minusculas con tr en bash"',
+            url: 'https://www.google.com/search?q=reemplazar+rangos+de+letras+mayusculas+y+minusculas+con+tr+en+bash'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El mensaje interceptado fue ofuscado rotando cada letra del alfabeto 13 posiciones hacia adelante (algoritmo ROT13), manteniendo intactos los números y símbolos especiales.
+    </span>
+    <span slot="objetivo">
+        Inicia sesión como <code class="codigo-linea">genesis13</code> y traduce los rangos alfabéticos del archivo en una sola tubería para restituir el texto original y capturar la bandera.
+    </span>
+</ChallengeLayout>

@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 1,
+    etiqueta: 'NAVEGACIÓN DE DIRECTORIOS',
+    titulo: 'Árbol Corporativo',
+    subtitulo: 'Aprende a desplazarte a través de estructuras de carpetas jerárquicas y rutas relativas dentro del sistema de archivos UNIX.',
+    ticket: '[TICKET #VTX-4105 // ESTRUCTURA DE ARCHIVOS]',
+    severidad: 'BAJA',
+    hashObjetivo: '20481a64a7dc641286a1213daa449f7c0b27424c280b492562005ae4da9db08d',
+    herramientas: ['pwd', 'cd', 'ls', 'cat'],
+    enlaces: [
+        {
+            texto: '"como cambiar de directorio y navegar entre carpetas en linux"',
+            url: 'https://www.google.com/search?q=como+cambiar+de+directorio+y+navegar+entre+carpetas+en+linux'
+        },
+        {
+            texto: '"diferencia entre rutas absolutas y relativas en linux"',
+            url: 'https://www.google.com/search?q=diferencia+entre+rutas+absolutas+y+relativas+en+linux'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Los administradores de Vórtex Corp crearon una estructura de múltiples carpetas anidadas para almacenar copias de seguridad operativas, asumiendo erróneamente que ocultar archivos dentro de subdirectorios profundos impide su localización durante una auditoría.
+    </span>
+    <span slot="objetivo">
+        Inicia sesión como <code class="codigo-linea">genesis1</code> utilizando la credencial capturada en el nivel anterior. Explora la jerarquía de directorios de respaldos hasta dar con el entorno de producción del año 2026 y extrae el hash alojado en su interior.
+    </span>
+</ChallengeLayout>

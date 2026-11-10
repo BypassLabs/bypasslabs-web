@@ -1,0 +1,544 @@
+---
+import GameLayout from './GameLayout.astro';
+
+const {
+    nivel,
+    etiqueta,
+    titulo,
+    subtitulo,
+    ticket,
+    severidad,
+    herramientas,
+    enlaces,
+    hashObjetivo,
+    textoClaveInicial = ''
+} = Astro.props;
+
+const numeroFormateado = String(nivel).padStart(2, '0');
+const usuario = `genesis${nivel}`;
+const comandoSsh = `ssh ${usuario}@genesis.bypasslabs.org -p 2220`;
+const llaveAnterior = nivel > 0 ? `bypasslabs_key_${nivel - 1}` : '';
+const llaveSiguiente = `bypasslabs_key_${nivel}`;
+const mensajeClaveVacia = nivel === 0
+    ? textoClaveInicial
+    : `Resuelve el Nivel ${String(nivel - 1).padStart(2, '0')} para desbloquear la credencial`;
+const esUltimoNivel = nivel === 30;
+const urlSiguiente = esUltimoNivel ? '/juegos/genesis/victoria' : `/juegos/genesis/nivel-${nivel + 1}`;
+const textoBotonSiguiente = esUltimoNivel
+    ? 'Completar Módulo →'
+    : `Ir al Nivel ${String(nivel + 1).padStart(2, '0')} →`;
+
+
+---
+
+<GameLayout title={`BypassLabs: Génesis - Nivel ${numeroFormateado}`} gameName="Génesis" activeLevel={nivel}>
+    <header class="encabezado-nivel">
+        <span class="etiqueta-nivel">NIVEL {numeroFormateado} // {etiqueta}</span>
+        <h1>{titulo}</h1>
+        <p class="subtitulo">{subtitulo}</p>
+    </header>
+
+    <section class="ticket-incidente">
+        <div class="ticket-cabecera">
+            <span class="ticket-id">{ticket}</span>
+            <span class={`ticket-severidad ${severidad === 'CRÍTICA' ? 'severidad-critica' : ''}`}>SEVERIDAD: {severidad}</span>
+        </div>
+        <div class="ticket-cuerpo">
+            <p>
+                <strong>Contexto del Incidente:</strong> <slot name="contexto" />
+            </p>
+            <p>
+                <strong>Objetivo Operativo:</strong> <slot name="objetivo" />
+            </p>
+        </div>
+    </section>
+
+    <section class="caja-inteligencia">
+        <div class="fila-inteligencia">
+            <span class="etiqueta-inteligencia">HERRAMIENTAS SUGERIDAS:</span>
+            <div class="herramientas-lista">
+                {herramientas.map((herramienta) => (
+                    <code class="codigo-linea">{herramienta}</code>
+                ))}
+            </div>
+        </div>
+        <div class="fila-inteligencia">
+            <span class="etiqueta-inteligencia">INVESTIGACIÓN RECOMENDADA:</span>
+            <ul class="enlaces-inteligencia">
+                {enlaces.map((enlace) => (
+                    <li>
+                        <a href={enlace.url} target="_blank" rel="noopener noreferrer">{enlace.texto}</a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <section class="caja-conexion">
+        <h3>Terminal de Acceso SSH</h3>
+        <div class="barra-ssh">
+            <code>{comandoSsh}</code>
+            <button type="button" class="boton-copiar-ssh" id="boton-copiar-ssh" data-cmd={comandoSsh}>COPIAR</button>
+        </div>
+        <div class="cuadricula-credenciales">
+            <div class="item-credencial">
+                <span class="etiqueta-credencial">USUARIO</span>
+                <code class="codigo-linea">{usuario}</code>
+            </div>
+            <div class="item-credencial">
+                <div class="cabecera-credencial">
+                    <span class="etiqueta-credencial">
+                        CONTRASEÑA SSH {nivel === 0 ? '(INICIAL)' : `(NIVEL ${String(nivel - 1).padStart(2, '0')})`}
+                    </span>
+                    <button type="button" class={`boton-copiar-mini ${nivel === 0 ? '' : 'oculto'}`} id="boton-copiar-clave">COPIAR</button>
+                </div>
+                <code class="codigo-linea" id="mostrar-bandera-anterior">{mensajeClaveVacia}</code>
+            </div>
+        </div>
+    </section>
+
+    <section class="envio-bandera">
+        <h3>Capturar Bandera de Nivel</h3>
+        <div class="grupo-entrada" id="caja-bandera">
+            <span class="prefijo">bypass{"{"}</span>
+            <input
+                type="text"
+                id="entrada-bandera"
+                maxlength="32"
+                placeholder="ingresar_hash_de_32_caracteres"
+                spellcheck="false"
+                autocomplete="off"
+            />
+            <span class="sufijo">{"}"}</span>
+            <button type="button" id="boton-verificar" class="boton-enviar">Verificar</button>
+        </div>
+        <div class="fila-respuesta">
+            <p id="mensaje-respuesta" class="mensaje-respuesta"></p>
+            <a href={urlSiguiente} id="boton-siguiente-nivel" class="boton-siguiente oculto" data-astro-reload>{textoBotonSiguiente}</a>
+        </div>
+    </section>
+</GameLayout>
+
+<script is:inline define:vars={{ nivel, hashObjetivo, llaveAnterior, llaveSiguiente, textoClaveInicial, esUltimoNivel }}>
+(function () {
+    const LLAVE_DESBLOQUEO = 'bypasslabs_genesis_unlocked';
+
+    const entrada = document.getElementById('entrada-bandera');
+    const botonVerificar = document.getElementById('boton-verificar');
+    const respuesta = document.getElementById('mensaje-respuesta');
+    const cajaBandera = document.getElementById('caja-bandera');
+    const botonSiguiente = document.getElementById('boton-siguiente-nivel');
+    const botonCopiarSsh = document.getElementById('boton-copiar-ssh');
+    const mostrarBanderaAnterior = document.getElementById('mostrar-bandera-anterior');
+    const botonCopiarClave = document.getElementById('boton-copiar-clave');
+
+    async function calcularSHA256(texto) {
+        const datos = new TextEncoder().encode(texto);
+        const bufferHash = await crypto.subtle.digest('SHA-256', datos);
+        const arregloHash = Array.from(new Uint8Array(bufferHash));
+        return arregloHash.map(function (b) {
+            return b.toString(16).padStart(2, '0');
+        }).join('');
+    }
+
+    if (nivel === 0) {
+        if (botonCopiarClave) {
+            botonCopiarClave.addEventListener('click', function () {
+                navigator.clipboard.writeText(textoClaveInicial).then(function () {
+                    botonCopiarClave.textContent = '✓';
+                    setTimeout(function () {
+                        botonCopiarClave.textContent = 'COPIAR';
+                    }, 1200);
+                });
+            });
+        }
+    } else if (llaveAnterior) {
+        const banderaAnteriorGuardada = localStorage.getItem(llaveAnterior);
+        if (banderaAnteriorGuardada && mostrarBanderaAnterior && botonCopiarClave) {
+            mostrarBanderaAnterior.textContent = banderaAnteriorGuardada;
+            botonCopiarClave.classList.remove('oculto');
+            botonCopiarClave.addEventListener('click', function () {
+                navigator.clipboard.writeText(banderaAnteriorGuardada).then(function () {
+                    botonCopiarClave.textContent = '✓';
+                    setTimeout(function () {
+                        botonCopiarClave.textContent = 'COPIAR';
+                    }, 1200);
+                });
+            });
+        }
+    }
+
+    if (botonCopiarSsh) {
+        botonCopiarSsh.addEventListener('click', function () {
+            const comando = botonCopiarSsh.getAttribute('data-cmd');
+            if (!comando) return;
+            navigator.clipboard.writeText(comando).then(function () {
+                botonCopiarSsh.textContent = '✓ COPIADO';
+                setTimeout(function () {
+                    botonCopiarSsh.textContent = 'COPIAR';
+                }, 1200);
+            });
+        });
+    }
+
+    function desbloquearSiguienteNivel(banderaCapturada) {
+        localStorage.setItem(llaveSiguiente, banderaCapturada);
+        const desbloqueadoActual = parseInt(localStorage.getItem(LLAVE_DESBLOQUEO) || '0', 10);
+        const metaDesbloqueo = esUltimoNivel ? nivel : nivel + 1;
+        if (desbloqueadoActual < metaDesbloqueo) {
+            localStorage.setItem(LLAVE_DESBLOQUEO, String(metaDesbloqueo));
+        }
+        window.dispatchEvent(new Event('bypasslabs:level-unlocked'));
+    }
+
+    const desbloqueadoActual = parseInt(localStorage.getItem(LLAVE_DESBLOQUEO) || '0', 10);
+    const yaResuelto = esUltimoNivel
+        ? Boolean(localStorage.getItem(llaveSiguiente))
+        : desbloqueadoActual > nivel;
+
+    if (yaResuelto && respuesta && cajaBandera && botonSiguiente) {
+        respuesta.textContent = esUltimoNivel
+            ? '[+] Módulo superado. Has completado todas las misiones de Génesis.'
+            : '[+] Nivel superado previamente. El Nivel ' + String(nivel + 1).padStart(2, '0') + ' se encuentra desbloqueado.';
+        respuesta.style.color = 'var(--acento-terminal)';
+        cajaBandera.style.borderColor = 'var(--acento-terminal)';
+        botonSiguiente.classList.remove('oculto');
+    }
+
+    if (botonVerificar && entrada && respuesta && cajaBandera && botonSiguiente) {
+        botonVerificar.addEventListener('click', async function () {
+            const intentoUsuario = entrada.value.trim().toLowerCase();
+
+            if (intentoUsuario.length !== 32) {
+                respuesta.textContent = '[-] Longitud inválida: el hash debe tener exactamente 32 caracteres.';
+                respuesta.style.color = '#ffbd2e';
+                cajaBandera.style.borderColor = '#ffbd2e';
+                return;
+            }
+
+            const hashIntento = await calcularSHA256('bypass{' + intentoUsuario + '}');
+
+            if (hashIntento === hashObjetivo) {
+                desbloquearSiguienteNivel(intentoUsuario);
+                respuesta.textContent = esUltimoNivel
+                    ? '[+] Firma SHA-256 verificada. ¡Has completado el módulo Génesis!'
+                    : '[+] Firma SHA-256 verificada. Acceso al Nivel ' + String(nivel + 1).padStart(2, '0') + ' desbloqueado.';
+                respuesta.style.color = 'var(--acento-terminal)';
+                cajaBandera.style.borderColor = 'var(--acento-terminal)';
+                botonSiguiente.classList.remove('oculto');
+            } else {
+                respuesta.textContent = '[-] Hash incorrecto. Revisa las herramientas sugeridas e investiga su documentación.';
+                respuesta.style.color = '#ff5f56';
+                cajaBandera.style.borderColor = '#ff5f56';
+            }
+        });
+
+        entrada.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                botonVerificar.click();
+            }
+        });
+    }
+})();
+</script>
+
+<style>
+.encabezado-nivel {
+    margin-bottom: 28px;
+}
+.etiqueta-nivel {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--texto-atenuado);
+    margin-bottom: 6px;
+}
+h1 {
+    font-size: 2rem;
+    color: var(--texto-principal);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+.subtitulo {
+    color: var(--texto-secundario);
+    font-size: 0.98rem;
+}
+.ticket-incidente {
+    background: #0a0a0a;
+    border: 1px solid var(--borde-enfocado);
+    border-left: 4px solid var(--acento-terminal);
+    border-radius: 6px;
+    padding: 22px;
+    margin-bottom: 24px;
+}
+.ticket-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--borde-sutil);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+}
+.ticket-id {
+    color: var(--acento-resaltado);
+    font-weight: 700;
+}
+.ticket-severidad {
+    color: var(--acento-terminal);
+    background: rgba(0, 255, 102, 0.1);
+    border: 1px solid rgba(0, 255, 102, 0.3);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+}
+.severidad-critica {
+    color: #ff5f56;
+    background: rgba(255, 95, 86, 0.1);
+    border-color: rgba(255, 95, 86, 0.3);
+}
+.ticket-cuerpo {
+    color: var(--texto-secundario);
+    line-height: 1.65;
+    font-size: 0.94rem;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.ticket-cuerpo strong {
+    color: var(--texto-principal);
+}
+.caja-inteligencia {
+    background: #0d0d0d;
+    border: 1px solid var(--borde-sutil);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+}
+.fila-inteligencia {
+    margin-bottom: 16px;
+}
+.fila-inteligencia:last-child {
+    margin-bottom: 0;
+}
+.etiqueta-inteligencia {
+    color: var(--texto-atenuado);
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+.herramientas-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.enlaces-inteligencia {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: var(--texto-secundario);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.enlaces-inteligencia li::before {
+    content: "- ";
+    color: var(--acento-terminal);
+    margin-right: 4px;
+}
+.enlaces-inteligencia a {
+    color: var(--acento-resaltado);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.enlaces-inteligencia a:hover {
+    color: var(--acento-terminal);
+    text-decoration: underline;
+}
+:global(.codigo-linea) {
+    background: #1a1a1a;
+    color: var(--acento-terminal);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    word-break: break-all;
+    border: 1px solid var(--borde-enfocado);
+}
+.caja-conexion {
+    margin-bottom: 36px;
+}
+h3 {
+    font-size: 0.92rem;
+    color: var(--texto-principal);
+    margin-bottom: 12px;
+    font-family: 'JetBrains Mono', monospace;
+}
+.barra-ssh {
+    background: #050505;
+    border: 1px solid var(--borde-enfocado);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--acento-terminal);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.boton-copiar-ssh {
+    background: var(--fondo-superficie);
+    border: 1px solid var(--borde-enfocado);
+    color: var(--texto-secundario);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.boton-copiar-ssh:hover {
+    border-color: var(--acento-terminal);
+    color: var(--acento-terminal);
+}
+.cuadricula-credenciales {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+.item-credencial {
+    background: var(--fondo-superficie);
+    border: 1px solid var(--borde-sutil);
+    border-radius: 6px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.cabecera-credencial {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.etiqueta-credencial {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--texto-atenuado);
+}
+.boton-copiar-mini {
+    background: transparent;
+    border: 1px solid var(--borde-enfocado);
+    color: var(--texto-secundario);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.boton-copiar-mini:hover {
+    border-color: var(--acento-terminal);
+    color: var(--acento-terminal);
+}
+.envio-bandera {
+    border-top: 1px solid var(--borde-sutil);
+    padding-top: 28px;
+}
+.grupo-entrada {
+    display: flex;
+    align-items: center;
+    background: #0a0a0a;
+    border: 1px solid var(--borde-enfocado);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    transition: border-color 0.2s ease;
+}
+.grupo-entrada:focus-within {
+    border-color: var(--acento-terminal);
+}
+.prefijo,
+.sufijo {
+    color: var(--texto-atenuado);
+    font-size: 0.95rem;
+}
+input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: var(--acento-resaltado);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    padding: 0 8px;
+    outline: none;
+}
+input::placeholder {
+    color: #444444;
+}
+.boton-enviar {
+    background: var(--fondo-superficie-elevada);
+    color: var(--texto-principal);
+    border: 1px solid var(--borde-enfocado);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.boton-enviar:hover {
+    background: rgba(0, 255, 102, 0.1);
+    border-color: var(--acento-terminal);
+    color: var(--acento-terminal);
+}
+.fila-respuesta {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 28px;
+}
+.mensaje-respuesta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+}
+.boton-siguiente {
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--acento-terminal);
+    color: var(--fondo-puro);
+    padding: 8px 14px;
+    border-radius: 4px;
+    transition: box-shadow 0.2s ease;
+}
+.boton-siguiente:hover {
+    box-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
+}
+.oculto {
+    display: none;
+}
+@media (max-width: 600px) {
+    .barra-ssh {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .grupo-entrada {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .boton-enviar {
+        width: 100%;
+    }
+}
+</style>

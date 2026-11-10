@@ -1,0 +1,82 @@
+<div class="contenedor-matrix">
+    <canvas id="matrix-bg"></canvas>
+</div>
+
+<style is:global>
+
+    .contenedor-matrix {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.22;
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 380px, rgba(0, 0, 0, 0.25) 750px, rgba(0, 0, 0, 0.12) 92%, transparent 100%);
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 380px, rgba(0, 0, 0, 0.25) 750px, rgba(0, 0, 0, 0.12) 92%, transparent 100%);
+    }
+
+    #matrix-bg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+</style>
+
+<script is:inline>
+    const canvas = document.getElementById('matrix-bg');
+    if (canvas) {
+        const ctx = canvas.getContext('2d');
+        const letras = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%&*';
+        const caracteres = letras.split('');
+        const tamanoFuente = 14;
+        let columnas = 0;
+        let gotas = [];
+
+        function inicializarMatrix() {
+            canvas.width = window.innerWidth;
+            canvas.height = document.documentElement.scrollHeight;
+
+            columnas = Math.ceil(canvas.width / tamanoFuente);
+            gotas = Array.from({ length: columnas }, () => {
+                const llegaAlFinal = Math.random() < 0.15;
+                return {
+                    y: Math.floor(Math.random() * -30),
+                    limiteY: llegaAlFinal ? canvas.height : 380 + Math.random() * 350
+                };
+            });
+        }
+
+        inicializarMatrix();
+        window.addEventListener('resize', inicializarMatrix);
+
+        const observer = new ResizeObserver(inicializarMatrix);
+        observer.observe(document.body);
+
+        function dibujarMatrix() {
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff66';
+            ctx.font = tamanoFuente + 'px monospace';
+
+            for (let i = 0; i < gotas.length; i++) {
+                const gota = gotas[i];
+                const texto = caracteres[Math.floor(Math.random() * caracteres.length)];
+                const posY = gota.y * tamanoFuente;
+
+                if (posY > 0 && posY < gota.limiteY) {
+                    ctx.fillText(texto, i * tamanoFuente, posY);
+                }
+
+                if (posY > gota.limiteY && Math.random() > 0.96) {
+                    gota.y = 0;
+                }
+                gota.y++;
+            }
+        }
+
+        setInterval(dibujarMatrix, 50);
+    }
+</script>

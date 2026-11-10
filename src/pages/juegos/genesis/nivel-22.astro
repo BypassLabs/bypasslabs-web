@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 22,
+    etiqueta: 'TAREAS PROGRAMADAS I',
+    titulo: 'Reloj del Sistema',
+    subtitulo: 'Audita los directorios del demonio Cron para descubrir tareas automáticas que se ejecutan en segundo plano.',
+    ticket: '[TICKET #VTX-4801 // AUDITORÍA CRONTAB]',
+    severidad: 'ALTA',
+    hashObjetivo: 'd299de7414714e343f7d7612706cf1dc799dcf4883b6d0983af786d13997dc26',
+    herramientas: ['ls', 'cat', 'crontab'],
+    enlaces: [
+        {
+            texto: '"donde se guardan las tareas programadas en linux /etc/cron.d"',
+            url: 'https://www.google.com/search?q=donde+se+guardan+las+tareas+programadas+en+linux+/etc/cron.d'
+        },
+        {
+            texto: '"como leer y entender un archivo crontab en linux"',
+            url: 'https://www.google.com/search?q=como+leer+y+entender+un+archivo+crontab+en+linux'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Un proceso en segundo plano se ejecuta automáticamente cada minuto bajo la cuenta del siguiente nivel. Los administradores dejaron los archivos de definición de tareas y los scripts asociados con permisos de lectura pública.
+    </span>
+    <span slot="objetivo">
+        Inicia sesión como <code class="codigo-linea">genesis22</code>, inspecciona la carpeta del sistema <code class="codigo-linea">/etc/cron.d/</code>, lee el script que se está ejecutando periódicamente y localiza la ruta temporal donde deposita la credencial.
+    </span>
+</ChallengeLayout>

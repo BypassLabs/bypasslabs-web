@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 11,
+    etiqueta: 'EXTRACCIÓN EN BINARIOS',
+    titulo: 'Cadenas Imprimibles',
+    subtitulo: 'Extrae secuencias de texto legibles incrustadas dentro de archivos binarios o volcados de memoria.',
+    ticket: '[TICKET #VTX-4388 // ANÁLISIS ESTÁTICO]',
+    severidad: 'MEDIA',
+    hashObjetivo: '78e3dc373d31f909221c987515bab3ff08b6d539a54cc7468bceed837487cdda',
+    herramientas: ['strings', 'grep', 'file'],
+    enlaces: [
+        {
+            texto: '"extraer texto legible de un archivo binario en linux comando strings"',
+            url: 'https://www.google.com/search?q=extraer+texto+legible+de+un+archivo+binario+en+linux+comando+strings'
+        },
+        {
+            texto: '"combinar strings y grep para buscar contraseñas en binarios"',
+            url: 'https://www.google.com/search?q=combinar+strings+y+grep+para+buscar+contrase%C3%B1as+en+binarios'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Se ha interceptado un volcado binario crudo donde la credencial fue almacenada en texto claro, precedida por una secuencia de varios signos de igual (<code class="codigo-linea">====</code>). Intentar abrir el archivo con un lector convencional arroja basura ilegible.
+    </span>
+    <span slot="objetivo">
+        Conéctate como <code class="codigo-linea">genesis11</code>, extrae únicamente las cadenas de caracteres ASCII imprimibles del archivo binario y filtra aquellas precedidas por los marcadores de igualación.
+    </span>
+</ChallengeLayout>

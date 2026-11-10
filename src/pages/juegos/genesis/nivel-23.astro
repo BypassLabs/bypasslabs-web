@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 23,
+    etiqueta: 'TAREAS PROGRAMADAS II',
+    titulo: 'Lógica Predecible',
+    subtitulo: 'Analiza el código fuente de scripts Bash automatizados para deducir nombres de archivos generados por hash.',
+    ticket: '[TICKET #VTX-4834 // INGENIERÍA INVERSA BASH]',
+    severidad: 'ALTA',
+    hashObjetivo: 'edde5946abdebdcc6c040e99610fe69a5d9b5a5e99a2e80f7ac21b2041f16d14',
+    herramientas: ['cat', 'md5sum', 'echo', 'ls'],
+    enlaces: [
+        {
+            texto: '"como calcular el hash md5 de un texto en linux con md5sum"',
+            url: 'https://www.google.com/search?q=como+calcular+el+hash+md5+de+un+texto+en+linux+con+md5sum'
+        },
+        {
+            texto: '"entender variables $USER y whoami dentro de un script bash"',
+            url: 'https://www.google.com/search?q=entender+variables+%24USER+y+whoami+dentro+de+un+script+bash'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        La tarea programada de este nodo copia la bandera hacia un archivo dentro de <code class="codigo-linea">/tmp/</code> cuyo nombre se calcula dinámicamente aplicando un hash MD5 sobre una frase que incluye el nombre del usuario objetivo.
+    </span>
+    <span slot="objetivo">
+        Conéctate como <code class="codigo-linea">genesis23</code>, analiza el script alojado en <code class="codigo-linea">/usr/bin/</code> referenciado por Cron, replica el cálculo matemático para el usuario <code class="codigo-linea">genesis24</code> y lee el archivo resultante en <code class="codigo-linea">/tmp/</code>.
+    </span>
+</ChallengeLayout>

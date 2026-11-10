@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 21,
+    etiqueta: 'ESCALADA DE PRIVILEGIOS',
+    titulo: 'Permisos SUID',
+    subtitulo: 'Abusa de binarios ejecutables con el bit SetUID activo para ejecutar órdenes con los permisos de otro usuario.',
+    ticket: '[TICKET #VTX-4765 // ABUSO DE BINARIO SUID]',
+    severidad: 'ALTA',
+    hashObjetivo: '794819af12ae8b38d770a4e6d610edf2cffebda44815d970d723b6aedc0545c8',
+    herramientas: ['ls', 'find', 'id', 'cat'],
+    enlaces: [
+        {
+            texto: '"que es el permiso SUID en linux y como funciona en ciberseguridad"',
+            url: 'https://www.google.com/search?q=que+es+el+permiso+SUID+en+linux+y+como+funciona+en+ciberseguridad'
+        },
+        {
+            texto: '"como identificar archivos con bit SUID activado usando ls -la o find"',
+            url: 'https://www.google.com/search?q=como+identificar+archivos+con+bit+SUID+activado+usando+ls+-la+o+find'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        En tu directorio personal existe una herramienta binaria personalizada con el bit SUID activado, propiedad del usuario <code class="codigo-linea">genesis22</code>. Cualquier comando que ejecutes a través de ese binario correrá con los privilegios de ese propietario superior.
+    </span>
+    <span slot="objetivo">
+        Conéctate como <code class="codigo-linea">genesis21</code>, inspecciona el binario SUID en tu directorio, descubre cómo acepta argumentos y utilízalo para leer el archivo de credenciales protegido de la siguiente cuenta.
+    </span>
+</ChallengeLayout>

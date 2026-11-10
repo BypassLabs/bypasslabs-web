@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 12,
+    etiqueta: 'CODIFICACIÓN DE DATOS',
+    titulo: 'Ofuscación Base64',
+    subtitulo: 'Revierte esquemas de codificación de transporte utilizados para representar datos binarios en formato ASCII.',
+    ticket: '[TICKET #VTX-4412 // DECODIFICACIÓN]',
+    severidad: 'MEDIA',
+    hashObjetivo: '27262ef7ef0895c7227a734d35c6971f64103d43d953f04501f872c9b92b15c8',
+    herramientas: ['base64', 'cat', 'tr'],
+    enlaces: [
+        {
+            texto: '"como decodificar texto en base64 desde la terminal de linux"',
+            url: 'https://www.google.com/search?q=como+decodificar+texto+en+base64+desde+la+terminal+de+linux'
+        },
+        {
+            texto: '"que es la codificacion base64 y como identificarla"',
+            url: 'https://www.google.com/search?q=que+es+la+codificacion+base64+y+como+identificarla'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Los desarrolladores confundieron codificación con cifrado y almacenaron la llave del servidor transformada en formato Base64. Aunque el contenido parece aleatorio a simple vista, no utiliza ninguna clave criptográfica para su reversión.
+    </span>
+    <span slot="objetivo">
+        Accede a <code class="codigo-linea">genesis12</code>, lee el archivo codificado alojado en tu directorio y procesa su flujo a través de la utilidad de decodificación correspondiente para revelar el hash.
+    </span>
+</ChallengeLayout>

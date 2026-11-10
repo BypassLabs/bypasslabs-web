@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 4,
+    etiqueta: 'COLISIÓN DE PARÁMETROS',
+    titulo: 'Falso Flag',
+    subtitulo: 'Evita que la terminal confunda el nombre de un archivo con una opción o modificador de comando.',
+    ticket: '[TICKET #VTX-4142 // EVASIÓN DE ARGUMENTOS]',
+    severidad: 'BAJA',
+    hashObjetivo: 'bf7775f805b433d8ba3699cf8f26be2a1c9129b758c6cb1c0b96ee3aa52e6f09',
+    herramientas: ['ls', 'cat', 'file'],
+    enlaces: [
+        {
+            texto: '"como leer un archivo que empieza con guion en linux"',
+            url: 'https://www.google.com/search?q=como+leer+un+archivo+que+empieza+con+guion+en+linux'
+        },
+        {
+            texto: '"que significa el doble guion -- en comandos de linux"',
+            url: 'https://www.google.com/search?q=que+significa+el+doble+guion+--+en+comandos+de+linux'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Durante la respuesta ante incidentes se encontró un archivo nombrado únicamente con un guion (<code class="codigo-linea">-</code>). Cuando un comando estándar intenta abrirlo, el sistema asume que se está indicando una bandera de configuración o la entrada estándar en lugar de un archivo físico.
+    </span>
+    <span slot="objetivo">
+        Conéctate como <code class="codigo-linea">genesis4</code> y lee el archivo cuyo nombre comienza con un guion utilizando direccionamiento relativo o el delimitador de fin de opciones de UNIX.
+    </span>
+</ChallengeLayout>

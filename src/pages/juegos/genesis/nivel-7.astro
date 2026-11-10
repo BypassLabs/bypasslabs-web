@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 7,
+    etiqueta: 'ATRIBUTOS DE PROPIEDAD',
+    titulo: 'Rastreo en Raíz',
+    subtitulo: 'Filtra archivos en todo el servidor según su propietario, grupo asignado y redirección de errores.',
+    ticket: '[TICKET #VTX-4219 // AUDITORÍA GLOBAL]',
+    severidad: 'MEDIA',
+    hashObjetivo: '7306880ce75f5fe36f5a0350c035fb7f8872c053fe5fa99807a9fb91d1bb052b',
+    herramientas: ['find', 'id', 'cat'],
+    enlaces: [
+        {
+            texto: '"buscar archivos por usuario y grupo en linux con find"',
+            url: 'https://www.google.com/search?q=buscar+archivos+por+usuario+y+grupo+en+linux+con+find'
+        },
+        {
+            texto: '"que significa 2>/dev/null en linux ocultar errores permiso denegado"',
+            url: 'https://www.google.com/search?q=que+significa+2%3E/dev/null+en+linux+ocultar+errores+permiso+denegado'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Esta vez la llave no se encuentra dentro de tu carpeta personal, sino dispersa en algún punto de todo el disco duro del servidor (<code class="codigo-linea">/</code>). El reporte forense indica que el archivo pertenece al usuario <code class="codigo-linea">genesis7</code> y al grupo <code class="codigo-linea">genesis6</code>.
+    </span>
+    <span slot="objetivo">
+        Inicia sesión como <code class="codigo-linea">genesis7</code>, ejecuta una búsqueda global desde la raíz filtrando por propietario y grupo, silencia los mensajes de acceso denegado enviándolos al dispositivo nulo, y recupera el hash.
+    </span>
+</ChallengeLayout>

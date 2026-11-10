@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 20,
+    etiqueta: 'EVASIÓN DE PERFIL DE INICIO',
+    titulo: 'Expulsión Inmediata',
+    subtitulo: 'Ejecuta comandos remotos vía SSH antes de que los scripts de inicio de sesión cierren tu terminal.',
+    ticket: '[TICKET #VTX-4720 // BYPASS DE BASHRC]',
+    severidad: 'ALTA',
+    hashObjetivo: '7434f043ade01f2e9eb16dc2d624f84ef0c14971808f4a5c231725465d486da4',
+    herramientas: ['ssh', 'sh', 'cat'],
+    enlaces: [
+        {
+            texto: '"como ejecutar un comando por ssh sin iniciar sesion interactiva"',
+            url: 'https://www.google.com/search?q=como+ejecutar+un+comando+por+ssh+sin+iniciar+sesion+interactiva'
+        },
+        {
+            texto: '"saltarse archivo .bashrc al conectarse por ssh en linux"',
+            url: 'https://www.google.com/search?q=saltarse+archivo+.bashrc+al+conectarse+por+ssh+en+linux'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Un administrador modificó el archivo <code class="codigo-linea">.bashrc</code> del usuario <code class="codigo-linea">genesis20</code> para que ejecute un <code class="codigo-linea">exit</code> forzado apenas se abre una consola interactiva, desconectándote al instante con un mensaje de despedida.
+    </span>
+    <span slot="objetivo">
+        No inicies una sesión interactiva normal. Envía un comando directo a través del propio cliente <code class="codigo-linea">ssh</code> desde tu máquina para leer el archivo de configuración o abrir una shell limpia (<code class="codigo-linea">/bin/sh</code>) que ignore el script de bloqueo.
+    </span>
+</ChallengeLayout>

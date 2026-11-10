@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 17,
+    etiqueta: 'CRIPTOGRAFÍA EN TRÁNSITO',
+    titulo: 'Túnel Cifrado',
+    subtitulo: 'Establece sesiones cliente TLS/SSL desde la terminal para comunicarte con servicios seguros.',
+    ticket: '[TICKET #VTX-4610 // CANAL TLS LOCAL]',
+    severidad: 'ALTA',
+    hashObjetivo: '9b6ddbce685bc172864eba5581790f5e8e98443bd0e35707c9a49a4bb05ad7ea',
+    herramientas: ['openssl', 'ss', 'nc'],
+    enlaces: [
+        {
+            texto: '"como conectarse a un puerto ssl tls desde terminal con openssl s_client"',
+            url: 'https://www.google.com/search?q=como+conectarse+a+un+puerto+ssl+tls+desde+terminal+con+openssl+s_client'
+        },
+        {
+            texto: '"diferencia entre conexion tcp plana netcat y conexion tls openssl"',
+            url: 'https://www.google.com/search?q=diferencia+entre+conexion+tcp+plana+netcat+y+conexion+tls+openssl'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Tras la auditoría anterior, los ingenieros de Vórtex Corp blindaron el servicio local trasladándolo al puerto <code class="codigo-linea">30001</code> e implementando cifrado TLS. Un cliente de texto plano como <code class="codigo-linea">netcat</code> fallará al no poder completar el apretón de manos criptográfico (handshake).
+    </span>
+    <span slot="objetivo">
+        Inicia sesión como <code class="codigo-linea">genesis17</code>, establece una conexión cliente SSL/TLS hacia el puerto local <code class="codigo-linea">30001</code> y envía la bandera actual para autenticar la solicitud.
+    </span>
+</ChallengeLayout>

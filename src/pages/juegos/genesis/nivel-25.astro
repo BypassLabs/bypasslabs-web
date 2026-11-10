@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 25,
+    etiqueta: 'AUTOMATIZACIÓN EN CONSOLA',
+    titulo: 'Fuerza Bruta Local',
+    subtitulo: 'Construye bucles en Bash para automatizar el envío de combinaciones numéricas hacia un socket local.',
+    ticket: '[TICKET #VTX-4910 // AUDITORÍA DE PIN]',
+    severidad: 'ALTA',
+    hashObjetivo: 'd69e1220a50b4dbf988a3140d332a5d061fd00e1d960aa04dc45306cb268139c',
+    herramientas: ['nc', 'seq', 'for', 'echo'],
+    enlaces: [
+        {
+            texto: '"como hacer un bucle for en bash del 0000 al 9999 con seq -w"',
+            url: 'https://www.google.com/search?q=como+hacer+un+bucle+for+en+bash+del+0000+al+9999+con+seq+-w'
+        },
+        {
+            texto: '"enviar multiples lineas a netcat usando un script en linux"',
+            url: 'https://www.google.com/search?q=enviar+multiples+lineas+a+netcat+usando+un+script+en+linux'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Un demonio escuchando en el puerto local <code class="codigo-linea">30002</code> exige tu contraseña actual seguida de un código PIN secreto de 4 dígitos (del <code class="codigo-linea">0000</code> al <code class="codigo-linea">9999</code>). No tiene límite de intentos por conexión.
+    </span>
+    <span slot="objetivo">
+        Conéctate como <code class="codigo-linea">genesis25</code>, genera un diccionario en memoria con las 10,000 combinaciones acompañadas de tu bandera actual y canaliza el flujo hacia el puerto en una sola conexión para extraer la respuesta.
+    </span>
+</ChallengeLayout>

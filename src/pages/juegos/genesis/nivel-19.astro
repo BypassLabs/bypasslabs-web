@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 19,
+    etiqueta: 'ANÁLISIS DIFERENCIAL',
+    titulo: 'Control de Cambios',
+    subtitulo: 'Compara instantáneas de archivos de auditoría para detectar la única línea modificada por un intruso.',
+    ticket: '[TICKET #VTX-4690 // INTEGRIDAD DE ARCHIVOS]',
+    severidad: 'MEDIA',
+    hashObjetivo: '709523b95a27d5af575c065284adfd48d975a8030c86a7d4361cd5f273a007a3',
+    herramientas: ['diff', 'cat', 'ls'],
+    enlaces: [
+        {
+            texto: '"como comparar dos archivos de texto en linux y ver las diferencias diff"',
+            url: 'https://www.google.com/search?q=como+comparar+dos+archivos+de+texto+en+linux+y+ver+las+diferencias+diff'
+        },
+        {
+            texto: '"como interpretar la salida del comando diff en unix"',
+            url: 'https://www.google.com/search?q=como+interpretar+la+salida+del+comando+diff+en+unix'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Contamos con dos volcados de contraseñas: <code class="codigo-linea">claves_antiguas.txt</code> y <code class="codigo-linea">claves_nuevas.txt</code>. Ambos archivos tienen miles de líneas casi idénticas, pero durante el último cambio de turno se actualizó exactamente un registro que corresponde a la llave vigente.
+    </span>
+    <span slot="objetivo">
+        Ingresa como <code class="codigo-linea">genesis19</code>, ejecuta una comparación diferencial entre ambos archivos y extrae la línea nueva que reemplazó a la anterior.
+    </span>
+</ChallengeLayout>

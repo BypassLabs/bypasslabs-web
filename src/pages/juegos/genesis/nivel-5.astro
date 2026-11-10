@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 5,
+    etiqueta: 'INSPECCIÓN DECABECERAS',
+    titulo: 'Ruido Binario',
+    subtitulo: 'Distingue archivos de texto legibles entre múltiples flujos de datos binarios corruptos.',
+    ticket: '[TICKET #VTX-4180 // ANÁLISIS DE FORMATO]',
+    severidad: 'BAJA',
+    hashObjetivo: 'db80a015be98a13c70a05246abdcff065524fe9b0bb7d7710a2d21fd0080f5a8',
+    herramientas: ['file', 'ls', 'cat', 'find'],
+    enlaces: [
+        {
+            texto: '"como saber el tipo de datos de un archivo en linux comando file"',
+            url: 'https://www.google.com/search?q=como+saber+el+tipo+de+datos+de+un+archivo+en+linux+comando+file'
+        },
+        {
+            texto: '"usar comodines asterisco en linux para analizar varios archivos"',
+            url: 'https://www.google.com/search?q=usar+comodines+asterisco+en+linux+para+analizar+varios+archivos'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        En el directorio de auditoría se han volcado decenas de fragmentos de datos sin extensión clara. La mayoría contienen secuencias de bytes aleatorios no imprimibles que corrompen la visualización de la consola si se leen directamente, salvo uno que conserva texto ASCII puro.
+    </span>
+    <span slot="objetivo">
+        Ingresa como <code class="codigo-linea">genesis5</code>, analiza las firmas de tipo de todos los archivos del directorio sin abrirlos uno por uno, y muestra el contenido del único archivo legible por humanos.
+    </span>
+</ChallengeLayout>

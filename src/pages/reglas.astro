@@ -1,0 +1,439 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="BypassLabs: Reglas">
+    <div class="contenedor envoltura-reglas">
+        <header class="encabezado-reglas">
+            <div class="cabecera-superior">
+                <span class="etiqueta-codigo">DIRECTIVA OPERATIVA // ROE-01</span>
+                <span class="insignia-estado pendiente" id="insignia-estado-roe">ESTADO: PROTOCOLO PENDIENTE</span>
+            </div>
+            <h1>Reglas de Enfrentamiento (RoE), Privacidad y Marco Legal de Auditoría</h1>
+            <p>
+                El acceso a los nodos de intrusión y servidores SSH de <strong>BypassLabs</strong> constituye una autorización limitada de auditoría ofensiva. Todo operador queda sujeto a los siguientes parámetros técnicos y legales antes de ejecutar cualquier comando.
+            </p>
+        </header>
+
+        <section class="seccion-reglas">
+            <div class="barra-seccion">
+                <h2>I. REGLAS DE ENFRENTAMIENTO TÉCNICO (SCOPE &amp; CONDUCTA)</h2>
+            </div>
+            <div class="cuadricula-roe">
+                <article class="tarjeta-roe">
+                    <div class="cabecera-tarjeta">
+                        <span class="codigo-roe">[ROE-01]</span>
+                        <h3>Delimitación de Objetivo (In-Scope vs. Out-of-Scope)</h3>
+                    </div>
+                    <p>
+                        El alcance de intrusión se restringe exclusivamente al contenedor asignado a tu nivel y al puerto especificado en el ticket activo (<code class="codigo-en-linea">#VTX-XXXX</code>). Queda estrictamente <strong>Out-of-Scope</strong> atacar la infraestructura subyacente de BypassLabs, el nodo anfitrión (host físico), pasarelas de red perimetrales o el servidor web estático.
+                    </p>
+                </article>
+
+                <article class="tarjeta-roe">
+                    <div class="cabecera-tarjeta">
+                        <span class="codigo-roe">[ROE-02]</span>
+                        <h3>Integridad de Recursos y Cero DoS</h3>
+                    </div>
+                    <p>
+                        Los laboratorios operan sobre instancias compartidas de Alpine Linux. Queda prohibida la degradación deliberada del servicio mediante <strong>bombas fork</strong>, agotamiento de memoria RAM, saturación de inodos o llenado de disco en rutas volátiles (<code class="codigo-en-linea">/tmp</code>, <code class="codigo-en-linea">/dev/shm</code>), así como el uso de los nodos para criptominería, proxies o escaneos hacia redes externas.
+                    </p>
+                </article>
+
+                <article class="tarjeta-roe">
+                    <div class="cabecera-tarjeta">
+                        <span class="codigo-roe">[ROE-03]</span>
+                        <h3>Aislamiento Operativo y Convivencia (Fair Play)</h3>
+                    </div>
+                    <p>
+                        No sabotees la auditoría de otros operadores. Está prohibido alterar permisos de binarios del sistema, finalizar procesos ajenos, corromper banderas o modificar shells predeterminadas. Todo script o artefacto temporal creado durante tu intrusión debe alojarse en directorios de trabajo temporales y eliminarse tras capturar el hash.
+                    </p>
+                </article>
+
+                <article class="tarjeta-roe">
+                    <div class="cabecera-tarjeta">
+                        <span class="codigo-roe">[ROE-04]</span>
+                        <h3>Restricción de Fuerza Bruta en Red</h3>
+                    </div>
+                    <p>
+                        Los retos evalúan análisis de sistemas UNIX, lógica y explotación manual, no capacidad de cómputo. Está prohibido el ataque de fuerza bruta por red con diccionarios masivos (<strong>Hydra, Medusa, Patator</strong>) contra el demonio SSH. Si un nivel requiere romper un hash o PIN, se realizará de forma local dentro del propio contenedor.
+                    </p>
+                </article>
+
+                <article class="tarjeta-roe ancho-completo">
+                    <div class="cabecera-tarjeta">
+                        <span class="codigo-roe">[ROE-05]</span>
+                        <h3>Política Anti-Spoilers y Divulgación Responsable</h3>
+                    </div>
+                    <p>
+                        Respeta la curva de aprendizaje de la comunidad. Al publicar <em>write-ups</em> o guías, queda prohibido exponer banderas en texto plano o hashes finales sin censurar (explica la metodología, oculta el resultado). Asimismo, si descubres un bug de infraestructura o una vulnerabilidad no intencionada, debes reportarla de inmediato al equipo mediante los canales de <a href="/soporte" class="enlace-en-linea">Soporte</a> absteniéndote de su explotación pública.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion-reglas">
+            <div class="barra-seccion">
+                <h2>II. MARCO JURÍDICO, RESPONSABILIDAD PENAL Y PRIVACIDAD</h2>
+            </div>
+            <div class="lista-legal">
+                <div class="item-legal">
+                    <span class="num-legal">01</span>
+                    <div class="contenido-legal">
+                        <h3>Entorno de Aislamiento Controlado (Sandbox Legal)</h3>
+                        <p>
+                            BypassLabs opera exclusivamente como un laboratorio educativo de simulación táctica. La autorización de intrusión concedida es personal, intransferible, revocable y válida únicamente dentro de los contenedores de <strong>Vórtex Corp</strong> habilitados para cada módulo.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="item-legal">
+                    <span class="num-legal">02</span>
+                    <div class="contenido-legal">
+                        <h3>Prohibición de Extrapolación y Tipificación Penal</h3>
+                        <p>
+                            Las técnicas, vectores de ataque y comandos practicados en esta plataforma jamás deben emplearse contra sistemas, redes corporativas o infraestructuras de terceros sin un contrato de auditoría y autorización expresa por escrito del propietario. El acceso ilícito a sistemas informáticos constituye un delito grave sancionado por la legislación penal nacional e internacional.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="item-legal">
+                    <span class="num-legal">03</span>
+                    <div class="contenido-legal">
+                        <h3>Cláusula de Indemnidad y Descargo de Responsabilidad</h3>
+                        <p>
+                            BypassLabs y sus desarrolladores quedan eximidos de toda responsabilidad civil, penal o administrativa derivada del mal uso que los usuarios hagan de los conocimientos adquiridos. Cada operador asume de forma individual y exclusiva la responsabilidad legal de sus actos dentro y fuera de esta infraestructura.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="item-legal">
+                    <span class="num-legal">04</span>
+                    <div class="contenido-legal">
+                        <h3>Privacidad, Almacenamiento Local y Telemetría Pasiva</h3>
+                        <p>
+                            Esta plataforma aplica una política de <strong>cero cookies de rastreo comercial</strong> y no almacena datos personales en bases de datos externas. Tu progreso y bóveda de llaves se guardan únicamente en tu propio navegador (<code class="codigo-en-linea">localStorage</code>). Solo se registra telemetría web anónima de conteo de visitas y registros de red perimetrales (dirección IP y marcas de tiempo en conexiones SSH) con fines estrictos de seguridad y mitigación de abusos.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="item-legal">
+                    <span class="num-legal">05</span>
+                    <div class="contenido-legal">
+                        <h3>Contramedidas Activas y Bloqueo Perimetral</h3>
+                        <p>
+                            Los demonios de seguridad monitorean en tiempo real intentos de escape de contenedor (<em>container breakout</em>), abuso del socket de Docker y tráfico anómalo. Cualquier violación a esta directiva disparará reglas automatizadas de cortafuegos (<code class="codigo-en-linea">iptables</code> / <code class="codigo-en-linea">Fail2Ban</code>), ejecutando la desconexión inmediata y el <strong>baneo permanente de la IP de origen</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="caja-consentimiento" id="caja-consentimiento">
+            <div class="info-consentimiento">
+                <span class="prompt-consentimiento">&gt; CONFIRMACIÓN DE LECTURA Y ACEPTACIÓN TÁCTICA</span>
+                <p id="texto-consentimiento">
+                    Al firmar este protocolo confirmas que comprendes el alcance técnico autorizado y asumes plena responsabilidad sobre tus acciones en la terminal.
+                </p>
+            </div>
+            <button type="button" class="btn-consentimiento" id="btn-aceptar-roe">
+                Firmar y Aceptar Protocolo RoE
+            </button>
+        </footer>
+    </div>
+</Layout>
+
+<script is:inline>
+    (function () {
+        const LLAVE_ROE = 'bypasslabs_roe_accepted';
+        const insigniaEstado = document.getElementById('insignia-estado-roe');
+        const btnAceptar = document.getElementById('btn-aceptar-roe');
+        const cajaConsentimiento = document.getElementById('caja-consentimiento');
+        const textoConsentimiento = document.getElementById('texto-consentimiento');
+
+        function renderizarEstadoAceptado() {
+            if (insigniaEstado) {
+                insigniaEstado.textContent = 'ESTADO: PROTOCOLO ACEPTADO';
+                insigniaEstado.classList.remove('pendiente');
+                insigniaEstado.classList.add('aceptado');
+            }
+            if (btnAceptar) {
+                btnAceptar.textContent = '✓ Protocolo Operativo Firmado';
+                btnAceptar.disabled = true;
+                btnAceptar.classList.add('firmado');
+            }
+            if (cajaConsentimiento) {
+                cajaConsentimiento.classList.add('confirmado');
+            }
+            if (textoConsentimiento) {
+                textoConsentimiento.textContent = '✓ Protocolo operativo firmado. Autorización de acceso concedida a la red de Vórtex Corp.';
+            }
+        }
+
+        if (localStorage.getItem(LLAVE_ROE) === 'true') {
+            renderizarEstadoAceptado();
+        }
+
+        if (btnAceptar) {
+            btnAceptar.addEventListener('click', function () {
+                localStorage.setItem(LLAVE_ROE, 'true');
+                renderizarEstadoAceptado();
+            });
+        }
+    })();
+</script>
+
+<style>
+    .envoltura-reglas {
+        padding: 48px 20px 80px;
+        max-width: 1000px;
+    }
+    .encabezado-reglas {
+        padding-bottom: 28px;
+        margin-bottom: 40px;
+    }
+    .cabecera-superior {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+    .etiqueta-codigo {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--acento-terminal);
+        letter-spacing: 0.5px;
+    }
+    .insignia-estado {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 4px;
+        letter-spacing: 0.5px;
+    }
+    .insignia-estado.pendiente {
+        background: rgba(255, 189, 46, 0.1);
+        color: #ffbd2e;
+        border: 1px solid rgba(255, 189, 46, 0.35);
+    }
+    .insignia-estado.aceptado {
+        background: rgba(0, 255, 102, 0.1);
+        color: var(--acento-terminal);
+        border: 1px solid rgba(0, 255, 102, 0.4);
+    }
+    h1 {
+        font-size: clamp(1.75rem, 3.8vw, 2.4rem);
+        color: var(--texto-principal);
+        letter-spacing: -0.8px;
+        margin-bottom: 12px;
+        line-height: 1.2;
+    }
+    .encabezado-reglas p {
+        color: var(--texto-secundario);
+        font-size: 0.98rem;
+        max-width: 780px;
+        line-height: 1.65;
+    }
+    .encabezado-reglas strong {
+        color: var(--acento-resaltado);
+    }
+    .seccion-reglas {
+        margin-bottom: 48px;
+    }
+    .barra-seccion {
+        margin-bottom: 24px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed var(--borde-sutil);
+    }
+    .barra-seccion h2 {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.85rem;
+        color: var(--acento-terminal);
+        letter-spacing: 0.8px;
+    }
+    .cuadricula-roe {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    .tarjeta-roe {
+        background: #0a0a0a;
+        border: 1px solid var(--borde-sutil);
+        border-left: 3px solid var(--borde-enfocado);
+        border-radius: 6px;
+        padding: 24px;
+        transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+    .tarjeta-roe:hover {
+        border-left-color: var(--acento-terminal);
+        transform: translateY(-2px);
+    }
+    .tarjeta-roe.ancho-completo {
+        grid-column: 1 / -1;
+    }
+    .cabecera-tarjeta {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+    }
+    .codigo-roe {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--acento-terminal);
+        background: rgba(0, 255, 102, 0.08);
+        padding: 2px 7px;
+        border-radius: 4px;
+        border: 1px solid rgba(0, 255, 102, 0.2);
+    }
+    .tarjeta-roe h3 {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.95rem;
+        color: var(--acento-resaltado);
+    }
+    .tarjeta-roe p {
+        font-size: 0.9rem;
+        color: var(--texto-secundario);
+        line-height: 1.65;
+    }
+    .tarjeta-roe strong,
+    .contenido-legal strong {
+        color: var(--texto-principal);
+    }
+    .codigo-en-linea {
+        background: var(--fondo-superficie-elevada);
+        color: var(--acento-terminal);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
+    }
+    .enlace-en-linea {
+        color: var(--acento-terminal);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-weight: 600;
+    }
+    .lista-legal {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .item-legal {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        background: var(--fondo-superficie);
+        border: 1px solid var(--borde-sutil);
+        border-radius: 8px;
+        padding: 22px 24px;
+        transition: border-color 0.25s ease;
+    }
+    .item-legal:hover {
+        border-color: var(--borde-enfocado);
+    }
+    .num-legal {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--acento-terminal);
+        background: #0a0a0a;
+        border: 1px solid var(--borde-enfocado);
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .contenido-legal h3 {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.95rem;
+        color: var(--acento-resaltado);
+        margin-bottom: 6px;
+    }
+    .contenido-legal p {
+        font-size: 0.9rem;
+        color: var(--texto-secundario);
+        line-height: 1.6;
+    }
+    .caja-consentimiento {
+        background: #0a0a0a;
+        border: 1px solid var(--borde-enfocado);
+        border-radius: 8px;
+        padding: 24px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        transition: all 0.3s ease;
+    }
+    .caja-consentimiento.confirmado {
+        border-color: rgba(0, 255, 102, 0.4);
+        background: rgba(0, 255, 102, 0.03);
+    }
+    .prompt-consentimiento {
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--acento-terminal);
+        margin-bottom: 6px;
+        letter-spacing: 0.5px;
+    }
+    .info-consentimiento p {
+        font-size: 0.9rem;
+        color: var(--texto-secundario);
+        line-height: 1.5;
+    }
+    .caja-consentimiento.confirmado .info-consentimiento p {
+        color: var(--texto-principal);
+    }
+    .btn-consentimiento {
+        background: rgba(0, 255, 102, 0.1);
+        color: var(--acento-terminal);
+        border: 1px solid var(--acento-terminal);
+        padding: 12px 20px;
+        border-radius: 6px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+    }
+    .btn-consentimiento:hover:not(:disabled) {
+        background: var(--acento-terminal);
+        color: #000000;
+        box-shadow: 0 0 18px rgba(0, 255, 102, 0.35);
+    }
+    .btn-consentimiento.firmado {
+        background: transparent;
+        border-color: rgba(0, 255, 102, 0.35);
+        cursor: default;
+    }
+    @media (max-width: 768px) {
+        .cuadricula-roe {
+            grid-template-columns: 1fr;
+        }
+        .item-legal {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .caja-consentimiento {
+            flex-direction: column;
+            align-items: stretch;
+            text-align: left;
+        }
+        .btn-consentimiento {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>

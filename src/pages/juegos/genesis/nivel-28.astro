@@ -1,0 +1,33 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    nivel: 28,
+    etiqueta: 'FORENSE EN REPOSITORIOS II',
+    titulo: 'Ramas Paralelas',
+    subtitulo: 'Enumera ramas de desarrollo ocultas y etiquetas (tags) dentro de sistemas de control de versiones.',
+    ticket: '[TICKET #VTX-5012 // AUDITORÍA DE RAMAS GIT]',
+    severidad: 'ALTA',
+    hashObjetivo: 'c45c0b974fcbd36bfa124602ca02c0c6b36533460709b5294986897fd6d3687d',
+    herramientas: ['git', 'cat', 'ls'],
+    enlaces: [
+        {
+            texto: '"como listar todas las ramas ocultas y etiquetas tags en git"',
+            url: 'https://www.google.com/search?q=como+listar+todas+las+ramas+ocultas+y+etiquetas+tags+en+git'
+        },
+        {
+            texto: '"cambiar de rama o inspeccionar un tag en git con git checkout o git show"',
+            url: 'https://www.google.com/search?q=cambiar+de+rama+o+inspeccionar+un+tag+en+git+con+git+checkout+o+git+show'
+        }
+    ]
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        En la rama principal (<code class="codigo-linea">main</code>) del repositorio no existe rastro de credenciales ni en el estado actual ni en su historial directo. Sin embargo, el equipo de desarrollo dejó ramas experimentales y etiquetas de versión sin purgar.
+    </span>
+    <span slot="objetivo">
+        Inicia sesión como <code class="codigo-linea">genesis28</code>, enumera todas las ramas y etiquetas (<code class="codigo-linea">tags</code>) existentes en el proyecto Git e inspecciona sus objetos hasta hallar el secreto.
+    </span>
+</ChallengeLayout>
