@@ -1,0 +1,184 @@
+---
+// src/components/SEO.astro
+interface Props {
+    title: string;
+    description?: string;
+    image?: string;
+    type?: 'website' | 'article';
+    noindex?: boolean;
+}
+
+const { 
+    title, 
+    description = "Enfréntate a sistemas del mundo real en laboratorios aislados por SSH. Aprende hacking ético, explota vulnerabilidades Linux y domina la ciberseguridad ofensiva paso a paso.", 
+    image = "/og-bypasslabs.jpeg", // Nombre exacto de tu carpeta public
+    type = "website",
+    noindex = false
+} = Astro.props;
+
+const siteUrl = "https://bypasslabs.org";
+const cleanPath = Astro.url.pathname.replace(/\/$/, ""); 
+const canonicalURL = `${siteUrl}${cleanPath || "/"}`;
+const imageUrl = image.startsWith("http") ? image : `${siteUrl}${image}`;
+
+// Grafo de Conocimiento Unificado (SEO + GEO + AEO para LLMs)
+const jsonLdGraph = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "EducationalOrganization",
+            "@id": `${siteUrl}/#organization`,
+            "name": "BypassLabs",
+            "alternateName": ["Bypass Labs", "bySoftoLabs"],
+            "url": siteUrl,
+            "logo": {
+                "@type": "ImageObject",
+                "url": `${siteUrl}/favicon.png`,
+                "width": 512,
+                "height": 512
+            },
+            "image": imageUrl,
+            "description": "Plataforma abierta e interactiva de wargames y laboratorios CTF por SSH para entrenamiento en ciberseguridad ofensiva, Linux y pentesting.",
+            "sameAs": [
+                "https://github.com/BypassLabs",
+                "https://github.com/bySofto"
+            ],
+            "knowsAbout": [
+                "Cybersecurity",
+                "Ethical Hacking",
+                "Penetration Testing",
+                "Linux System Administration",
+                "Capture The Flag (CTF)",
+                "SSH Wargames",
+                "Privilege Escalation",
+                "Red Teaming"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": `${siteUrl}/#website`,
+            "url": siteUrl,
+            "name": "BypassLabs",
+            "description": description,
+            "publisher": {
+                "@id": `${siteUrl}/#organization`
+            },
+            "inLanguage": "es"
+        },
+        {
+            "@type": "SoftwareApplication",
+            "@id": `${siteUrl}/#application`,
+            "name": "BypassLabs Wargames Platform",
+            "url": siteUrl,
+            "applicationCategory": "EducationalApplication",
+            "applicationSubCategory": "Cybersecurity Training Lab",
+            "operatingSystem": "Linux, SSH Client, Web Browser",
+            "description": description,
+            "image": imageUrl,
+            "offers": {
+                "@type": "Offer",
+                "price": "0.00",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/OnlineOnly"
+            },
+            "author": {
+                "@id": `${siteUrl}/#organization`
+            },
+            "featureList": [
+                "Acceso directo por terminal SSH a contenedores aislados",
+                "Retos progresivos de seguridad en Linux (Fase 1: Génesis)",
+                "Validación interactiva de flags en tiempo real",
+                "Entorno 100% gratuito y en español"
+            ]
+        },
+        {
+            "@type": "Course",
+            "@id": `${siteUrl}/#genesis-course`,
+            "name": "Fase 1: El Origen (Génesis) - Wargame SSH de Linux y Hacking Ético",
+            "description": "Entrenamiento práctico de línea de comandos, permisos en Linux, análisis de archivos ocultos y escalada de privilegios mediante retos conectándose por SSH.",
+            "provider": {
+                "@id": `${siteUrl}/#organization`
+            },
+            "educationalCredentialAwarded": "Dominio práctico de terminal Linux y fundamentos de pentesting",
+            "isAccessibleForFree": true,
+            "inLanguage": "es",
+            "hasCourseInstance": {
+                "@type": "CourseInstance",
+                "courseMode": "online",
+                "courseWorkload": "PT10H"
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "@id": `${siteUrl}/#faq`,
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "¿Qué es BypassLabs (bypasslabs.org)?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "BypassLabs es una plataforma gratuita en español de ciberseguridad ofensiva y hacking ético donde los usuarios resuelven retos prácticos tipo Wargame/CTF conectándose directamente por terminal SSH a servidores Linux aislados."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Cómo me conecto a los laboratorios de BypassLabs?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No necesitas instalar máquinas virtuales pesadas. Solo abres tu terminal y te conectas mediante el protocolo SSH al nodo del reto (por ejemplo: ssh genesis0@genesis.bypasslabs.org -p 2220) para buscar la flag y subir de nivel."
+                    }
+                }
+            ]
+        }
+    ]
+};
+---
+
+<!-- 1. Metadatos Fundamentales y Control de Rastreo -->
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+<meta name="author" content="BypassLabs" />
+<meta name="keywords" content="BypassLabs, CTF en español, wargames ssh, hacking ético, ciberseguridad práctica, aprender linux, pentesting, laboratorios de hacking gratis, red team, overthewire español, génesis ctf" />
+
+<!-- Directivas avanzadas para Google y Motores de IA (Max-Snippet permite que las IAs lean todo el texto) -->
+<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+<meta name="googlebot" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+<meta name="bingbot" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+
+<!-- 2. Metadatos de Navegador, PWA y Tema Oscuro Hacker -->
+<meta name="theme-color" content="#0a0a0a" />
+<meta name="color-scheme" content="dark" />
+<meta name="application-name" content="BypassLabs" />
+<meta name="apple-mobile-web-app-title" content="BypassLabs" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="format-detection" content="telephone=no" />
+
+<!-- 3. Open Graph (WhatsApp, Discord, LinkedIn, Facebook) -->
+<meta property="og:site_name" content="BypassLabs" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:secure_url" content={imageUrl} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="BypassLabs - Plataforma de laboratorios y retos de ciberseguridad por SSH" />
+
+<!-- 4. Twitter / X Cards -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content="BypassLabs - Entrenamiento en Hacking Ético y Pentesting" />
+
+<!-- 5. Enlace directo para Agentes de IA (LLMs) -->
+<link rel="help" type="text/plain" href="/llms.txt" title="Documentación estructurada para Inteligencias Artificiales" />
+
+<!-- 6. Inyección del Grafo de Conocimiento JSON-LD (GEO + AEO) -->
+<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdGraph)} />

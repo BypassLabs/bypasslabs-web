@@ -1,0 +1,10 @@
+/* TEAM */
+Developer: Julio César Navarro (bySofto)
+Role: Infrastructure & Software Engineer
+Site: https://bypasslabs.org
+
+/* SITE */
+Last update: 2026
+Language: Spanish
+Framework: Astro, Tailwind CSS
+Infrastructure: Cloudflare Pages & OVH VPS

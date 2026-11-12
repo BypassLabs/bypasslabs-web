@@ -2,24 +2,39 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="BypassLabs: Inicio">
+<Layout 
+    title="BypassLabs: Laboratorios de Hacking Ético y Ciberseguridad en Español"
+    description="Aprende hacking ético y Linux en laboratorios reales por SSH. Resuelve retos CTF paso a paso, sin máquinas virtuales pesadas. 100% gratis y en español."
+>
     <div class="contenedor-principal">
+        <!-- 1. HERO / PORTADA -->
         <section class="portada revelar-scroll">
             <div class="estado-portada">
-                <span class="punto-ping"></span> Servidores Vórtex Corp: En línea
+                <span class="punto-ping"></span> Servidores WaWi Corp: En línea
             </div>
-            <h1>Laboratorios de Ciberseguridad: Pasa de la teoría a la práctica</h1>
+            <h1>Aprende Hacking Ético y Linux en Laboratorios Reales</h1>
             <p class="texto-portada">
-                Enfréntate a sistemas del mundo real en laboratorios aislados. Aprende, explota vulnerabilidades y domina la seguridad informática paso a paso.
+                Olvida la teoría larga. Entra desde tu propia terminal y supera retos prácticos de seguridad informática paso a paso. Es 100% gratis y en español.
             </p>
+            <div class="botones-portada">
+                <a href="#juegos" class="btn-primario">
+                    Explorar Laboratorios
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                </a>
+                <a href="/juegos/genesis/nivel-0" class="btn-secundario">
+                    <span class="prompt-icono">&gt;_</span> Iniciar Fase 1: Génesis
+                </a>
+            </div>
         </section>
+
+        <!-- 2. PROPUESTA DE VALOR (POR QUÉ BYPASSLABS) -->
         <section class="seccion-bloque">
             <div class="cabecera-zigzag alinear-derecha revelar-scroll">
                 <div class="linea-decorativa"></div>
                 <div class="textos-cabecera">
                     <span class="pill-tag tag-verde">ARQUITECTURA TÁCTICA</span>
-                    <h2>Entrenamiento táctico sin simulaciones falsas</h2>
-                    <p>Cada entorno está diseñado sobre contenedores reales para replicar fallos de infraestructura que encontrarás en auditorías profesionales.</p>
+                    <h2>Entrenamiento práctico sin teoría aburrida</h2>
+                    <p>Creamos servidores reales en la nube. Aquí aprendes atacando sistemas de verdad. Sin rodeos ni instalaciones complicadas.</p>
                 </div>
             </div>
 
@@ -30,7 +45,7 @@ import Layout from '../layouts/Layout.astro';
                         <span class="pill-mini">TERMINAL NATIVA</span>
                     </div>
                     <h3>Acceso SSH Directo</h3>
-                    <p>Sin interfaces web artificiales. Conéctate directamente desde tu propia terminal en Linux y opera como en una intrusión real.</p>
+                    <p>No descargues máquinas virtuales pesadas. Abre tu consola, escribe un comando y entra directo al servidor.</p>
                 </article>
 
                 <article class="tarjeta-info revelar-scroll">
@@ -38,8 +53,8 @@ import Layout from '../layouts/Layout.astro';
                         <span class="indice-minimal">02</span>
                         <span class="pill-mini">SANDBOX DEDICADO</span>
                     </div>
-                    <h3>Aislamiento Total</h3>
-                    <p>Máquinas vulnerables desplegadas bajo demanda donde puedes ejecutar exploits, romper servicios y analizar tráfico sin restricciones.</p>
+                    <h3>Retos Progresivos (CTF)</h3>
+                    <p>Avanza nivel por nivel. Busca fallos reales, descubre claves ocultas y gana el control total del sistema.</p>
                 </article>
 
                 <article class="tarjeta-info revelar-scroll">
@@ -47,22 +62,67 @@ import Layout from '../layouts/Layout.astro';
                         <span class="indice-minimal">03</span>
                         <span class="pill-mini">RUTA OFENSIVA</span>
                     </div>
-                    <h3>Progresión Técnica</h3>
-                    <p>Rutas estructuradas desde la administración profunda de sistemas UNIX hasta corrupción de memoria y explotación de binarios.</p>
+                    <h3>Entorno 100% Aislado</h3>
+                    <p>Practica sin miedo a dañar tu equipo. Nuestros contenedores Linux te dan un espacio seguro para probar ataques.</p>
                 </article>
             </div>
         </section>
+
+        <!-- 3. METODOLOGÍA GENERAL EN 3 PASOS -->
+        <section class="seccion-bloque">
+            <div class="cabecera-zigzag alinear-izquierda revelar-scroll">
+                <div class="textos-cabecera">
+                    <span class="pill-tag tag-verde">METODOLOGÍA DE JUEGO</span>
+                    <h2>Tu ciclo de hacking en 3 pasos</h2>
+                    <p>Cada módulo sigue un flujo claro. Elige tu reto, analiza el objetivo y captura la bandera para subir de rango.</p>
+                </div>
+                <div class="linea-decorativa"></div>
+            </div>
+
+            <div class="grid-3-columnas">
+                <article class="tarjeta-info tarjeta-paso revelar-scroll">
+                    <div class="top-tarjeta-info">
+                        <span class="indice-minimal">PASO 1</span>
+                        <span class="pill-mini">SELECCIÓN</span>
+                    </div>
+                    <h3>Elige tu Objetivo</h3>
+                    <p>Explora nuestro catálogo de wargames. Puedes empezar desde cero en Linux o probar retos web, cripto y forense.</p>
+                </article>
+
+                <article class="tarjeta-info tarjeta-paso revelar-scroll">
+                    <div class="top-tarjeta-info">
+                        <span class="indice-minimal">PASO 2</span>
+                        <span class="pill-mini">INTRUSIÓN</span>
+                    </div>
+                    <h3>Conecta y Audita</h3>
+                    <p>Entra al laboratorio por terminal o navegador. Lee la misión, usa las herramientas sugeridas y busca la brecha.</p>
+                </article>
+
+                <article class="tarjeta-info tarjeta-paso revelar-scroll">
+                    <div class="top-tarjeta-info">
+                        <span class="indice-minimal">PASO 3</span>
+                        <span class="pill-mini">ESCALADA</span>
+                    </div>
+                    <h3>Captura la Flag</h3>
+                    <p>Explota el fallo para obtener la contraseña secreta (flag). Úsala para desbloquear el siguiente nivel de la red.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. CATÁLOGO DE JUEGOS (NODOS DE INFILTRACIÓN) -->
         <section id="juegos" class="seccion-intro-nodos revelar-scroll">
             <span class="pill-tag tag-verde">RED DE OBJETIVOS</span>
             <h2>Nodos de Infiltración</h2>
-            <p>Supera los niveles en orden o explora las áreas de auditoría. A mayor profundidad en la red, más críticas son las defensas del sistema.</p>
+            <p>Supera los niveles en orden o explora las áreas de auditoría. Cuanto más bajas en la red, más fuertes son las defensas.</p>
         </section>
+
+        <!-- CLUSTER ALPHA -->
         <section class="bloque-cluster ambiente-alpha">
             <div class="cabecera-zigzag alinear-izquierda revelar-scroll">
                 <div class="textos-cabecera">
                     <span class="pill-tag tag-alpha">RECONOCIMIENTO Y PERÍMETRO</span>
                     <h2>Cluster Alpha</h2>
-                    <p>Dominio del sistema operativo base, auditoría de aplicaciones web y análisis de tráfico en redes perimetrales.</p>
+                    <p>Domina la base del sistema Linux. Audita páginas web y analiza el tráfico que circula por la red.</p>
                 </div>
                 <div class="linea-decorativa"></div>
             </div>
@@ -89,7 +149,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                         <h3 class="titulo-lab">Génesis</h3>
                         <p class="desc-lab">
-                            <span class="lore-highlight">El principio de todo.</span> Domina la terminal UNIX desde las raíces: navegación, manipulación de texto, regex, permisos POSIX y demonios.
+                            <span class="lore-highlight">El principio de todo.</span> Domina la terminal Linux desde cero. Aprende a navegar carpetas, leer archivos ocultos y gestionar permisos.
                         </p>
                         <div class="footer-card">
                             <div class="tags-herramientas">
@@ -101,6 +161,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                     </div>
                 </a>
+
                 <div class="card-lab bloqueado revelar-scroll" style="--c-rgb: 34, 197, 94;" data-nombre="Babel">
                     <div class="arte-card">
                         <svg class="patron-arte" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
@@ -131,7 +192,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                         <h3 class="titulo-lab encriptable" data-texto="Babel">Babel</h3>
                         <p class="desc-lab">
-                            <span class="lore-highlight">El caos de los lenguajes.</span> Confunde al servidor mediante inyección SQL, XSS, manipulación de cabeceras HTTP y fallos OWASP.
+                            <span class="lore-highlight">El caos de los lenguajes.</span> Engaña al servidor web. Practica inyección SQL, ataques XSS, cambio de cabeceras HTTP y fallos OWASP.
                         </p>
                         <div class="footer-card">
                             <div class="tags-herramientas">
@@ -145,6 +206,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                     </div>
                 </div>
+
                 <div class="card-lab bloqueado revelar-scroll" style="--c-rgb: 6, 182, 212;" data-nombre="Querubín">
                     <div class="arte-card">
                         <svg class="patron-arte" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
@@ -179,7 +241,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                         <h3 class="titulo-lab encriptable" data-texto="Querubín">Querubín</h3>
                         <p class="desc-lab">
-                            <span class="lore-highlight">El guardián de las rutas.</span> Burla la vigilancia perimetral: interceptación de tráfico PCAP, envenenamiento ARP y escaneo de puertos.
+                            <span class="lore-highlight">El guardián de las rutas.</span> Supera la defensa de red. Captura tráfico vivo, analiza paquetes PCAP, usa Nmap y desvía rutas ARP.
                         </p>
                         <div class="footer-card">
                             <div class="tags-herramientas">
@@ -195,13 +257,15 @@ import Layout from '../layouts/Layout.astro';
                 </div>
             </div>
         </section>
+
+        <!-- CLUSTER BETA -->
         <section class="bloque-cluster ambiente-beta">
             <div class="cabecera-zigzag alinear-derecha revelar-scroll">
                 <div class="linea-decorativa"></div>
                 <div class="textos-cabecera">
-                    <span class="pill-tag tag-beta">CRIPTOGRAFÍA, FORENSE Y PIVOTING</span>
+                    <span class="pill-tag tag-beta">CRIPTOGRAFÍA, FORENSE Y REVERSING</span>
                     <h2>Cluster Beta</h2>
-                    <p>Descifrado de secretos, reconstrucción de evidencia oculta y movimiento lateral hacia subredes internas aisladas.</p>
+                    <p>Descifra mensajes ocultos. Recupera pruebas borradas del sistema y analiza cómo funcionan los programas por dentro.</p>
                 </div>
             </div>
 
@@ -230,7 +294,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                         <h3 class="titulo-lab encriptable" data-texto="Parábola">Parábola</h3>
                         <p class="desc-lab">
-                            <span class="lore-highlight">Verdades ocultas a simple vista.</span> Quebranta algoritmos de cifrado, ataca hashes débiles, vulnera RSA y falsifica firmas digitales.
+                            <span class="lore-highlight">Verdades ocultas a simple vista.</span> Rompe códigos secretos. Ataca hashes débiles, vulnera claves RSA y analiza firmas digitales.
                         </p>
                         <div class="footer-card">
                             <div class="tags-herramientas">
@@ -268,7 +332,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                         <h3 class="titulo-lab encriptable" data-texto="Lázaro">Lázaro</h3>
                         <p class="desc-lab">
-                            <span class="lore-highlight">Los muertos hablan.</span> Resucita evidencia eliminada: análisis de metadatos, carving de discos, esteganografía y volcados de memoria RAM.
+                            <span class="lore-highlight">Los muertos hablan.</span> Recupera evidencia borrada. Analiza metadatos ocultos, extrae secretos en imágenes y lee volcados de memoria RAM.
                         </p>
                         <div class="footer-card">
                             <div class="tags-herramientas">
@@ -306,7 +370,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                         <h3 class="titulo-lab encriptable" data-texto="Ezequiel">Ezequiel</h3>
                         <p class="desc-lab">
-                            <span class="lore-highlight">Uniendo los huesos secos.</span> Reconstruye la lógica compilada: desensamblaje de binarios, lectura de Assembly y llamadas al sistema.
+                            <span class="lore-highlight">Uniendo los huesos secos.</span> Analiza programas compilados. Desarma binarios, lee código Assembly y entiende cómo piensa el procesador.
                         </p>
                         <div class="footer-card">
                             <div class="tags-herramientas">
@@ -320,23 +384,21 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                     </div>
                 </div>
-                
-              
             </div>
         </section>
 
+        <!-- CLUSTER OMEGA -->
         <section class="bloque-cluster ambiente-omega">
             <div class="cabecera-zigzag alinear-izquierda revelar-scroll">
                 <div class="textos-cabecera">
                     <span class="pill-tag tag-omega">CORRUPCIÓN INTERNA Y KERNEL</span>
                     <h2>Cluster Omega</h2>
-                    <p>Ingeniería inversa de binarios, escalada de privilegios hasta root y explotación de memoria a bajo nivel.</p>
+                    <p>Salta entre redes ocultas. Escala privilegios hasta ser administrador root y explota la memoria del sistema.</p>
                 </div>
                 <div class="linea-decorativa"></div>
             </div>
 
             <div class="grid-cluster">
-                
                 <div class="card-lab bloqueado revelar-scroll" style="--c-rgb: 245, 158, 11;" data-nombre="Purgatorio">
                     <div class="arte-card">
                         <svg class="patron-arte" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
@@ -358,7 +420,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                         <h3 class="titulo-lab encriptable" data-texto="Purgatorio">Purgatorio</h3>
                         <p class="desc-lab">
-                            <span class="lore-highlight">El espacio de transición.</span> Atraviesa redes ocultas mediante enrutamiento dinámico, túneles SSH y proxychains.
+                            <span class="lore-highlight">El espacio de transición.</span> Cruza redes internas ocultas. Crea túneles por SSH, salta entre servidores y usa proxies dinámicos.
                         </p>
                         <div class="footer-card">
                             <div class="tags-herramientas">
@@ -371,6 +433,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                     </div>
                 </div>
+
                 <div class="card-lab bloqueado revelar-scroll" style="--c-rgb: 244, 63, 94;" data-nombre="Lucifer">
                     <div class="arte-card">
                         <svg class="patron-arte" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
@@ -393,7 +456,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                         <h3 class="titulo-lab encriptable" data-texto="Lucifer">Lucifer</h3>
                         <p class="desc-lab">
-                            <span class="lore-highlight">El ascenso prohibido.</span> Rebélate desde el usuario más bajo hasta root: abuso de SUID, tareas cron, capacidades y secuestro de variables.
+                            <span class="lore-highlight">El ascenso prohibido.</span> Sube desde el usuario más bajo hasta root. Explota permisos SUID, tareas cron y variables del sistema.
                         </p>
                         <div class="footer-card">
                             <div class="tags-herramientas">
@@ -407,6 +470,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                     </div>
                 </div>
+
                 <div class="card-lab bloqueado revelar-scroll" style="--c-rgb: 220, 38, 38;" data-nombre="Apocalipsis">
                     <div class="arte-card">
                         <svg class="patron-arte" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
@@ -431,7 +495,7 @@ import Layout from '../layouts/Layout.astro';
                         </div>
                         <h3 class="titulo-lab encriptable" data-texto="Apocalipsis">Apocalipsis</h3>
                         <p class="desc-lab">
-                            <span class="lore-highlight">El colapso absoluto.</span> Corrupción de memoria a bajo nivel, Buffer Overflows, cadenas ROP, bypass de ASLR y ejecución de Shellcodes.
+                            <span class="lore-highlight">El colapso absoluto.</span> Domina el bajo nivel. Provoca fallos de memoria, usa Buffer Overflows, arma cadenas ROP y ejecuta tu shellcode.
                         </p>
                         <div class="footer-card">
                             <div class="tags-herramientas">
@@ -448,6 +512,29 @@ import Layout from '../layouts/Layout.astro';
             </div>
         </section>
 
+        <!-- 5. PREGUNTAS FRECUENTES (OPTIMIZACIÓN AEO / GEO Y LEGIBILIDAD) -->
+        <section class="seccion-bloque seccion-faq revelar-scroll">
+            <div class="seccion-intro-nodos intro-faq">
+                <span class="pill-tag tag-verde">RESPUESTAS DIRECTAS</span>
+                <h2>Preguntas Frecuentes sobre BypassLabs</h2>
+                <p>Todo lo que necesitas saber antes de iniciar tu primera conexión en nuestros servidores.</p>
+            </div>
+
+            <div class="grid-faq">
+                <article class="tarjeta-info">
+                    <h3>¿Qué es BypassLabs?</h3>
+                    <p>Es una plataforma educativa y gratuita en español. Te permite practicar hacking ético y Linux mediante retos tipo CTF conectándote directo por SSH.</p>
+                </article>
+                <article class="tarjeta-info">
+                    <h3>¿Necesito instalar algo para jugar?</h3>
+                    <p>No necesitas instalar programas pesados ni máquinas virtuales. Solo abres la terminal de tu sistema en Windows, Linux o macOS y te conectas al servidor.</p>
+                </article>
+                <article class="tarjeta-info">
+                    <h3>¿Por qué módulo debo empezar?</h3>
+                    <p>Te recomendamos iniciar en el nodo Génesis. Ahí dominas la consola de comandos desde el Nivel 0 antes de pasar a retos de red o web.</p>
+                </article>
+            </div>
+        </section>
     </div>
 </Layout>
 
@@ -511,7 +598,64 @@ import Layout from '../layouts/Layout.astro';
         font-size: 1.15rem;
         max-width: 680px;
         line-height: 1.65;
-        margin: 0;
+        margin: 0 0 34px 0;
+    }
+
+    .botones-portada {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .btn-primario {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #10b981;
+        color: #04130d;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.88rem;
+        font-weight: 700;
+        padding: 14px 26px;
+        border-radius: 10px;
+        text-decoration: none;
+        box-shadow: 0 0 25px rgba(16, 185, 129, 0.35);
+        transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primario:hover {
+        background: #34d399;
+        transform: translateY(-3px);
+        box-shadow: 0 0 35px rgba(52, 211, 153, 0.55);
+    }
+
+    .btn-secundario {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(12, 16, 23, 0.85);
+        color: #e2e8f0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.86rem;
+        font-weight: 600;
+        padding: 14px 24px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        text-decoration: none;
+        transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-secundario:hover {
+        transform: translateY(-3px);
+        border-color: rgba(16, 185, 129, 0.5);
+        background: #10151f;
+    }
+
+    .prompt-icono {
+        color: #00ff66;
+        font-weight: 700;
     }
 
     .pill-tag {
@@ -551,6 +695,12 @@ import Layout from '../layouts/Layout.astro';
         max-width: 680px;
         margin-left: auto;
         margin-right: auto;
+        scroll-margin-top: 40px;
+    }
+
+    .intro-faq {
+        margin-top: 30px;
+        margin-bottom: 38px;
     }
 
     .seccion-intro-nodos h2 {
@@ -616,7 +766,8 @@ import Layout from '../layouts/Layout.astro';
         background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent);
     }
 
-    .grid-3-columnas {
+    .grid-3-columnas,
+    .grid-faq {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 22px;
@@ -687,6 +838,7 @@ import Layout from '../layouts/Layout.astro';
         border-radius: 40px;
         transition: opacity 0.5s ease;
     }
+
     .grid-cluster {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -882,7 +1034,8 @@ import Layout from '../layouts/Layout.astro';
 
     @media (max-width: 1024px) {
         .grid-cluster,
-        .grid-3-columnas {
+        .grid-3-columnas,
+        .grid-faq {
             grid-template-columns: repeat(2, 1fr);
         }
     }
@@ -900,14 +1053,14 @@ import Layout from '../layouts/Layout.astro';
             width: 100%;
         }
         .grid-cluster,
-        .grid-3-columnas {
+        .grid-3-columnas,
+        .grid-faq {
             grid-template-columns: 1fr;
         }
     }
 </style>
 
 <script is:inline>
-
     const observador = new IntersectionObserver((entradas) => {
         entradas.forEach((entrada) => {
             if (entrada.isIntersecting) {

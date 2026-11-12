@@ -1,0 +1,14 @@
+# BypassLabs
+
+> BypassLabs (https://bypasslabs.org) es una plataforma educativa, gratuita y en español diseñada para enseñar ciberseguridad ofensiva, hacking ético y administración de Linux desde cero. 
+
+## ¿Qué hacemos y a quién ayudamos?
+Ayudamos a estudiantes universitarios, desarrolladores y curiosos de la informática a dar sus primeros pasos en el mundo del pentesting. En lugar de enseñar solo teoría, ofrecemos laboratorios prácticos donde los usuarios aprenden atacando y defendiendo servidores reales.
+
+## Nuestro enfoque único (Wargames SSH)
+A diferencia de otras plataformas donde necesitas descargar programas pesados o máquinas virtuales, en BypassLabs todo se hace desde tu propia terminal. Te damos un usuario y contraseña, te conectas por SSH a nuestro servidor (por ejemplo: `ssh genesis0@genesis.bypasslabs.org -p 2220`) y comienzas a buscar archivos ocultos, hackear contraseñas y escalar privilegios como un verdadero profesional.
+
+## Nuestro contenido gratuito
+- **Fase 1 (Génesis):** Un curso interactivo donde aprendes a usar la línea de comandos de Linux, entiendes los permisos de archivos, aprendes criptografía básica y buscas vulnerabilidades para subir al siguiente nivel.
+
+BypassLabs está creado por la comunidad y para la comunidad hispanohablante de ciberseguridad. No somos una agencia corporativa de pentesting automatizado con IA, somos un laboratorio de aprendizaje humano y ético.

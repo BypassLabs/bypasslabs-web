@@ -4,81 +4,44 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingActions from '../components/FloatingActions.astro';
 import MouseGlow from '../components/MouseGlow.astro'; 
+import SEO from '../components/SEO.astro';
 import '../styles/global.css';
 
 interface Props {
-	title: string;
+    title: string;
     description?: string;
     image?: string;
 }
 
 const { 
     title, 
-    description = "Enfréntate a sistemas del mundo real en laboratorios aislados. Aprende, explota vulnerabilidades y domina la seguridad informática paso a paso.",
-    image = "/og-bypasslabs.jpg"
+    description = "Enfréntate a sistemas del mundo real en laboratorios aislados por SSH. Aprende hacking ético, explota vulnerabilidades Linux y domina la ciberseguridad ofensiva paso a paso.",
+    image = "/og-bypasslabs.jpeg"
 } = Astro.props;
-
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://bypasslabs.org');
 ---
 
 <!doctype html>
-<html lang="es">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/png" href="/favicon.png" />
-		<meta name="generator" content={Astro.generator} />
-        
+<html lang="es" class="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/favicon.png" />
+        <meta name="generator" content={Astro.generator} />
         <script data-goatcounter="https://bypasslabs.goatcounter.com/count" async src="//gc.zgo.at/count.js" is:inline></script>
-
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        <link rel="canonical" href={canonicalURL} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={canonicalURL} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:image" content={new URL(image, canonicalURL)} />
-        <meta property="og:site_name" content="BypassLabs" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:url" content={canonicalURL} />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={new URL(image, canonicalURL)} />
-
-        <script type="application/ld+json" is:inline set:html={JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "EducationalOrganization",
-            "name": "BypassLabs",
-            "url": "https://bypasslabs.org",
-            "logo": "https://bypasslabs.org/favicon.png",
-            "description": "Plataforma de entrenamiento en ciberseguridad ofensiva. Laboratorios aislados, máquinas vulnerables y retos de hacking ético.",
-            "sameAs": [
-                "https://github.com/bySofto",
-                "https://discord.gg/tu-enlace"
-            ],
-            "offers": {
-                "@type": "Offer",
-                "category": "Cybersecurity Training",
-                "availability": "https://schema.org/OnlineOnly"
-            }
-        })} />
-	</head>
-	<body>
+        <SEO title={title} description={description} image={image} />
+    </head>
+    <body>
         <FondoMatrix />
         <MouseGlow />
         <Header />
-        
         <main>
-            <slot />
+        <slot />
         </main>
-        
         <FloatingActions />
         <Footer />
-	</body>
+    </body>
 </html>

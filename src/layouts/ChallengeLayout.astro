@@ -57,7 +57,7 @@ const textoBotonSiguiente = esUltimoNivel
         <div class="fila-inteligencia">
             <span class="etiqueta-inteligencia">HERRAMIENTAS SUGERIDAS:</span>
             <div class="herramientas-lista">
-                {herramientas.map((herramienta) => (
+                {herramientas.map((herramienta: string) => (
                     <code class="codigo-linea">{herramienta}</code>
                 ))}
             </div>
@@ -65,7 +65,7 @@ const textoBotonSiguiente = esUltimoNivel
         <div class="fila-inteligencia">
             <span class="etiqueta-inteligencia">INVESTIGACIÓN RECOMENDADA:</span>
             <ul class="enlaces-inteligencia">
-                {enlaces.map((enlace) => (
+                {enlaces.map((enlace: { url: string; texto: string }) => (
                     <li>
                         <a href={enlace.url} target="_blank" rel="noopener noreferrer">{enlace.texto}</a>
                     </li>
