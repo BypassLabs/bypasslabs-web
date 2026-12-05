@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 0,
+    "etiqueta": "REENVÍO LOCAL",
+    "titulo": "La Primera Puerta",
+    "subtitulo": "Un túnel SSH de reenvío local (-L) para alcanzar un servidor interno que no ves desde tu nodo.",
+    "ticket": "[TICKET #PRG-4001 // REENVÍO LOCAL]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "c436ab83bab9684ccf3f52134fa5217c7473f8511b00d3679bf376adf9868a27",
+    "herramientas": [
+        "ssh -L",
+        "curl",
+        "Pivoting"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"ssh local port forwarding -L ejemplo\"",
+            "url": "https://www.google.com/search?q=ssh+local+port+forwarding+-L+ejemplo"
+        },
+        {
+            "texto": "\"que es pivoting en pentesting\"",
+            "url": "https://www.google.com/search?q=que+es+pivoting+en+pentesting"
+        }
+    ],
+    "juego": "Purgatorio",
+    "totalNiveles": 3,
+    "puertoSsh": 2226,
+    "textoClaveInicial": "purgatorio0"
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Tienes un punto de apoyo en el pivote (salto), que además toca la red interna 10.70.1.0/24. Tú no la alcanzas directamente.
+    </span>
+    <span slot="objetivo">
+        Monta un reenvío local por el pivote hacia el servidor interno 10.70.1.20:80 (ssh -L) y consulta su página para obtener la flag.
+    </span>
+</ChallengeLayout>

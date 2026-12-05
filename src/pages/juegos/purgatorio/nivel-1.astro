@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 1,
+    "etiqueta": "PROXY DINÁMICO",
+    "titulo": "Un Túnel para Todo",
+    "subtitulo": "Un proxy SOCKS dinámico (-D) con proxychains para descubrir y alcanzar toda la red interna.",
+    "ticket": "[TICKET #PRG-4002 // PROXY DINÁMICO]",
+    "severidad": "ALTA",
+    "hashObjetivo": "3b3c11fcfdbea2952b683a0031ce0de21f434365b440404b6944383012ffc793",
+    "herramientas": [
+        "ssh -D",
+        "proxychains",
+        "nmap"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"ssh dynamic port forwarding -D socks proxy\"",
+            "url": "https://www.google.com/search?q=ssh+dynamic+port+forwarding+-D+socks+proxy"
+        },
+        {
+            "texto": "\"proxychains nmap scan a traves de socks\"",
+            "url": "https://www.google.com/search?q=proxychains+nmap+scan+a+traves+de+socks"
+        }
+    ],
+    "juego": "Purgatorio",
+    "totalNiveles": 3,
+    "puertoSsh": 2226
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        La red interna tiene más de un servidor y quieres recorrerla sin abrir un túnel por cada puerto.
+    </span>
+    <span slot="objetivo">
+        Levanta un proxy SOCKS dinámico por el pivote (ssh -D) y usa proxychains para descubrir y consultar el servidor de respaldos. La flag está en su página.
+    </span>
+</ChallengeLayout>

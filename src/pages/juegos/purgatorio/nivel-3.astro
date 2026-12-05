@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 3,
+    "etiqueta": "DOBLE PIVOTE",
+    "titulo": "Hasta el Núcleo",
+    "subtitulo": "El doble pivote final: a través del pivote y del objetivo, alcanza la bóveda del núcleo aislado.",
+    "ticket": "[TICKET #PRG-4004 // DOBLE PIVOTE]",
+    "severidad": "CRÍTICA",
+    "hashObjetivo": "8d6024e385b2e4fcacefe44bdfa26b48fb5add1f0c5f7d3cf9f64b6ee30a3e93",
+    "herramientas": [
+        "Doble pivote",
+        "ssh -J",
+        "ssh -L"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"doble pivote ssh para red aislada\"",
+            "url": "https://www.google.com/search?q=doble+pivote+ssh+para+red+aislada"
+        },
+        {
+            "texto": "\"acceder a red interna de segundo nivel ssh\"",
+            "url": "https://www.google.com/search?q=acceder+a+red+interna+de+segundo+nivel+ssh"
+        }
+    ],
+    "juego": "Purgatorio",
+    "totalNiveles": 3,
+    "puertoSsh": 2226
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        La bóveda (10.70.2.20:8080) vive en el núcleo 10.70.2.0/24, solo alcanzable desde el objetivo, que es doblemente conectado.
+    </span>
+    <span slot="objetivo">
+        Encadena el salto por el pivote hasta el objetivo y, desde él, reenvía la bóveda del núcleo hasta tu nodo para capturar la flag final de Purgatorio.
+    </span>
+</ChallengeLayout>
