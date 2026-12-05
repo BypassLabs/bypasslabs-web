@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 7,
+    "etiqueta": "INYECCIÓN DE COMANDOS",
+    "titulo": "Diagnóstico Peligroso",
+    "subtitulo": "Encadena comandos del sistema dentro de un campo que el servidor pasa a la terminal.",
+    "ticket": "[TICKET #BBL-7191 // INYECCIÓN DE COMANDOS]",
+    "severidad": "CRÍTICA",
+    "hashObjetivo": "74d89dd7ac540748ced90dd25e6f80f9abc826bc881291fe34ff1b6971caf140",
+    "herramientas": [
+        ";",
+        "&&",
+        "|"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"inyeccion de comandos os command injection ejemplo\"",
+            "url": "https://www.google.com/search?q=inyeccion+de+comandos+os+command+injection+ejemplo"
+        },
+        {
+            "texto": "\"separadores de comandos linux ; && |\"",
+            "url": "https://www.google.com/search?q=separadores+de+comandos+linux+;+&&+|"
+        }
+    ],
+    "juego": "Babel",
+    "totalNiveles": 9,
+    "puertoSsh": 2221,
+    "puertoApp": 8007
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        La herramienta de diagnóstico de Soporte TI ejecuta un ping con la dirección que escribes, directamente en la terminal del servidor.
+    </span>
+    <span slot="objetivo">
+        Haz que el servidor ejecute un comando adicional y lea <code class="codigo-linea">/opt/babel/nivel7/flag.txt</code>.
+    </span>
+</ChallengeLayout>

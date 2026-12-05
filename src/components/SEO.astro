@@ -10,7 +10,7 @@ interface Props {
 
 const { 
     title, 
-    description = "Enfréntate a sistemas del mundo real en laboratorios aislados por SSH. Aprende hacking ético, explota vulnerabilidades Linux y domina la ciberseguridad ofensiva paso a paso.", 
+    description = "Laboratorios aislados por SSH para aprender hacking ético, explotar vulnerabilidades Linux y dominar la ciberseguridad ofensiva paso a paso.", 
     image = "/og-bypasslabs.jpeg", // Nombre exacto de tu carpeta public
     type = "website",
     noindex = false
@@ -87,6 +87,7 @@ const jsonLdGraph = {
             "featureList": [
                 "Acceso directo por terminal SSH a contenedores aislados",
                 "Retos progresivos de seguridad en Linux (Fase 1: Génesis)",
+                "Laboratorios de seguridad web OWASP por túnel SSH (Fase 2: Babel)",
                 "Validación interactiva de flags en tiempo real",
                 "Entorno 100% gratuito y en español"
             ]
@@ -106,6 +107,22 @@ const jsonLdGraph = {
                 "@type": "CourseInstance",
                 "courseMode": "online",
                 "courseWorkload": "PT10H"
+            }
+        },
+        {
+            "@type": "Course",
+            "@id": `${siteUrl}/#babel-course`,
+            "name": "Fase 2: Babel - Seguridad de Aplicaciones Web",
+            "description": "Laboratorios prácticos de inyección SQL, XSS, IDOR, path traversal, inyección de comandos, subida de archivos y SSRF sobre aplicaciones vulnerables aisladas.",
+            "provider": {
+                "@id": `${siteUrl}/#organization`
+            },
+            "isAccessibleForFree": true,
+            "inLanguage": "es",
+            "hasCourseInstance": {
+                "@type": "CourseInstance",
+                "courseMode": "online",
+                "courseWorkload": "PT6H"
             }
         },
         {

@@ -11,19 +11,29 @@ const {
     herramientas,
     enlaces,
     hashObjetivo,
-    textoClaveInicial = ''
+    textoClaveInicial = '',
+    juego = 'Génesis',
+    totalNiveles = 30,
+    puertoSsh = 2220,
+    puertoApp = 0
 } = Astro.props;
 
+const rutaJuego = juego.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const prefijoLlave = rutaJuego === 'genesis' ? 'bypasslabs_key_' : `bypasslabs_${rutaJuego}_key_`;
+
 const numeroFormateado = String(nivel).padStart(2, '0');
-const usuario = `genesis${nivel}`;
-const comandoSsh = `ssh ${usuario}@genesis.bypasslabs.org -p 2220`;
-const llaveAnterior = nivel > 0 ? `bypasslabs_key_${nivel - 1}` : '';
-const llaveSiguiente = `bypasslabs_key_${nivel}`;
+const usuario = `${rutaJuego}${nivel}`;
+const comandoSsh = puertoApp
+    ? `ssh -N -L 8080:127.0.0.1:${puertoApp} ${usuario}@genesis.bypasslabs.org -p ${puertoSsh}`
+    : `ssh ${usuario}@genesis.bypasslabs.org -p ${puertoSsh}`;
+const llaveAnterior = nivel > 0 ? `${prefijoLlave}${nivel - 1}` : '';
+const llaveSiguiente = `${prefijoLlave}${nivel}`;
+const llaveDesbloqueo = `bypasslabs_${rutaJuego}_unlocked`;
 const mensajeClaveVacia = nivel === 0
     ? textoClaveInicial
     : `Resuelve el Nivel ${String(nivel - 1).padStart(2, '0')} para desbloquear la credencial`;
-const esUltimoNivel = nivel === 30;
-const urlSiguiente = esUltimoNivel ? '/juegos/genesis/victoria' : `/juegos/genesis/nivel-${nivel + 1}`;
+const esUltimoNivel = nivel === totalNiveles;
+const urlSiguiente = esUltimoNivel ? `/juegos/${rutaJuego}/victoria` : `/juegos/${rutaJuego}/nivel-${nivel + 1}`;
 const textoBotonSiguiente = esUltimoNivel
     ? 'Completar Módulo →'
     : `Ir al Nivel ${String(nivel + 1).padStart(2, '0')} →`;
@@ -31,7 +41,7 @@ const textoBotonSiguiente = esUltimoNivel
 
 ---
 
-<GameLayout title={`BypassLabs: Génesis - Nivel ${numeroFormateado}`} gameName="Génesis" activeLevel={nivel}>
+<GameLayout title={`BypassLabs: ${juego} - Nivel ${numeroFormateado}`} gameName={juego} activeLevel={nivel} totalNiveles={totalNiveles}>
     <header class="encabezado-nivel">
         <span class="etiqueta-nivel">NIVEL {numeroFormateado} // {etiqueta}</span>
         <h1>{titulo}</h1>
@@ -75,11 +85,14 @@ const textoBotonSiguiente = esUltimoNivel
     </section>
 
     <section class="caja-conexion">
-        <h3>Terminal de Acceso SSH</h3>
+        <h3>{puertoApp ? 'Túnel SSH hacia la aplicación' : 'Terminal de Acceso SSH'}</h3>
         <div class="barra-ssh">
             <code>{comandoSsh}</code>
             <button type="button" class="boton-copiar-ssh" id="boton-copiar-ssh" data-cmd={comandoSsh}>COPIAR</button>
         </div>
+        {puertoApp > 0 && (
+            <p class="nota-tunel">Deja el túnel abierto y entra a <code class="codigo-linea">http://localhost:8080</code> desde tu navegador. Si el puerto 8080 está ocupado, cambia el primer número.</p>
+        )}
         <div class="cuadricula-credenciales">
             <div class="item-credencial">
                 <span class="etiqueta-credencial">USUARIO</span>
@@ -119,9 +132,9 @@ const textoBotonSiguiente = esUltimoNivel
     </section>
 </GameLayout>
 
-<script is:inline define:vars={{ nivel, hashObjetivo, llaveAnterior, llaveSiguiente, textoClaveInicial, esUltimoNivel }}>
+<script is:inline define:vars={{ nivel, hashObjetivo, llaveAnterior, llaveSiguiente, llaveDesbloqueo, textoClaveInicial, esUltimoNivel, juego }}>
 (function () {
-    const LLAVE_DESBLOQUEO = 'bypasslabs_genesis_unlocked';
+    const LLAVE_DESBLOQUEO = llaveDesbloqueo;
 
     const entrada = document.getElementById('entrada-bandera');
     const botonVerificar = document.getElementById('boton-verificar');
@@ -198,7 +211,7 @@ const textoBotonSiguiente = esUltimoNivel
 
     if (yaResuelto && respuesta && cajaBandera && botonSiguiente) {
         respuesta.textContent = esUltimoNivel
-            ? '[+] Módulo superado. Has completado todas las misiones de Génesis.'
+            ? '[+] Módulo superado. Has completado todas las misiones de ' + juego + '.'
             : '[+] Nivel superado previamente. El Nivel ' + String(nivel + 1).padStart(2, '0') + ' se encuentra desbloqueado.';
         respuesta.style.color = 'var(--acento-terminal)';
         cajaBandera.style.borderColor = 'var(--acento-terminal)';
@@ -221,7 +234,7 @@ const textoBotonSiguiente = esUltimoNivel
             if (hashIntento === hashObjetivo) {
                 desbloquearSiguienteNivel(intentoUsuario);
                 respuesta.textContent = esUltimoNivel
-                    ? '[+] Firma SHA-256 verificada. ¡Has completado el módulo Génesis!'
+                    ? '[+] Firma SHA-256 verificada. ¡Has completado el módulo ' + juego + '!'
                     : '[+] Firma SHA-256 verificada. Acceso al Nivel ' + String(nivel + 1).padStart(2, '0') + ' desbloqueado.';
                 respuesta.style.color = 'var(--acento-terminal)';
                 cajaBandera.style.borderColor = 'var(--acento-terminal)';
@@ -371,6 +384,13 @@ h1 {
     word-break: break-all;
     border: 1px solid var(--borde-enfocado);
 }
+.nota-tunel {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+    line-height: 1.6;
+}
+
 .caja-conexion {
     margin-bottom: 36px;
 }

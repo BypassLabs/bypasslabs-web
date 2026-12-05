@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 4,
+    "etiqueta": "INYECCIÓN SQL",
+    "titulo": "Login sin Contraseña",
+    "subtitulo": "Rompe una consulta SQL construida con texto del usuario para iniciar sesión sin conocer la contraseña.",
+    "ticket": "[TICKET #BBL-7152 // INYECCIÓN SQL]",
+    "severidad": "ALTA",
+    "hashObjetivo": "c358fbd70bd53a78fbae45899bfc6d0d5bcd068792254e4bec24b5f8acbffd28",
+    "herramientas": [
+        "'",
+        "--",
+        "OR 1=1"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"inyeccion sql bypass login ejemplo\"",
+            "url": "https://www.google.com/search?q=inyeccion+sql+bypass+login+ejemplo"
+        },
+        {
+            "texto": "\"comentarios en sql para inyeccion --\"",
+            "url": "https://www.google.com/search?q=comentarios+en+sql+para+inyeccion+--"
+        }
+    ],
+    "juego": "Babel",
+    "totalNiveles": 9,
+    "puertoSsh": 2221,
+    "puertoApp": 8004
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El formulario de acceso arma la consulta pegando directamente el usuario y la contraseña que escribes. Cuando algo falla, muestra el error SQL completo.
+    </span>
+    <span slot="objetivo">
+        Inicia sesión como <code class="codigo-linea">administrador</code> sin conocer su contraseña.
+    </span>
+</ChallengeLayout>

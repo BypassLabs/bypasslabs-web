@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 6,
+    "etiqueta": "XSS ALMACENADO",
+    "titulo": "El Buzón del Administrador",
+    "subtitulo": "Inyecta JavaScript que se ejecuta en el navegador de otra persona y roba su sesión.",
+    "ticket": "[TICKET #BBL-7178 // XSS ALMACENADO]",
+    "severidad": "ALTA",
+    "hashObjetivo": "bb0726e1397098c15ea1cf1110956623adc1c1d846b7658515bb8096927e6722",
+    "herramientas": [
+        "<script>",
+        "document.cookie",
+        "fetch"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"xss almacenado stored xss ejemplo\"",
+            "url": "https://www.google.com/search?q=xss+almacenado+stored+xss+ejemplo"
+        },
+        {
+            "texto": "\"robar cookie con xss document.cookie\"",
+            "url": "https://www.google.com/search?q=robar+cookie+con+xss+document.cookie"
+        }
+    ],
+    "juego": "Babel",
+    "totalNiveles": 9,
+    "puertoSsh": 2221,
+    "puertoApp": 8006
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El buzón de sugerencias publica los mensajes sin limpiarlos. Un administrador revisa cada mensaje reportado con su sesión abierta y su cookie es legible desde JavaScript.
+    </span>
+    <span slot="objetivo">
+        Publica un mensaje que, al abrirlo el administrador, copie su cookie <code class="codigo-linea">sesion_admin</code> como un nuevo mensaje en tu buzón. Luego repórtalo y espera.
+    </span>
+</ChallengeLayout>

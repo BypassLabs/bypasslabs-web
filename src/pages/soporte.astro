@@ -72,9 +72,9 @@ import Layout from '../layouts/Layout.astro';
 
                 <article class="tarjeta-faq">
                     <div class="indice-faq">FAQ // 02</div>
-                    <h3>El puerto 2220 da Connection Refused o Timeout</h3>
+                    <h3>Los puertos 2220 o 2221 dan Connection Refused o Timeout</h3>
                     <p>
-                        Muchas redes universitarias, corporativas o públicas bloquean conexiones salientes hacia puertos no estándar como el <code>2220</code>. Verifica tu conexión probando desde una red doméstica, compartiendo datos móviles o utilizando una VPN.
+                        Muchas redes universitarias, corporativas o públicas bloquean conexiones salientes hacia puertos no estándar como <code>2220</code> (Génesis) o <code>2221</code> (Babel). Verifica tu conexión probando desde una red doméstica, compartiendo datos móviles o utilizando una VPN.
                     </p>
                 </article>
 
@@ -96,6 +96,14 @@ import Layout from '../layouts/Layout.astro';
 
                 <article class="tarjeta-faq">
                     <div class="indice-faq">FAQ // 05</div>
+                    <h3>En Babel el túnel conecta pero localhost no carga</h3>
+                    <p>
+                        Usa exactamente <code>127.0.0.1</code> en el comando del túnel, no <code>localhost</code>, y mantén abierta la terminal mientras juegas. Si tu equipo ya usa el puerto 8080, cambia el primer número, por ejemplo <code>-L 9090:127.0.0.1:8000</code>, y entra a <code>http://localhost:9090</code>.
+                    </p>
+                </article>
+
+                <article class="tarjeta-faq">
+                    <div class="indice-faq">FAQ // 06</div>
                     <h3>¿Cómo reporto una vulnerabilidad real?</h3>
                     <p>
                         Si descubres un fallo que rompe un nivel, permite escapar del contenedor o afecta a nuestra web, no lo publiques en el chat general de Discord. Abre un Issue técnico en GitHub de forma responsable para que el equipo parchee la infraestructura.
@@ -103,10 +111,10 @@ import Layout from '../layouts/Layout.astro';
                 </article>
 
                 <article class="tarjeta-faq">
-                    <div class="indice-faq">FAQ // 06</div>
-                    <h3>¿Habrá más módulos después de Génesis?</h3>
+                    <div class="indice-faq">FAQ // 07</div>
+                    <h3>¿Habrá más módulos después de Babel?</h3>
                     <p>
-                        Sí. Génesis (31 niveles) está 100% operativo. El plan de despliegue continúa con Babel (Web) y Querubín (Redes), seguidos por Parábola, Lázaro, Ezequiel, Lucifer y Apocalipsis. Cada apertura se anuncia en Discord.
+                        Sí. Génesis (31 niveles, Linux) y Babel (10 niveles, seguridad web) están operativos. El plan continúa con Querubín (Redes), seguidos por Parábola, Lázaro, Ezequiel, Lucifer y Apocalipsis. Cada apertura se anuncia en Discord.
                     </p>
                 </article>
             </div>

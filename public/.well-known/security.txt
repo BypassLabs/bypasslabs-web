@@ -1,4 +1,4 @@
 Contact: mailto:contact@bypasslabs.org
 Contact: https://bypasslabs.org/soporte
 Preferred-Languages: es, en
-Canonical: https://bypasslabs.org/.well-known/security.txt
+Canonical: https://bypasslabs.org/.well-known/security.txtExpires: 2027-12-31T23:59:59Z

@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 2,
+    "etiqueta": "IDOR",
+    "titulo": "Factura Ajena",
+    "subtitulo": "Explota referencias directas a objetos: cambiar un número en la URL puede exponer datos de otros usuarios.",
+    "ticket": "[TICKET #BBL-7126 // IDOR]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "907f5f50081c60d551fd2aff81b8f6ef3d60607ec6837075bbb3f7cb3416086e",
+    "herramientas": [
+        "URL",
+        "Burp Repeater",
+        "curl"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"que es una vulnerabilidad idor\"",
+            "url": "https://www.google.com/search?q=que+es+una+vulnerabilidad+idor"
+        },
+        {
+            "texto": "\"insecure direct object reference ejemplos\"",
+            "url": "https://www.google.com/search?q=insecure+direct+object+reference+ejemplos"
+        }
+    ],
+    "juego": "Babel",
+    "totalNiveles": 9,
+    "puertoSsh": 2221,
+    "puertoApp": 8002
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El sistema de facturación muestra cada factura según el número que aparece en la dirección, sin comprobar a quién pertenece.
+    </span>
+    <span slot="objetivo">
+        Eres el proveedor 1048. Recorre los números de factura hasta encontrar la que pertenece a la Dirección General.
+    </span>
+</ChallengeLayout>

@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 8,
+    "etiqueta": "SUBIDA DE ARCHIVOS",
+    "titulo": "Foto de Perfil Ejecutable",
+    "subtitulo": "Evade un filtro de extensiones y consigue que el servidor ejecute tu propio archivo.",
+    "ticket": "[TICKET #BBL-7204 // SUBIDA DE ARCHIVOS]",
+    "severidad": "CRÍTICA",
+    "hashObjetivo": "910b2aa6d2d6baa0c70bda16772c8605d10e14561d9886ece70e77b7b6ee91d9",
+    "herramientas": [
+        "Doble extensión",
+        "Burp Suite",
+        "sh"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"file upload bypass doble extension\"",
+            "url": "https://www.google.com/search?q=file+upload+bypass+doble+extension"
+        },
+        {
+            "texto": "\"subida de archivos insegura webshell\"",
+            "url": "https://www.google.com/search?q=subida+de+archivos+insegura+webshell"
+        }
+    ],
+    "juego": "Babel",
+    "totalNiveles": 9,
+    "puertoSsh": 2221,
+    "puertoApp": 8008
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Recursos Humanos permite subir fotos de perfil y solo comprueba que el nombre contenga .png o .jpg. El servidor ejecuta como script cualquier archivo .sh de la carpeta de subidas.
+    </span>
+    <span slot="objetivo">
+        Sube un archivo que pase el filtro y termine en <code class="codigo-linea">.sh</code> para leer <code class="codigo-linea">/opt/babel/nivel8/flag.txt</code>.
+    </span>
+</ChallengeLayout>

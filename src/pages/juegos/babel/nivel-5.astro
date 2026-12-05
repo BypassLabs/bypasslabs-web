@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 5,
+    "etiqueta": "INYECCIÓN SQL UNION",
+    "titulo": "Tablas que no Deberías Ver",
+    "subtitulo": "Usa UNION SELECT para extraer información de otras tablas de la base de datos.",
+    "ticket": "[TICKET #BBL-7165 // INYECCIÓN SQL UNION]",
+    "severidad": "ALTA",
+    "hashObjetivo": "d90281c3697fff8d89a4a2939371cdbddf1ff0adec355dc8a8d633c69674620d",
+    "herramientas": [
+        "UNION SELECT",
+        "sqlite_master",
+        "SQLMap"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"inyeccion sql union select paso a paso\"",
+            "url": "https://www.google.com/search?q=inyeccion+sql+union+select+paso+a+paso"
+        },
+        {
+            "texto": "\"listar tablas sqlite_master inyeccion\"",
+            "url": "https://www.google.com/search?q=listar+tablas+sqlite_master+inyeccion"
+        }
+    ],
+    "juego": "Babel",
+    "totalNiveles": 9,
+    "puertoSsh": 2221,
+    "puertoApp": 8005
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El buscador del catálogo devuelve nombre y precio de cada producto, y la misma base de datos guarda credenciales internas en otra tabla.
+    </span>
+    <span slot="objetivo">
+        Descubre las tablas existentes y haz que el buscador te muestre el secreto del servicio <code class="codigo-linea">boveda</code>.
+    </span>
+</ChallengeLayout>
