@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 0,
+    "etiqueta": "SUDO MAL CONFIGURADO",
+    "titulo": "Un Permiso de Más",
+    "subtitulo": "Un permiso de sudo para ejecutar un programa como otro usuario: GTFOBins hace el resto.",
+    "ticket": "[TICKET #LCF-5001 // SUDO MAL CONFIGURADO]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "c5a8c096204477c8daa518025efcb969457970e8b1d3924d6c69889604a44da8",
+    "herramientas": [
+        "sudo -l",
+        "GTFOBins",
+        "find"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"sudo -l escalar privilegios gtfobins\"",
+            "url": "https://www.google.com/search?q=sudo+-l+escalar+privilegios+gtfobins"
+        },
+        {
+            "texto": "\"gtfobins find sudo shell\"",
+            "url": "https://www.google.com/search?q=gtfobins+find+sudo+shell"
+        }
+    ],
+    "juego": "Lucifer",
+    "totalNiveles": 4,
+    "puertoSsh": 2227,
+    "textoClaveInicial": "lucifer0"
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El usuario lucifer0 tiene un permiso de sudo olvidado para ejecutar un binario como lucifer1.
+    </span>
+    <span slot="objetivo">
+        Revisa tus permisos con sudo -l, consulta en GTFOBins cómo ese binario abre una shell y conviértete en lucifer1 para leer su .flag.
+    </span>
+</ChallengeLayout>

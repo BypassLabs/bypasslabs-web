@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 3,
+    "etiqueta": "SECUESTRO DE PATH",
+    "titulo": "Lo que Crees que Ejecutas",
+    "subtitulo": "Un binario SUID que invoca a otro programa sin ruta absoluta: controla el PATH y controlas qué corre.",
+    "ticket": "[TICKET #LCF-5004 // SECUESTRO DE PATH]",
+    "severidad": "ALTA",
+    "hashObjetivo": "11589b86f675fdacb95b6da0235da697c41b6115047876ae3b5c0f657fa15aaf",
+    "herramientas": [
+        "PATH",
+        "SUID",
+        "system()"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"path hijacking suid binary privilege escalation\"",
+            "url": "https://www.google.com/search?q=path+hijacking+suid+binary+privilege+escalation"
+        },
+        {
+            "texto": "\"suid llama comando sin ruta absoluta explotar\"",
+            "url": "https://www.google.com/search?q=suid+llama+comando+sin+ruta+absoluta+explotar"
+        }
+    ],
+    "juego": "Lucifer",
+    "totalNiveles": 4,
+    "puertoSsh": 2227
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Un binario SUID de lucifer4 llama a un comando del sistema sin indicar su ruta completa.
+    </span>
+    <span slot="objetivo">
+        Crea tu propia versión de ese comando en una carpeta de tu home, antepón esa carpeta al PATH y ejecuta el SUID para actuar como lucifer4 y leer su .flag.
+    </span>
+</ChallengeLayout>
