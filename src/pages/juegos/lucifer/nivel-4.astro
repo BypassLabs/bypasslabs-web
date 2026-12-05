@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 4,
+    "etiqueta": "CAPABILITIES",
+    "titulo": "Poder sin la Corona",
+    "subtitulo": "Una capability de Linux (cap_setuid) sobre un binario equivale a ser root sin el bit SUID.",
+    "ticket": "[TICKET #LCF-5005 // CAPABILITIES]",
+    "severidad": "CRÍTICA",
+    "hashObjetivo": "9639f71852ea13061e4d1478150966367a243cb02226d78c97aee5329df815b9",
+    "herramientas": [
+        "getcap",
+        "cap_setuid",
+        "Python"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"linux capabilities cap_setuid privilege escalation\"",
+            "url": "https://www.google.com/search?q=linux+capabilities+cap_setuid+privilege+escalation"
+        },
+        {
+            "texto": "\"getcap python cap_setuid root\"",
+            "url": "https://www.google.com/search?q=getcap+python+cap_setuid+root"
+        }
+    ],
+    "juego": "Lucifer",
+    "totalNiveles": 4,
+    "puertoSsh": 2227
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Un binario de /opt/lucifer tiene asignada una capability peligrosa en lugar del clásico SUID.
+    </span>
+    <span slot="objetivo">
+        Descubre la capability con getcap, úsala para cambiar tu UID a 0 y leer /root/.flag: es la flag final de Lucifer.
+    </span>
+</ChallengeLayout>

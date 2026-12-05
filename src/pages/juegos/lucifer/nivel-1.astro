@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 1,
+    "etiqueta": "BINARIO SUID",
+    "titulo": "El Bit que Eleva",
+    "subtitulo": "Un binario con el bit SUID activo que ejecuta una shell conservando la identidad de su dueño.",
+    "ticket": "[TICKET #LCF-5002 // BINARIO SUID]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "b33b61ff1609bd5557acd0063e467d5e697dc85bb046dc122d39fcf695b6872a",
+    "herramientas": [
+        "find -perm -4000",
+        "SUID",
+        "LinPEAS"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"buscar binarios suid find perm 4000\"",
+            "url": "https://www.google.com/search?q=buscar+binarios+suid+find+perm+4000"
+        },
+        {
+            "texto": "\"explotar binario suid shell linux\"",
+            "url": "https://www.google.com/search?q=explotar+binario+suid+shell+linux"
+        }
+    ],
+    "juego": "Lucifer",
+    "totalNiveles": 4,
+    "puertoSsh": 2227
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        En /opt/lucifer hay un binario SUID propiedad de lucifer2 que puedes ejecutar.
+    </span>
+    <span slot="objetivo">
+        Localiza los binarios SUID del sistema, ejecuta el que corresponde y, con la identidad de lucifer2, lee su .flag.
+    </span>
+</ChallengeLayout>

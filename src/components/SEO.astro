@@ -93,6 +93,7 @@ const jsonLdGraph = {
                 "Análisis forense: metadatos, esteganografía, recuperación de datos y volcados de RAM (Fase 5: Lázaro)",
                 "Ingeniería inversa de binarios y crackmes x86-64 (Fase 6: Ezequiel)",
                 "Pivoting y túneles SSH sobre redes segmentadas (Fase 7: Purgatorio)",
+                "Escalada de privilegios: sudo, SUID, cron, PATH y capabilities (Fase 8: Lucifer)",
                 "Validación interactiva de flags en tiempo real",
                 "Entorno 100% gratuito y en español"
             ]
@@ -208,6 +209,22 @@ const jsonLdGraph = {
                 "@type": "CourseInstance",
                 "courseMode": "online",
                 "courseWorkload": "PT5H"
+            }
+        },
+        {
+            "@type": "Course",
+            "@id": `${siteUrl}/#lucifer-course`,
+            "name": "Fase 8: Lucifer - Escalada de Privilegios",
+            "description": "Escalada de privilegios en Linux: sudo mal configurado y GTFOBins, binarios SUID, tareas cron escribibles, secuestro de PATH y capabilities (cap_setuid) hasta root.",
+            "provider": {
+                "@id": `${siteUrl}/#organization`
+            },
+            "isAccessibleForFree": true,
+            "inLanguage": "es",
+            "hasCourseInstance": {
+                "@type": "CourseInstance",
+                "courseMode": "online",
+                "courseWorkload": "PT6H"
             }
         },
         {

@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 2,
+    "etiqueta": "TAREA PROGRAMADA",
+    "titulo": "El Reloj Trabaja para Ti",
+    "subtitulo": "Un cron que ejecuta, como otro usuario, un script que tú puedes modificar.",
+    "ticket": "[TICKET #LCF-5003 // TAREA PROGRAMADA]",
+    "severidad": "ALTA",
+    "hashObjetivo": "a63badc618426fca96a547496fe2104bd69dd3bf85c6d86db76625b5af90318f",
+    "herramientas": [
+        "cron",
+        "pspy",
+        "Permisos de escritura"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"escalar privilegios cron job escribible\"",
+            "url": "https://www.google.com/search?q=escalar+privilegios+cron+job+escribible"
+        },
+        {
+            "texto": "\"pspy monitorizar cron linux\"",
+            "url": "https://www.google.com/search?q=pspy+monitorizar+cron+linux"
+        }
+    ],
+    "juego": "Lucifer",
+    "totalNiveles": 4,
+    "puertoSsh": 2227
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Una tarea de cron de lucifer3 ejecuta cada minuto un script que es escribible por lucifer2.
+    </span>
+    <span slot="objetivo">
+        Encuentra el script de la tarea, inyecta un comando que exfiltre la credencial y espera a que el cron lo ejecute como lucifer3 para leer su .flag.
+    </span>
+</ChallengeLayout>
