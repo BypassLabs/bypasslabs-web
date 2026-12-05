@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 1,
+    "etiqueta": "HASH DÉBIL + AES",
+    "titulo": "La Contraseña Olvidada",
+    "subtitulo": "Un archivo cifrado con AES y una contraseña débil cuyo hash MD5 quedó expuesto. Romper el hash es el camino.",
+    "ticket": "[TICKET #PBL-1002 // HASH DÉBIL + AES]",
+    "severidad": "BAJA",
+    "hashObjetivo": "42ff00318d8d226922eebf47838fc47d5bbd7ede162ac7c19a971b3d46d433c5",
+    "herramientas": [
+        "Hashcat",
+        "John",
+        "OpenSSL",
+        "MD5"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"romper hash md5 hashcat\"",
+            "url": "https://www.google.com/search?q=romper+hash+md5+hashcat"
+        },
+        {
+            "texto": "\"openssl enc aes-256-cbc pbkdf2 descifrar\"",
+            "url": "https://www.google.com/search?q=openssl+enc+aes-256-cbc+pbkdf2+descifrar"
+        }
+    ],
+    "juego": "Parábola",
+    "totalNiveles": 5,
+    "puertoSsh": 2223
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Se filtró el hash MD5 de la contraseña que protege un respaldo cifrado con AES-256-CBC.
+    </span>
+    <span slot="objetivo">
+        Rompe el hash MD5 para obtener la contraseña y descifra secreto.enc con openssl para leer la flag.
+    </span>
+</ChallengeLayout>

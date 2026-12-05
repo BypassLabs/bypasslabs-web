@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 4,
+    "etiqueta": "RSA: EXPONENTE BAJO",
+    "titulo": "El Exponente Pequeño",
+    "subtitulo": "RSA con e=3 y sin relleno sobre un mensaje corto: el cifrado es una simple potencia cúbica.",
+    "ticket": "[TICKET #PBL-1005 // RSA: EXPONENTE BAJO]",
+    "severidad": "ALTA",
+    "hashObjetivo": "9912bfa89e810a8e1b37abf33e66c94b33ecbcd05aa33b39f5240bae62e37b74",
+    "herramientas": [
+        "RSA",
+        "e=3",
+        "Raíz cúbica entera"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"rsa low exponent attack e=3 cube root\"",
+            "url": "https://www.google.com/search?q=rsa+low+exponent+attack+e=3+cube+root"
+        },
+        {
+            "texto": "\"integer cube root python\"",
+            "url": "https://www.google.com/search?q=integer+cube+root+python"
+        }
+    ],
+    "juego": "Parábola",
+    "totalNiveles": 5,
+    "puertoSsh": 2223
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El mensaje es tan corto frente a n que m^3 nunca supera el módulo: no hubo reducción alguna.
+    </span>
+    <span slot="objetivo">
+        Calcula la raíz cúbica entera de c para recuperar el mensaje directamente, sin factorizar n.
+    </span>
+</ChallengeLayout>

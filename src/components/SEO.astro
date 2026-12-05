@@ -89,6 +89,7 @@ const jsonLdGraph = {
                 "Retos progresivos de seguridad en Linux (Fase 1: Génesis)",
                 "Laboratorios de seguridad web OWASP por túnel SSH (Fase 2: Babel)",
                 "Red interna aislada para escaneo, análisis PCAP y pivoting (Fase 3: Querubín)",
+                "Retos de criptografía: cifrados clásicos, hashes débiles y ataques RSA (Fase 4: Parábola)",
                 "Validación interactiva de flags en tiempo real",
                 "Entorno 100% gratuito y en español"
             ]
@@ -140,6 +141,22 @@ const jsonLdGraph = {
                 "@type": "CourseInstance",
                 "courseMode": "online",
                 "courseWorkload": "PT6H"
+            }
+        },
+        {
+            "@type": "Course",
+            "@id": `${siteUrl}/#parabola-course`,
+            "name": "Fase 4: Parábola - Criptografía Aplicada",
+            "description": "Ataques a cifrados XOR, hashes débiles con MD5 y AES, y vulneración de claves RSA: factorización de Fermat, exponente bajo e=3 y recuperación de clave privada a partir de un primo filtrado.",
+            "provider": {
+                "@id": `${siteUrl}/#organization`
+            },
+            "isAccessibleForFree": true,
+            "inLanguage": "es",
+            "hasCourseInstance": {
+                "@type": "CourseInstance",
+                "courseMode": "online",
+                "courseWorkload": "PT5H"
             }
         },
         {

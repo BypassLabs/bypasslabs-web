@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 5,
+    "etiqueta": "RSA: PRIMO FILTRADO",
+    "titulo": "La Clave que se Filtró",
+    "subtitulo": "Un respaldo expuso uno de los dos primos de la clave RSA del firmante. Con él, la privada se reconstruye entera.",
+    "ticket": "[TICKET #PBL-1006 // RSA: PRIMO FILTRADO]",
+    "severidad": "CRÍTICA",
+    "hashObjetivo": "3c3e19f77ff82d23b181fc2319445b8555c19858564eefb0239aa9d8d9af67f6",
+    "herramientas": [
+        "RSA",
+        "Clave privada",
+        "OpenSSL"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"rsa recover private key from one prime\"",
+            "url": "https://www.google.com/search?q=rsa+recover+private+key+from+one+prime"
+        },
+        {
+            "texto": "\"rsa d = inverse e phi python\"",
+            "url": "https://www.google.com/search?q=rsa+d+=+inverse+e+phi+python"
+        }
+    ],
+    "juego": "Parábola",
+    "totalNiveles": 5,
+    "puertoSsh": 2223
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        De un respaldo del firmante se filtró uno de los dos primos que componen el módulo n.
+    </span>
+    <span slot="objetivo">
+        Con p calcula q = n/p, deriva la clave privada d y descifra mensaje.rsa para leer la flag final de Parábola.
+    </span>
+</ChallengeLayout>

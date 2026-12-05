@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 3,
+    "etiqueta": "RSA: PRIMOS CERCANOS",
+    "titulo": "Primos Demasiado Cerca",
+    "subtitulo": "Una clave RSA cuyos dos primos están tan próximos que la factorización de Fermat los separa en segundos.",
+    "ticket": "[TICKET #PBL-1004 // RSA: PRIMOS CERCANOS]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "92b02464ff3c119460b747f4726807e58275ef66c31dbd1eb698df8f0f1c63ea",
+    "herramientas": [
+        "RSA",
+        "Factorización de Fermat",
+        "Python"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"fermat factorization rsa close primes\"",
+            "url": "https://www.google.com/search?q=fermat+factorization+rsa+close+primes"
+        },
+        {
+            "texto": "\"rsa descifrar con n e c python\"",
+            "url": "https://www.google.com/search?q=rsa+descifrar+con+n+e+c+python"
+        }
+    ],
+    "juego": "Parábola",
+    "totalNiveles": 5,
+    "puertoSsh": 2223
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El generador de claves eligió dos primos consecutivos, dejando n trivialmente factorizable.
+    </span>
+    <span slot="objetivo">
+        Factoriza n con el método de Fermat, reconstruye la clave privada y descifra c para obtener la flag.
+    </span>
+</ChallengeLayout>
