@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 9,
+    "etiqueta": "SSRF",
+    "titulo": "El Panel Interno",
+    "subtitulo": "Obliga al servidor a hacer peticiones hacia servicios internos que tú no puedes alcanzar.",
+    "ticket": "[TICKET #BBL-7217 // SSRF]",
+    "severidad": "CRÍTICA",
+    "hashObjetivo": "a6570373f808a4b0127729c079f60f88183d609d2b9f315703cb3b979cc716a8",
+    "herramientas": [
+        "127.1",
+        "0.0.0.0",
+        "curl"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"que es ssrf server side request forgery\"",
+            "url": "https://www.google.com/search?q=que+es+ssrf+server+side+request+forgery"
+        },
+        {
+            "texto": "\"bypass filtro ssrf localhost 127.0.0.1\"",
+            "url": "https://www.google.com/search?q=bypass+filtro+ssrf+localhost+127.0.0.1"
+        }
+    ],
+    "juego": "Babel",
+    "totalNiveles": 9,
+    "puertoSsh": 2221,
+    "puertoApp": 8009
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El previsualizador de enlaces descarga cualquier URL desde el propio servidor. El panel de administración interno escucha en el puerto 9000 y solo acepta conexiones locales.
+    </span>
+    <span slot="objetivo">
+        Evade la lista negra que bloquea <code class="codigo-linea">localhost</code> y <code class="codigo-linea">127.0.0.1</code> y haz que el servidor te muestre el panel interno.
+    </span>
+</ChallengeLayout>

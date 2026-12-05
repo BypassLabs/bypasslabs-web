@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 1,
+    "etiqueta": "COOKIES Y CONTROL DE ACCESO",
+    "titulo": "Rol de Invitado",
+    "subtitulo": "Descubre por qué un servidor nunca debe confiar en datos que el navegador puede modificar.",
+    "ticket": "[TICKET #BBL-7113 // COOKIES Y CONTROL DE ACCESO]",
+    "severidad": "BAJA",
+    "hashObjetivo": "dfaf0dd6e0b979fe2ad383adf9262c61b7dc50d38ddc66325e6212a2874c0562",
+    "herramientas": [
+        "DevTools",
+        "Application > Cookies",
+        "Burp Suite"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"como editar cookies en el navegador devtools\"",
+            "url": "https://www.google.com/search?q=como+editar+cookies+en+el+navegador+devtools"
+        },
+        {
+            "texto": "\"broken access control cookies inseguras\"",
+            "url": "https://www.google.com/search?q=broken+access+control+cookies+inseguras"
+        }
+    ],
+    "juego": "Babel",
+    "totalNiveles": 9,
+    "puertoSsh": 2221,
+    "puertoApp": 8001
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El panel de administración decide quién eres leyendo una cookie que el propio servidor te entrega. Nadie la firmó ni la verificó.
+    </span>
+    <span slot="objetivo">
+        Inspecciona las cookies que recibe tu navegador y convéncelas de que tu rol es el de <code class="codigo-linea">administrador</code>.
+    </span>
+</ChallengeLayout>

@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 3,
+    "etiqueta": "PATH TRAVERSAL",
+    "titulo": "Fuera de la Carpeta Pública",
+    "subtitulo": "Aprende a salir del directorio previsto con secuencias ../ y leer archivos del servidor.",
+    "ticket": "[TICKET #BBL-7139 // PATH TRAVERSAL]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "9c700833d10645b52c7ac23e9fbd485ef21fc662e7d5a71e4bddf1533e5599ff",
+    "herramientas": [
+        "../",
+        "curl",
+        "Burp Suite"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"que es path traversal o directory traversal\"",
+            "url": "https://www.google.com/search?q=que+es+path+traversal+o+directory+traversal"
+        },
+        {
+            "texto": "\"ejemplos de path traversal ../\"",
+            "url": "https://www.google.com/search?q=ejemplos+de+path+traversal+../"
+        }
+    ],
+    "juego": "Babel",
+    "totalNiveles": 9,
+    "puertoSsh": 2221,
+    "puertoApp": 8003
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El centro de documentos entrega archivos concatenando el nombre que recibe en la URL con su carpeta pública, sin validar la ruta.
+    </span>
+    <span slot="objetivo">
+        Lee las políticas de seguridad y localiza el archivo de credenciales que se guardó junto a la aplicación, fuera de la carpeta pública.
+    </span>
+</ChallengeLayout>

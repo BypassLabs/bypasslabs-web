@@ -1,0 +1,42 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 0,
+    "etiqueta": "RECONOCIMIENTO WEB",
+    "titulo": "Lo que el Navegador no Muestra",
+    "subtitulo": "Aprende a leer el código fuente de una página y los archivos públicos que un sitio entrega a los buscadores.",
+    "ticket": "[TICKET #BBL-7100 // RECONOCIMIENTO WEB]",
+    "severidad": "BAJA",
+    "hashObjetivo": "1fbf5f426349fbfd7a0864325e1acaa39857777245671ab05d8f40eba48c2df7",
+    "herramientas": [
+        "Ver código fuente",
+        "robots.txt",
+        "curl"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"que es el archivo robots.txt y por que revela rutas\"",
+            "url": "https://www.google.com/search?q=que+es+el+archivo+robots.txt+y+por+que+revela+rutas"
+        },
+        {
+            "texto": "\"como ver el codigo fuente de una pagina web\"",
+            "url": "https://www.google.com/search?q=como+ver+el+codigo+fuente+de+una+pagina+web"
+        }
+    ],
+    "juego": "Babel",
+    "totalNiveles": 9,
+    "puertoSsh": 2221,
+    "puertoApp": 8000,
+    "textoClaveInicial": "babel0"
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El portal de empleados de Vórtex Corp parece vacío, pero los desarrolladores dejaron notas en el código y ocultaron un entorno de pruebas a los buscadores en lugar de protegerlo.
+    </span>
+    <span slot="objetivo">
+        Abre el túnel como <code class="codigo-linea">babel0</code>, revisa el código fuente del portal y sigue la pista hasta el entorno de pruebas olvidado.
+    </span>
+</ChallengeLayout>

@@ -6,8 +6,8 @@ import FloatingActions from '../components/FloatingActions.astro';
 import FondoMatrix from '../components/FondoMatrix.astro';
 import MouseGlow from '../components/MouseGlow.astro';
 
-const { title, gameName, activeLevel } = Astro.props;
-const listaNiveles = Array.from({ length: 31 }, (_, i) => i);
+const { title, gameName, activeLevel, totalNiveles = 30 } = Astro.props;
+const listaNiveles = Array.from({ length: totalNiveles + 1 }, (_, i) => i);
 const rutaJuego = gameName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 const iconoBloqueado = '<svg xmlns="http://www.w3.org/2000/svg" height="16px" viewBox="0 -960 960 960" width="16px" fill="currentColor"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm296.5-143.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/></svg>';
@@ -23,14 +23,14 @@ const iconoDesbloqueado = '<svg xmlns="http://www.w3.org/2000/svg" height="24px"
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-        <script data-goatcounter="https://bypasslabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+        <script data-goatcounter="https://bypasslabs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
         <title>{title}</title>
     </head>
     <body>
         <FondoMatrix />
         <MouseGlow />
         <Header />
-        <div class="espacio-trabajo" id="espacio-juego" data-nivel-activo={activeLevel} data-ruta-juego={rutaJuego}>
+        <div class="espacio-trabajo" id="espacio-juego" data-nivel-activo={activeLevel} data-ruta-juego={rutaJuego} data-total-niveles={totalNiveles}>
             <div class="fondo-menu" id="fondo-menu"></div>
 
             <aside class="menu-lateral" id="menu-niveles">
@@ -69,7 +69,7 @@ const iconoDesbloqueado = '<svg xmlns="http://www.w3.org/2000/svg" height="24px"
                     </button>
                     <div class="pildora-progreso">
                         <span>PROGRESO:</span>
-                        <strong id="contador-desbloqueados">00 / 30</strong>
+                        <strong id="contador-desbloqueados">00 / {totalNiveles}</strong>
                     </div>
                 </div>
 
@@ -83,7 +83,6 @@ const iconoDesbloqueado = '<svg xmlns="http://www.w3.org/2000/svg" height="24px"
 
         <script is:inline>
             (function () {
-                const LLAVE_DESBLOQUEO = 'bypasslabs_genesis_unlocked';
                 const LLAVE_MENU = 'bypasslabs_sidebar_collapsed';
                 const espacioTrabajo = document.getElementById('espacio-juego');
                 const btnAlternar = document.getElementById('btn-alternar-menu');
@@ -99,6 +98,8 @@ const iconoDesbloqueado = '<svg xmlns="http://www.w3.org/2000/svg" height="24px"
 
                 const nivelActivo = parseInt(espacioTrabajo.getAttribute('data-nivel-activo') || '0', 10);
                 const rutaJuego = espacioTrabajo.getAttribute('data-ruta-juego') || 'genesis';
+                const totalNiveles = parseInt(espacioTrabajo.getAttribute('data-total-niveles') || '30', 10);
+                const LLAVE_DESBLOQUEO = 'bypasslabs_' + rutaJuego + '_unlocked';
 
                 function esPantallaMovil() {
                     return window.innerWidth <= 768;
@@ -152,7 +153,7 @@ const iconoDesbloqueado = '<svg xmlns="http://www.w3.org/2000/svg" height="24px"
 
                 function sincronizarInterfazNiveles() {
                     const desbloqueado = obtenerNivelDesbloqueado();
-                    const mostrarDesbloqueado = Math.min(desbloqueado, 30);
+                    const mostrarDesbloqueado = Math.min(desbloqueado, totalNiveles);
 
                     if (nivelActivo > desbloqueado) {
                         window.location.href = '/juegos/' + rutaJuego + '/nivel-' + desbloqueado;
@@ -160,7 +161,7 @@ const iconoDesbloqueado = '<svg xmlns="http://www.w3.org/2000/svg" height="24px"
                     }
 
                     if (contadorDesbloqueados) {
-                        contadorDesbloqueados.textContent = String(mostrarDesbloqueado).padStart(2, '0') + ' / 30';
+                        contadorDesbloqueados.textContent = String(mostrarDesbloqueado).padStart(2, '0') + ' / ' + totalNiveles;
                     }
 
                     const elementosNivel = document.querySelectorAll('.item-nivel');
