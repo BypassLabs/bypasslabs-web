@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 2,
+    "etiqueta": "ARCHIVOS OCULTOS",
+    "titulo": "Algo Anexado al Final",
+    "subtitulo": "Una imagen que abre con normalidad pero pesa de más: lleva un archivo incrustado al final.",
+    "ticket": "[TICKET #LZR-2003 // ARCHIVOS OCULTOS]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "beee6764d2636ca6832db5a901b5620672f99e48768f870edec95a1178f9b2a1",
+    "herramientas": [
+        "Binwalk",
+        "unzip",
+        "Carving"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"binwalk extraer archivos ocultos imagen\"",
+            "url": "https://www.google.com/search?q=binwalk+extraer+archivos+ocultos+imagen"
+        },
+        {
+            "texto": "\"archivo zip anexado a png carving\"",
+            "url": "https://www.google.com/search?q=archivo+zip+anexado+a+png+carving"
+        }
+    ],
+    "juego": "Lázaro",
+    "totalNiveles": 5,
+    "puertoSsh": 2224
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El analista sospecha que una imagen de la intranet transporta datos exfiltrados anexados tras los datos de la foto.
+    </span>
+    <span slot="objetivo">
+        Analiza diagrama.png con binwalk, extrae el contenido incrustado y descomprime el archivo que aparece dentro.
+    </span>
+</ChallengeLayout>

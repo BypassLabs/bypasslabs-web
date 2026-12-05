@@ -90,6 +90,7 @@ const jsonLdGraph = {
                 "Laboratorios de seguridad web OWASP por túnel SSH (Fase 2: Babel)",
                 "Red interna aislada para escaneo, análisis PCAP y pivoting (Fase 3: Querubín)",
                 "Retos de criptografía: cifrados clásicos, hashes débiles y ataques RSA (Fase 4: Parábola)",
+                "Análisis forense: metadatos, esteganografía, recuperación de datos y volcados de RAM (Fase 5: Lázaro)",
                 "Validación interactiva de flags en tiempo real",
                 "Entorno 100% gratuito y en español"
             ]
@@ -148,6 +149,22 @@ const jsonLdGraph = {
             "@id": `${siteUrl}/#parabola-course`,
             "name": "Fase 4: Parábola - Criptografía Aplicada",
             "description": "Ataques a cifrados XOR, hashes débiles con MD5 y AES, y vulneración de claves RSA: factorización de Fermat, exponente bajo e=3 y recuperación de clave privada a partir de un primo filtrado.",
+            "provider": {
+                "@id": `${siteUrl}/#organization`
+            },
+            "isAccessibleForFree": true,
+            "inLanguage": "es",
+            "hasCourseInstance": {
+                "@type": "CourseInstance",
+                "courseMode": "online",
+                "courseWorkload": "PT5H"
+            }
+        },
+        {
+            "@type": "Course",
+            "@id": `${siteUrl}/#lazaro-course`,
+            "name": "Fase 5: Lázaro - Análisis Forense Digital",
+            "description": "Metadatos EXIF, extracción de cadenas, carving con binwalk, esteganografía con steghide, recuperación de archivos borrados con The Sleuth Kit y análisis de volcados de memoria RAM.",
             "provider": {
                 "@id": `${siteUrl}/#organization`
             },
