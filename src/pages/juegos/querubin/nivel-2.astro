@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 2,
+    "etiqueta": "ESCANEO DE PUERTOS",
+    "titulo": "El Puerto Olvidado",
+    "subtitulo": "Comprende por qué un escaneo por defecto no revisa los 65535 puertos y cómo cubrirlos todos.",
+    "ticket": "[TICKET #QRB-3234 // ESCANEO DE PUERTOS]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "38e9ad251f4f7ae7e878d018e98f6b56cb82083b2096f79f5c223710a19a6445",
+    "herramientas": [
+        "nmap -p-",
+        "nc",
+        "--min-rate"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"nmap escanear todos los puertos -p-\"",
+            "url": "https://www.google.com/search?q=nmap+escanear+todos+los+puertos+-p-"
+        },
+        {
+            "texto": "\"nmap top 1000 puertos por defecto\"",
+            "url": "https://www.google.com/search?q=nmap+top+1000+puertos+por+defecto"
+        }
+    ],
+    "juego": "Querubín",
+    "totalNiveles": 9,
+    "puertoSsh": 2222
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El servidor heredado <code class="codigo-linea">10.66.1.23</code> acumula servicios de otras épocas. Un técnico dejó uno de mantenimiento en un puerto alto que un escaneo normal no muestra.
+    </span>
+    <span slot="objetivo">
+        Escanea todos los puertos TCP del servidor heredado, encuentra el servicio que no aparece con un escaneo por defecto y conéctate a él.
+    </span>
+</ChallengeLayout>

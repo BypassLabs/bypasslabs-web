@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 7,
+    "etiqueta": "ARP SPOOFING",
+    "titulo": "Dos Direcciones para un Router",
+    "subtitulo": "Reconoce un ataque de envenenamiento ARP en una captura e identifica qué tráfico fue desviado.",
+    "ticket": "[TICKET #QRB-3319 // ARP SPOOFING]",
+    "severidad": "ALTA",
+    "hashObjetivo": "1d1b72fb1354f5bac6ac25658624569cacc81af46d207490e1f8e218606eb90e",
+    "herramientas": [
+        "tshark",
+        "arp",
+        "eth.dst"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"que es arp spoofing envenenamiento arp\"",
+            "url": "https://www.google.com/search?q=que+es+arp+spoofing+envenenamiento+arp"
+        },
+        {
+            "texto": "\"detectar arp spoofing con wireshark\"",
+            "url": "https://www.google.com/search?q=detectar+arp+spoofing+con+wireshark"
+        }
+    ],
+    "juego": "Querubín",
+    "totalNiveles": 9,
+    "puertoSsh": 2222
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Durante la captura <code class="codigo-linea">captura_pagos.pcap</code>, un equipo se hizo pasar por el router <code class="codigo-linea">10.66.1.1</code>. Varios cajeros enviaron tokens de pago, pero solo uno terminó en manos del atacante.
+    </span>
+    <span slot="objetivo">
+        Identifica la dirección MAC del impostor y extrae el token de la única petición que viajó hacia él. Los demás tokens son señuelos.
+    </span>
+</ChallengeLayout>

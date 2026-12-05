@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 4,
+    "etiqueta": "ANÁLISIS DE TRÁFICO HTTP",
+    "titulo": "Credenciales en Claro",
+    "subtitulo": "Lee una captura de red y extrae credenciales enviadas con autenticación HTTP Basic.",
+    "ticket": "[TICKET #QRB-3268 // ANÁLISIS DE TRÁFICO HTTP]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "9ab066c66387feb4b4dca9c994ca800e17b6196f87161bac5ba1d36bc3321271",
+    "herramientas": [
+        "tshark",
+        "tcpdump -r",
+        "base64"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"autenticacion http basic es segura base64\"",
+            "url": "https://www.google.com/search?q=autenticacion+http+basic+es+segura+base64"
+        },
+        {
+            "texto": "\"filtros de tshark http\"",
+            "url": "https://www.google.com/search?q=filtros+de+tshark+http"
+        }
+    ],
+    "juego": "Querubín",
+    "totalNiveles": 9,
+    "puertoSsh": 2222
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Un administrador entró al panel de respaldos de la intranet por HTTP sin cifrar. El equipo de monitoreo guardó la captura en tu directorio: <code class="codigo-linea">captura_intranet.pcap</code>.
+    </span>
+    <span slot="objetivo">
+        Analiza la captura, encuentra la petición que lleva credenciales y decodifica la contraseña del administrador.
+    </span>
+</ChallengeLayout>
