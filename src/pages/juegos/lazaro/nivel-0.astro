@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 0,
+    "etiqueta": "METADATOS",
+    "titulo": "Lo que la Foto No Dice",
+    "subtitulo": "Una imagen recuperada esconde su secreto no en los píxeles, sino en los metadatos EXIF.",
+    "ticket": "[TICKET #LZR-2001 // METADATOS]",
+    "severidad": "BAJA",
+    "hashObjetivo": "39de391bcd1157abd4f673741995215fcb5b1764dc95fc52523ea4b41e8a6d16",
+    "herramientas": [
+        "ExifTool",
+        "EXIF",
+        "Metadatos"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"que son metadatos exif de una imagen\"",
+            "url": "https://www.google.com/search?q=que+son+metadatos+exif+de+una+imagen"
+        },
+        {
+            "texto": "\"exiftool leer usercomment\"",
+            "url": "https://www.google.com/search?q=exiftool+leer+usercomment"
+        }
+    ],
+    "juego": "Lázaro",
+    "totalNiveles": 5,
+    "puertoSsh": 2224,
+    "textoClaveInicial": "lazaro0"
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Un técnico fotografió una pizarra con credenciales y borró el archivo, pero quedó esta copia con sus metadatos intactos.
+    </span>
+    <span slot="objetivo">
+        La flag no está en la imagen sino en sus metadatos. Revísalos con exiftool y busca el comentario que empieza por bypass&#123;.
+    </span>
+</ChallengeLayout>

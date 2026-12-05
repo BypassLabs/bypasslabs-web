@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 4,
+    "etiqueta": "RECUPERACIÓN",
+    "titulo": "El Archivo Borrado",
+    "subtitulo": "Una imagen de sistema de archivos ext2 donde un informe fue borrado pero sus bloques siguen ahí.",
+    "ticket": "[TICKET #LZR-2005 // RECUPERACIÓN]",
+    "severidad": "ALTA",
+    "hashObjetivo": "d447375ac052e2636e3939c46eb69971bed10d0d57e3583ad1e7f5b275077b18",
+    "herramientas": [
+        "Sleuth Kit",
+        "fls / icat",
+        "ext2"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"sleuthkit fls icat recuperar archivo borrado\"",
+            "url": "https://www.google.com/search?q=sleuthkit+fls+icat+recuperar+archivo+borrado"
+        },
+        {
+            "texto": "\"recuperar archivo borrado imagen ext2\"",
+            "url": "https://www.google.com/search?q=recuperar+archivo+borrado+imagen+ext2"
+        }
+    ],
+    "juego": "Lázaro",
+    "totalNiveles": 5,
+    "puertoSsh": 2224
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El responsable borró un informe de incidente de una memoria USB antes de entregarla. La imagen forense conserva los datos.
+    </span>
+    <span slot="objetivo">
+        Recupera el informe borrado de evidencia.img con The Sleuth Kit (fls -rd para listar borrados, luego icat) o con strings, y lee la clave.
+    </span>
+</ChallengeLayout>

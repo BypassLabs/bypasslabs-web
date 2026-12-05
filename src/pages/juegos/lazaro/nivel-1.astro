@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 1,
+    "etiqueta": "CADENAS",
+    "titulo": "Fragmentos en la Memoria",
+    "subtitulo": "Un volcado binario sin formato aparente. Entre el ruido quedó una cadena legible con la credencial.",
+    "ticket": "[TICKET #LZR-2002 // CADENAS]",
+    "severidad": "BAJA",
+    "hashObjetivo": "c80039ae6f3e71bbaa504c888cf279317bb10a0ead7758f9b28fceef59a9e798",
+    "herramientas": [
+        "strings",
+        "grep",
+        "Análisis binario"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"comando strings linux extraer texto binario\"",
+            "url": "https://www.google.com/search?q=comando+strings+linux+extraer+texto+binario"
+        },
+        {
+            "texto": "\"strings grep flag ctf\"",
+            "url": "https://www.google.com/search?q=strings+grep+flag+ctf"
+        }
+    ],
+    "juego": "Lázaro",
+    "totalNiveles": 5,
+    "puertoSsh": 2224
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Se recuperó el volcado de un proceso que manejaba tokens de recuperación.
+    </span>
+    <span slot="objetivo">
+        Extrae las cadenas imprimibles del archivo (strings core.dmp) y filtra la que empieza por bypass&#123;.
+    </span>
+</ChallengeLayout>

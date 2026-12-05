@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 5,
+    "etiqueta": "VOLCADO DE RAM",
+    "titulo": "Rastros en la Memoria Viva",
+    "subtitulo": "Un volcado de RAM donde el malware guardó la flag codificada: las cadenas directas no bastan.",
+    "ticket": "[TICKET #LZR-2006 // VOLCADO DE RAM]",
+    "severidad": "CRÍTICA",
+    "hashObjetivo": "960f8de8955ce926283479168799a8a0c00e489792dabe7e1c8af6bb96e386d7",
+    "herramientas": [
+        "Volatility",
+        "strings",
+        "base64"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"analisis forense volcado de memoria ram\"",
+            "url": "https://www.google.com/search?q=analisis+forense+volcado+de+memoria+ram"
+        },
+        {
+            "texto": "\"buscar base64 en memory dump decodificar\"",
+            "url": "https://www.google.com/search?q=buscar+base64+en+memory+dump+decodificar"
+        }
+    ],
+    "juego": "Lázaro",
+    "totalNiveles": 5,
+    "puertoSsh": 2224
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Se capturó la RAM del equipo comprometido mientras el malware estaba activo y guardaba la flag ofuscada.
+    </span>
+    <span slot="objetivo">
+        Busca el marcador FLAG_B64= en memoria.raw (strings | grep) y decodifica su valor en base64 para obtener la flag final de Lázaro.
+    </span>
+</ChallengeLayout>

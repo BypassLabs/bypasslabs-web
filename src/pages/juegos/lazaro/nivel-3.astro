@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 3,
+    "etiqueta": "ESTEGANOGRAFÍA",
+    "titulo": "Oculto en la Imagen",
+    "subtitulo": "Esteganografía real con steghide: un archivo embebido bajo una frase de contraseña hallada en las notas.",
+    "ticket": "[TICKET #LZR-2004 // ESTEGANOGRAFÍA]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "7780e874f836777ba4833a64be982e87ebe3591bf11d629bdadbbeb587ea5e04",
+    "herramientas": [
+        "steghide",
+        "Esteganografía",
+        "BMP"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"steghide extract con contraseña\"",
+            "url": "https://www.google.com/search?q=steghide+extract+con+contraseña"
+        },
+        {
+            "texto": "\"que es esteganografia steghide\"",
+            "url": "https://www.google.com/search?q=que+es+esteganografia+steghide"
+        }
+    ],
+    "juego": "Lázaro",
+    "totalNiveles": 5,
+    "puertoSsh": 2224
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        En el cuaderno del técnico aparecía una frase suelta: vortex2025. La imagen portada.bmp parece inofensiva.
+    </span>
+    <span slot="objetivo">
+        Usa esa frase como contraseña para extraer con steghide el archivo escondido en portada.bmp (steghide extract -sf portada.bmp -p vortex2025).
+    </span>
+</ChallengeLayout>
