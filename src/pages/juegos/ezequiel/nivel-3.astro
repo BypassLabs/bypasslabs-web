@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 3,
+    "etiqueta": "KEYGEN",
+    "titulo": "Fabrica tu Propia Llave",
+    "subtitulo": "El programa deriva un serial del nombre de usuario. Entiende el algoritmo y escribe tu keygen.",
+    "ticket": "[TICKET #EZK-3004 // KEYGEN]",
+    "severidad": "ALTA",
+    "hashObjetivo": "73cb8edd9a66d700bf6a1e53e4ae06a862300b7011880db20e4f5f450cfb5ccf",
+    "herramientas": [
+        "Ghidra",
+        "Keygen",
+        "Python"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"como hacer un keygen reversing\"",
+            "url": "https://www.google.com/search?q=como+hacer+un+keygen+reversing"
+        },
+        {
+            "texto": "\"algoritmo de validacion de serial crackme\"",
+            "url": "https://www.google.com/search?q=algoritmo+de+validacion+de+serial+crackme"
+        }
+    ],
+    "juego": "Ezequiel",
+    "totalNiveles": 4,
+    "puertoSsh": 2225
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El validador genera un serial a partir del usuario y lo compara con el que introduces.
+    </span>
+    <span slot="objetivo">
+        Para el usuario vortex, deduce el algoritmo de generación del serial, calcúlalo y ejecútalo (./reto vortex EL_SERIAL).
+    </span>
+</ChallengeLayout>

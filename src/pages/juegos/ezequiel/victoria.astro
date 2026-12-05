@@ -1,0 +1,117 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout title="BypassLabs: Ezequiel - Módulo Completado">
+    <section class="victory-container">
+        <div class="terminal-box">
+            <span class="badge-success">ESTADO: COMPROMETIDO</span>
+            <h1>Módulo Ezequiel Completado</h1>
+            <p class="mission-report">
+                Has desarmado cada binario de Vórtex Corp. hasta leer su lógica interna. 
+                Del texto plano a los cifrados con realimentación, ninguna protección te detuvo.
+            </p>
+            
+            <div class="stats-panel">
+                <div class="stat">
+                    <span class="stat-label">MÓDULO</span>
+                    <span class="stat-value">Reversing</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">NIVELES SUPERADOS</span>
+                    <span class="stat-value" style="color: var(--acento-terminal);">5/5</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">RANGO OBTENIDO</span>
+                    <span class="stat-value">Ingeniero Inverso</span>
+                </div>
+            </div>
+
+            <a href="/" class="btn-return">VOLVER A LA BASE</a>
+        </div>
+    </section>
+</Layout>
+
+<style>
+    .victory-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 20px;
+    }
+    .terminal-box {
+        background: var(--fondo-superficie);
+        border: 1px solid var(--acento-terminal);
+        border-radius: 8px;
+        padding: 40px;
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(0, 255, 102, 0.1);
+    }
+    .badge-success {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        background: rgba(0, 255, 102, 0.15);
+        color: var(--acento-terminal);
+        padding: 4px 12px;
+        border-radius: 4px;
+        border: 1px solid rgba(0, 255, 102, 0.3);
+        margin-bottom: 20px;
+    }
+    h1 {
+        font-size: 2.2rem;
+        color: var(--texto-principal);
+        margin-bottom: 16px;
+    }
+    .mission-report {
+        color: var(--texto-secundario);
+        line-height: 1.6;
+        margin-bottom: 32px;
+        font-size: 1.05rem;
+    }
+    .stats-panel {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 16px;
+        background: #000;
+        border: 1px solid var(--borde-sutil);
+        padding: 24px;
+        border-radius: 6px;
+        margin-bottom: 32px;
+    }
+    .stat {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .stat-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        color: var(--texto-atenuado);
+    }
+    .stat-value {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.1rem;
+        color: var(--texto-principal);
+        font-weight: 700;
+    }
+    .btn-return {
+        display: inline-block;
+        text-decoration: none;
+        font-family: 'JetBrains Mono', monospace;
+        background: var(--fondo-superficie-elevada);
+        color: var(--texto-principal);
+        border: 1px solid var(--borde-enfocado);
+        padding: 12px 24px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+    }
+    .btn-return:hover {
+        background: rgba(0, 255, 102, 0.1);
+        border-color: var(--acento-terminal);
+        color: var(--acento-terminal);
+    }
+</style>

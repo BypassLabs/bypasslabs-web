@@ -91,6 +91,7 @@ const jsonLdGraph = {
                 "Red interna aislada para escaneo, análisis PCAP y pivoting (Fase 3: Querubín)",
                 "Retos de criptografía: cifrados clásicos, hashes débiles y ataques RSA (Fase 4: Parábola)",
                 "Análisis forense: metadatos, esteganografía, recuperación de datos y volcados de RAM (Fase 5: Lázaro)",
+                "Ingeniería inversa de binarios y crackmes x86-64 (Fase 6: Ezequiel)",
                 "Validación interactiva de flags en tiempo real",
                 "Entorno 100% gratuito y en español"
             ]
@@ -174,6 +175,22 @@ const jsonLdGraph = {
                 "@type": "CourseInstance",
                 "courseMode": "online",
                 "courseWorkload": "PT5H"
+            }
+        },
+        {
+            "@type": "Course",
+            "@id": `${siteUrl}/#ezequiel-course`,
+            "name": "Fase 6: Ezequiel - Ingeniería Inversa",
+            "description": "Análisis de binarios y crackmes de dificultad creciente: claves en texto plano, transformaciones, comprobaciones por posición, keygen y cifrados con realimentación sobre ejecutables x86-64.",
+            "provider": {
+                "@id": `${siteUrl}/#organization`
+            },
+            "isAccessibleForFree": true,
+            "inLanguage": "es",
+            "hasCourseInstance": {
+                "@type": "CourseInstance",
+                "courseMode": "online",
+                "courseWorkload": "PT6H"
             }
         },
         {
