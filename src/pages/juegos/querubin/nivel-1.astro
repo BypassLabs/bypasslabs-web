@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 1,
+    "etiqueta": "DESCUBRIMIENTO DE HOSTS",
+    "titulo": "Equipo no Inventariado",
+    "subtitulo": "Mapea una subred completa para encontrar los equipos que están encendidos.",
+    "ticket": "[TICKET #QRB-3217 // DESCUBRIMIENTO DE HOSTS]",
+    "severidad": "BAJA",
+    "hashObjetivo": "767015664f755f441c29c468a16b11419ab55e29dd032ccef7fe71441aa6ccb4",
+    "herramientas": [
+        "nmap -sn",
+        "curl",
+        "ping"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"nmap descubrimiento de hosts -sn\"",
+            "url": "https://www.google.com/search?q=nmap+descubrimiento+de+hosts+-sn"
+        },
+        {
+            "texto": "\"que es una subred /24\"",
+            "url": "https://www.google.com/search?q=que+es+una+subred+/24"
+        }
+    ],
+    "juego": "Querubín",
+    "totalNiveles": 9,
+    "puertoSsh": 2222
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        La red interna <code class="codigo-linea">10.66.1.0/24</code> tiene un servidor web que no aparece en el inventario de Vórtex Corp. Su página guarda una etiqueta de inventario.
+    </span>
+    <span slot="objetivo">
+        Descubre qué equipos responden en la subred, identifica el servidor no inventariado y revisa con atención lo que devuelve su página principal.
+    </span>
+</ChallengeLayout>

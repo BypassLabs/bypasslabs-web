@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 9,
+    "etiqueta": "PIVOTING",
+    "titulo": "La Bóveda del Núcleo",
+    "subtitulo": "Usa un equipo intermedio para alcanzar una red que no ves directamente mediante reenvío de puertos SSH.",
+    "ticket": "[TICKET #QRB-3353 // PIVOTING]",
+    "severidad": "CRÍTICA",
+    "hashObjetivo": "3b084b48cda69a15a09f8ea16922a67c5fe2ab05b0d360ba51a202ba4d2dfd47",
+    "herramientas": [
+        "ssh -L",
+        "curl",
+        "notas"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"pivoting con ssh local port forwarding\"",
+            "url": "https://www.google.com/search?q=pivoting+con+ssh+local+port+forwarding"
+        },
+        {
+            "texto": "\"ssh -L reenvio de puertos ejemplo\"",
+            "url": "https://www.google.com/search?q=ssh+-L+reenvio+de+puertos+ejemplo"
+        }
+    ],
+    "juego": "Querubín",
+    "totalNiveles": 9,
+    "puertoSsh": 2222
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        La bóveda <code class="codigo-linea">10.66.2.77</code> vive en la red del núcleo, que solo alcanza el pivote <code class="codigo-linea">10.66.1.50</code>. El operador del turno de noche dejó sus notas en tu directorio.
+    </span>
+    <span slot="objetivo">
+        Usa las credenciales del operador para crear un túnel a través del pivote y lee la bóveda desde el nodo de auditoría.
+    </span>
+</ChallengeLayout>

@@ -24,8 +24,8 @@ const prefijoLlave = rutaJuego === 'genesis' ? 'bypasslabs_key_' : `bypasslabs_$
 const numeroFormateado = String(nivel).padStart(2, '0');
 const usuario = `${rutaJuego}${nivel}`;
 const comandoSsh = puertoApp
-    ? `ssh -N -L 8080:127.0.0.1:${puertoApp} ${usuario}@genesis.bypasslabs.org -p ${puertoSsh}`
-    : `ssh ${usuario}@genesis.bypasslabs.org -p ${puertoSsh}`;
+    ? `ssh -N -L 8080:127.0.0.1:${puertoApp} ${usuario}@wargames.bypasslabs.org -p ${puertoSsh}`
+    : `ssh ${usuario}@wargames.bypasslabs.org -p ${puertoSsh}`;
 const llaveAnterior = nivel > 0 ? `${prefijoLlave}${nivel - 1}` : '';
 const llaveSiguiente = `${prefijoLlave}${nivel}`;
 const llaveDesbloqueo = `bypasslabs_${rutaJuego}_unlocked`;

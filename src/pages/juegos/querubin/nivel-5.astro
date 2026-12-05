@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 5,
+    "etiqueta": "RECONSTRUCCIÓN DE SESIONES",
+    "titulo": "Archivo en Tránsito",
+    "subtitulo": "Sigue flujos TCP completos y entiende cómo FTP separa el canal de control del canal de datos.",
+    "ticket": "[TICKET #QRB-3285 // RECONSTRUCCIÓN DE SESIONES]",
+    "severidad": "ALTA",
+    "hashObjetivo": "ecb19242879f4163301ede3c7540d99bdf81f46647bb47444cb2f36d2cc27de2",
+    "herramientas": [
+        "tshark -z follow",
+        "tcpdump",
+        "FTP pasivo"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"como seguir un flujo tcp con tshark follow\"",
+            "url": "https://www.google.com/search?q=como+seguir+un+flujo+tcp+con+tshark+follow"
+        },
+        {
+            "texto": "\"ftp modo pasivo canal de datos\"",
+            "url": "https://www.google.com/search?q=ftp+modo+pasivo+canal+de+datos"
+        }
+    ],
+    "juego": "Querubín",
+    "totalNiveles": 9,
+    "puertoSsh": 2222
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Alguien descargó un archivo de credenciales de emergencia por FTP. La captura está en <code class="codigo-linea">captura_ftp.pcap</code> y el archivo viajó por una conexión distinta a la de los comandos.
+    </span>
+    <span slot="objetivo">
+        Reconstruye la sesión, identifica la conexión de datos y recupera el contenido del archivo descargado.
+    </span>
+</ChallengeLayout>

@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 3,
+    "etiqueta": "IDENTIFICACIÓN DE SERVICIOS",
+    "titulo": "El Almacén de Claves",
+    "subtitulo": "Identifica qué software corre detrás de cada puerto leyendo sus banners e interactúa con un protocolo desconocido.",
+    "ticket": "[TICKET #QRB-3251 // IDENTIFICACIÓN DE SERVICIOS]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "576e278876c3955050dc54f19b8a01246239194654cc12abb5f2a207c9402508",
+    "herramientas": [
+        "nmap -sV",
+        "nc",
+        "banner grabbing"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"nmap deteccion de versiones -sV\"",
+            "url": "https://www.google.com/search?q=nmap+deteccion+de+versiones+-sV"
+        },
+        {
+            "texto": "\"que es banner grabbing\"",
+            "url": "https://www.google.com/search?q=que+es+banner+grabbing"
+        }
+    ],
+    "juego": "Querubín",
+    "totalNiveles": 9,
+    "puertoSsh": 2222
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Entre los servicios de <code class="codigo-linea">10.66.1.23</code> hay un almacén de claves propio de Vórtex con un protocolo de texto. Responde a comandos si sabes preguntarle.
+    </span>
+    <span slot="objetivo">
+        Identifica el servicio que se presenta como almacén de claves, descubre sus comandos y extrae la clave del núcleo.
+    </span>
+</ChallengeLayout>

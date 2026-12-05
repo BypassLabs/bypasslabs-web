@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 0,
+    "etiqueta": "PUERTOS Y SERVICIOS",
+    "titulo": "Quién Escucha",
+    "subtitulo": "Aprende a listar los puertos abiertos de un equipo y a conversar con un servicio usando netcat.",
+    "ticket": "[TICKET #QRB-3200 // PUERTOS Y SERVICIOS]",
+    "severidad": "BAJA",
+    "hashObjetivo": "53380731f02c936b11291e18297dfc9a6e82ea489aa8392a1622e7a21f8cecf6",
+    "herramientas": [
+        "ss",
+        "nc",
+        "netstat"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"como ver puertos abiertos en linux con ss\"",
+            "url": "https://www.google.com/search?q=como+ver+puertos+abiertos+en+linux+con+ss"
+        },
+        {
+            "texto": "\"como conectarse a un puerto con netcat\"",
+            "url": "https://www.google.com/search?q=como+conectarse+a+un+puerto+con+netcat"
+        }
+    ],
+    "juego": "Querubín",
+    "totalNiveles": 9,
+    "puertoSsh": 2222,
+    "textoClaveInicial": "querubin0"
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El nodo de auditoría donde aterrizas ejecuta un servicio de bienvenida que solo escucha en la interfaz local. Nadie documentó en qué puerto.
+    </span>
+    <span slot="objetivo">
+        Inicia sesión como <code class="codigo-linea">querubin0</code>, descubre qué puerto escucha en <code class="codigo-linea">127.0.0.1</code> y conéctate a él para obtener la credencial de turno.
+    </span>
+</ChallengeLayout>

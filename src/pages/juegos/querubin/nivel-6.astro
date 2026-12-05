@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 6,
+    "etiqueta": "EXFILTRACIÓN POR DNS",
+    "titulo": "Consultas que Hablan",
+    "subtitulo": "Detecta datos robados escondidos en consultas DNS y reconstrúyelos.",
+    "ticket": "[TICKET #QRB-3302 // EXFILTRACIÓN POR DNS]",
+    "severidad": "ALTA",
+    "hashObjetivo": "a44bf2156c6ff5025e62dcc8ff6c77f0405bb5499df3ae465e74b24ba7c32663",
+    "herramientas": [
+        "tshark",
+        "dns.qry.name",
+        "base32"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"exfiltracion de datos por dns\"",
+            "url": "https://www.google.com/search?q=exfiltracion+de+datos+por+dns"
+        },
+        {
+            "texto": "\"decodificar base32 en linux\"",
+            "url": "https://www.google.com/search?q=decodificar+base32+en+linux"
+        }
+    ],
+    "juego": "Querubín",
+    "totalNiveles": 9,
+    "puertoSsh": 2222
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Un equipo comprometido sacó información de la red disfrazándola de consultas DNS hacia un dominio externo. Todo quedó registrado en <code class="codigo-linea">captura_dns.pcap</code>.
+    </span>
+    <span slot="objetivo">
+        Separa las consultas legítimas de las sospechosas, ordena los fragmentos y decodifica el mensaje exfiltrado.
+    </span>
+</ChallengeLayout>

@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 8,
+    "etiqueta": "SNMP",
+    "titulo": "La Comunidad por Defecto",
+    "subtitulo": "Consulta un dispositivo de red por SNMP usando una comunidad que nunca se cambió.",
+    "ticket": "[TICKET #QRB-3336 // SNMP]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "6effa2f0cafd8567dd8f6a0b095dd3a6227b89006473baab2de9320915879b0c",
+    "herramientas": [
+        "snmpwalk",
+        "UDP 161",
+        "community"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"que es snmp y la comunidad public\"",
+            "url": "https://www.google.com/search?q=que+es+snmp+y+la+comunidad+public"
+        },
+        {
+            "texto": "\"snmpwalk ejemplo v2c\"",
+            "url": "https://www.google.com/search?q=snmpwalk+ejemplo+v2c"
+        }
+    ],
+    "juego": "Querubín",
+    "totalNiveles": 9,
+    "puertoSsh": 2222
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El router de borde <code class="codigo-linea">10.66.1.42</code> expone SNMP por UDP con la configuración de fábrica. Su descripción administrativa incluye más de lo que debería.
+    </span>
+    <span slot="objetivo">
+        Consulta el router por SNMP, recorre su información de sistema y encuentra la clave de respaldo.
+    </span>
+</ChallengeLayout>

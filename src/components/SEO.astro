@@ -88,6 +88,7 @@ const jsonLdGraph = {
                 "Acceso directo por terminal SSH a contenedores aislados",
                 "Retos progresivos de seguridad en Linux (Fase 1: Génesis)",
                 "Laboratorios de seguridad web OWASP por túnel SSH (Fase 2: Babel)",
+                "Red interna aislada para escaneo, análisis PCAP y pivoting (Fase 3: Querubín)",
                 "Validación interactiva de flags en tiempo real",
                 "Entorno 100% gratuito y en español"
             ]
@@ -126,6 +127,22 @@ const jsonLdGraph = {
             }
         },
         {
+            "@type": "Course",
+            "@id": `${siteUrl}/#querubin-course`,
+            "name": "Fase 3: Querubín - Redes y Análisis de Tráfico",
+            "description": "Descubrimiento de hosts y puertos con Nmap, análisis de capturas PCAP, detección de ARP spoofing, SNMP y pivoting con túneles SSH en una red interna aislada.",
+            "provider": {
+                "@id": `${siteUrl}/#organization`
+            },
+            "isAccessibleForFree": true,
+            "inLanguage": "es",
+            "hasCourseInstance": {
+                "@type": "CourseInstance",
+                "courseMode": "online",
+                "courseWorkload": "PT6H"
+            }
+        },
+        {
             "@type": "FAQPage",
             "@id": `${siteUrl}/#faq`,
             "mainEntity": [
@@ -142,7 +159,7 @@ const jsonLdGraph = {
                     "name": "¿Cómo me conecto a los laboratorios de BypassLabs?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "No necesitas instalar máquinas virtuales pesadas. Solo abres tu terminal y te conectas mediante el protocolo SSH al nodo del reto (por ejemplo: ssh genesis0@genesis.bypasslabs.org -p 2220) para buscar la flag y subir de nivel."
+                        "text": "No necesitas instalar máquinas virtuales pesadas. Solo abres tu terminal y te conectas mediante el protocolo SSH al nodo del reto (por ejemplo: ssh genesis0@wargames.bypasslabs.org -p 2220) para buscar la flag y subir de nivel."
                     }
                 }
             ]

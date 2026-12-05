@@ -6,10 +6,11 @@
 Ayudamos a estudiantes universitarios, desarrolladores y curiosos de la informática a dar sus primeros pasos en el mundo del pentesting. En lugar de enseñar solo teoría, ofrecemos laboratorios prácticos donde los usuarios aprenden atacando y defendiendo servidores reales.
 
 ## Nuestro enfoque único (Wargames SSH)
-A diferencia de otras plataformas donde necesitas descargar programas pesados o máquinas virtuales, en BypassLabs todo se hace desde tu propia terminal. Te damos un usuario y contraseña, te conectas por SSH a nuestro servidor (por ejemplo: `ssh genesis0@genesis.bypasslabs.org -p 2220`) y comienzas a buscar archivos ocultos, hackear contraseñas y escalar privilegios como un verdadero profesional.
+A diferencia de otras plataformas donde necesitas descargar programas pesados o máquinas virtuales, en BypassLabs todo se hace desde tu propia terminal. Te damos un usuario y contraseña, te conectas por SSH a nuestro servidor (por ejemplo: `ssh genesis0@wargames.bypasslabs.org -p 2220`) y comienzas a buscar archivos ocultos, hackear contraseñas y escalar privilegios como un verdadero profesional.
 
 ## Nuestro contenido gratuito
 - **Fase 1 (Génesis):** Un curso interactivo donde aprendes a usar la línea de comandos de Linux, entiendes los permisos de archivos, aprendes criptografía básica y buscas vulnerabilidades para subir al siguiente nivel.
-- **Fase 2 (Babel):** 10 niveles de seguridad web: reconocimiento, cookies, IDOR, path traversal, inyección SQL, XSS almacenado, inyección de comandos, subida de archivos y SSRF. Cada aplicación vulnerable se alcanza con un túnel SSH (`ssh -N -L 8080:127.0.0.1:8000 babel0@genesis.bypasslabs.org -p 2221`).
+- **Fase 2 (Babel):** 10 niveles de seguridad web: reconocimiento, cookies, IDOR, path traversal, inyección SQL, XSS almacenado, inyección de comandos, subida de archivos y SSRF. Cada aplicación vulnerable se alcanza con un túnel SSH (`ssh -N -L 8080:127.0.0.1:8000 babel0@wargames.bypasslabs.org -p 2221`).
+- **Fase 3 (Querubín):** 10 niveles de redes: puertos y servicios, descubrimiento con Nmap, análisis de capturas PCAP (HTTP, FTP, exfiltración DNS, ARP spoofing), SNMP y pivoting con túneles SSH sobre una red interna aislada (`ssh querubin0@wargames.bypasslabs.org -p 2222`).
 
 BypassLabs está creado por la comunidad y para la comunidad hispanohablante de ciberseguridad. No somos una agencia corporativa de pentesting automatizado con IA, somos un laboratorio de aprendizaje humano y ético.
