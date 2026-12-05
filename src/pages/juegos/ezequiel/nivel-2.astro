@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 2,
+    "etiqueta": "CRACKME POR POSICIÓN",
+    "titulo": "Cada Letra en su Sitio",
+    "subtitulo": "Cada carácter de la entrada pasa por una operación que depende de su posición. Un crackme clásico.",
+    "ticket": "[TICKET #EZK-3003 // CRACKME POR POSICIÓN]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "29616cf052c17b6975e329ee95b3d27671b800e7842bc088b7a7810d7dada625",
+    "herramientas": [
+        "Ghidra",
+        "gdb",
+        "Álgebra byte a byte"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"resolver crackme operacion por posicion\"",
+            "url": "https://www.google.com/search?q=resolver+crackme+operacion+por+posicion"
+        },
+        {
+            "texto": "\"reversing despejar input de un check\"",
+            "url": "https://www.google.com/search?q=reversing+despejar+input+de+un+check"
+        }
+    ],
+    "juego": "Ezequiel",
+    "totalNiveles": 4,
+    "puertoSsh": 2225
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El validador refuerza la comprobación mezclando el índice de cada byte con su valor.
+    </span>
+    <span slot="objetivo">
+        Reconstruye la operación inversa carácter por carácter para despejar la entrada válida y ejecútala contra reto.
+    </span>
+</ChallengeLayout>

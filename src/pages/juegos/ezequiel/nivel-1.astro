@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 1,
+    "etiqueta": "CLAVE TRANSFORMADA",
+    "titulo": "No Está Donde la Buscas",
+    "subtitulo": "La clave ya no aparece literal: el programa la transforma antes de compararla.",
+    "ticket": "[TICKET #EZK-3002 // CLAVE TRANSFORMADA]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "503a98e3331e3b3b635c2c53c6f4d188062f4cb4152ed3f5d37846fd0fbb6bc3",
+    "herramientas": [
+        "objdump -d",
+        "gdb",
+        "Ghidra"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"crackme reversing xor clave binario\"",
+            "url": "https://www.google.com/search?q=crackme+reversing+xor+clave+binario"
+        },
+        {
+            "texto": "\"objdump desensamblar binario linux\"",
+            "url": "https://www.google.com/search?q=objdump+desensamblar+binario+linux"
+        }
+    ],
+    "juego": "Ezequiel",
+    "totalNiveles": 4,
+    "puertoSsh": 2225
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        La segunda versión del validador cifra la comparación con una operación simple sobre cada carácter.
+    </span>
+    <span slot="objetivo">
+        Desensambla la rutina de comparación, deshaz la transformación para recuperar la clave y ejecútala contra reto.
+    </span>
+</ChallengeLayout>

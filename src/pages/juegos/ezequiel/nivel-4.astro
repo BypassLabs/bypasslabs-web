@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 4,
+    "etiqueta": "CIFRADO CON REALIMENTACIÓN",
+    "titulo": "El Estado lo Cambia Todo",
+    "subtitulo": "La comprobación encadena cada carácter con el anterior: el estado se actualiza en cada paso.",
+    "ticket": "[TICKET #EZK-3005 // CIFRADO CON REALIMENTACIÓN]",
+    "severidad": "CRÍTICA",
+    "hashObjetivo": "69d4906b5c13385ad94cd218d88ba350e5610819e3a4144a20add7a99ac17768",
+    "herramientas": [
+        "Ghidra",
+        "gdb",
+        "Análisis de estado"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"reversing cifrado con realimentacion feedback\"",
+            "url": "https://www.google.com/search?q=reversing+cifrado+con+realimentacion+feedback"
+        },
+        {
+            "texto": "\"crackme estado dependiente del caracter anterior\"",
+            "url": "https://www.google.com/search?q=crackme+estado+dependiente+del+caracter+anterior"
+        }
+    ],
+    "juego": "Ezequiel",
+    "totalNiveles": 4,
+    "puertoSsh": 2225
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El validador final abandona el XOR fijo: ahora cada byte depende del estado acumulado de los anteriores.
+    </span>
+    <span slot="objetivo">
+        Sigue la realimentación paso a paso para reconstruir la entrada byte a byte y ejecútala contra reto para obtener la flag final de Ezequiel.
+    </span>
+</ChallengeLayout>

@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 0,
+    "etiqueta": "CLAVE EN TEXTO PLANO",
+    "titulo": "La Clave a la Vista",
+    "subtitulo": "Un binario pide una clave que quedó escrita en texto plano dentro del propio ejecutable.",
+    "ticket": "[TICKET #EZK-3001 // CLAVE EN TEXTO PLANO]",
+    "severidad": "BAJA",
+    "hashObjetivo": "18852ec297947066f3a1e00a102b24ab16d62461eb6c56146306ea3d17396e56",
+    "herramientas": [
+        "strings",
+        "file",
+        "Ghidra"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"comando strings extraer texto de un binario\"",
+            "url": "https://www.google.com/search?q=comando+strings+extraer+texto+de+un+binario"
+        },
+        {
+            "texto": "\"como usar ghidra para analizar un ejecutable\"",
+            "url": "https://www.google.com/search?q=como+usar+ghidra+para+analizar+un+ejecutable"
+        }
+    ],
+    "juego": "Ezequiel",
+    "totalNiveles": 4,
+    "puertoSsh": 2225,
+    "textoClaveInicial": "ezequiel0"
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El equipo recuperó un ejecutable de validación. La clave de acceso no se cifró: viaja incrustada en el binario.
+    </span>
+    <span slot="objetivo">
+        Extrae las cadenas del binario reto, localiza la clave y ejecútalo con ella (./reto LA_CLAVE) para revelar la flag.
+    </span>
+</ChallengeLayout>
