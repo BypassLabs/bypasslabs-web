@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 2,
+    "etiqueta": "SHELLCODE",
+    "titulo": "Código en la Pila",
+    "subtitulo": "Inyecta tu propio shellcode en una pila ejecutable y salta a él usando la dirección filtrada.",
+    "ticket": "[TICKET #APC-6003 // SHELLCODE]",
+    "severidad": "CRÍTICA",
+    "hashObjetivo": "b1938bb1ddce4c123e804a4abc2fa8ddcb993f1167a8c5682a3e37b09c079ee9",
+    "herramientas": [
+        "Shellcode",
+        "pwntools shellcraft",
+        "Pila ejecutable"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"inyeccion de shellcode stack ejecutable\"",
+            "url": "https://www.google.com/search?q=inyeccion+de+shellcode+stack+ejecutable"
+        },
+        {
+            "texto": "\"pwntools shellcraft execve bin sh\"",
+            "url": "https://www.google.com/search?q=pwntools+shellcraft+execve+bin+sh"
+        }
+    ],
+    "juego": "Apocalipsis",
+    "totalNiveles": 3,
+    "puertoSsh": 2228
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        reto2 tiene la pila ejecutable y te revela la dirección del buffer. No hay que adivinar direcciones: te la dan.
+    </span>
+    <span slot="objetivo">
+        Coloca un shellcode (execve /bin/sh) en el buffer y sobrescribe el puntero a función con la dirección filtrada para lograr shell como apocalipsis3.
+    </span>
+</ChallengeLayout>

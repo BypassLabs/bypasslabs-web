@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 1,
+    "etiqueta": "PUNTERO A FUNCIÓN",
+    "titulo": "Secuestrar el Flujo",
+    "subtitulo": "Sobrescribir un puntero a función con la dirección de tu objetivo: control del flujo de ejecución.",
+    "ticket": "[TICKET #APC-6002 // PUNTERO A FUNCIÓN]",
+    "severidad": "ALTA",
+    "hashObjetivo": "1a91f0a0c8f4edd06c4924f9586f1419e0d69bf5c8d11ae7aa5e38a2657d6519",
+    "herramientas": [
+        "nm / objdump",
+        "pwntools",
+        "Sin PIE"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"sobrescribir puntero a funcion exploit\"",
+            "url": "https://www.google.com/search?q=sobrescribir+puntero+a+funcion+exploit"
+        },
+        {
+            "texto": "\"nm objdump obtener direccion de funcion binario\"",
+            "url": "https://www.google.com/search?q=nm+objdump+obtener+direccion+de+funcion+binario"
+        }
+    ],
+    "juego": "Apocalipsis",
+    "totalNiveles": 3,
+    "puertoSsh": 2228
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        reto1 guarda un puntero a función tras el buffer y lo invoca al terminar. El binario no tiene PIE, así que las direcciones son fijas.
+    </span>
+    <span slot="objetivo">
+        Sobrescribe el puntero con la dirección de la función revelar() (búscala con nm u objdump) para ejecutar la shell como apocalipsis2.
+    </span>
+</ChallengeLayout>

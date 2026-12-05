@@ -94,6 +94,7 @@ const jsonLdGraph = {
                 "Ingeniería inversa de binarios y crackmes x86-64 (Fase 6: Ezequiel)",
                 "Pivoting y túneles SSH sobre redes segmentadas (Fase 7: Purgatorio)",
                 "Escalada de privilegios: sudo, SUID, cron, PATH y capabilities (Fase 8: Lucifer)",
+                "Explotación de binarios: overflow, shellcode y ret2win en x86-64 (Fase 9: Apocalipsis)",
                 "Validación interactiva de flags en tiempo real",
                 "Entorno 100% gratuito y en español"
             ]
@@ -225,6 +226,22 @@ const jsonLdGraph = {
                 "@type": "CourseInstance",
                 "courseMode": "online",
                 "courseWorkload": "PT6H"
+            }
+        },
+        {
+            "@type": "Course",
+            "@id": `${siteUrl}/#apocalipsis-course`,
+            "name": "Fase 9: Apocalipsis - Explotación de Binarios",
+            "description": "Explotación de binarios en x86-64: desbordamientos de pila, sobrescritura de punteros a función, inyección de shellcode en pila ejecutable y ret2win por la dirección de retorno.",
+            "provider": {
+                "@id": `${siteUrl}/#organization`
+            },
+            "isAccessibleForFree": true,
+            "inLanguage": "es",
+            "hasCourseInstance": {
+                "@type": "CourseInstance",
+                "courseMode": "online",
+                "courseWorkload": "PT7H"
             }
         },
         {
