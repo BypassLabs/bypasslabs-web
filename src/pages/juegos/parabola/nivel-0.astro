@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 0,
+    "etiqueta": "XOR DE UN BYTE",
+    "titulo": "El Byte que lo Cifra Todo",
+    "subtitulo": "Un mensaje cifrado con XOR y una clave de un solo byte: 256 posibilidades, todas al alcance de un bucle.",
+    "ticket": "[TICKET #PBL-1001 // XOR DE UN BYTE]",
+    "severidad": "BAJA",
+    "hashObjetivo": "c7af4d124963f014cec5f0a949ede8887b9392ade4108a92c810ebb3aeed0a5b",
+    "herramientas": [
+        "XOR",
+        "Python",
+        "CyberChef"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"que es cifrado xor\"",
+            "url": "https://www.google.com/search?q=que+es+cifrado+xor"
+        },
+        {
+            "texto": "\"xor brute force single byte python\"",
+            "url": "https://www.google.com/search?q=xor+brute+force+single+byte+python"
+        }
+    ],
+    "juego": "Parábola",
+    "totalNiveles": 5,
+    "puertoSsh": 2223,
+    "textoClaveInicial": "parabola0"
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        Vórtex guardó un mensaje cifrado con una operación XOR byte a byte contra una única clave de 8 bits.
+    </span>
+    <span slot="objetivo">
+        Recupera mensaje.xor probando las 256 claves posibles y localiza el texto que empieza por bypass&#123;.
+    </span>
+</ChallengeLayout>

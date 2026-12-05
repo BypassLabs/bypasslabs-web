@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 2,
+    "etiqueta": "XOR DE CLAVE REPETIDA",
+    "titulo": "Patrones que se Repiten",
+    "subtitulo": "XOR con una clave de varios bytes que se repite. El texto claro conocido delata la clave.",
+    "ticket": "[TICKET #PBL-1003 // XOR DE CLAVE REPETIDA]",
+    "severidad": "MEDIA",
+    "hashObjetivo": "ca74ee3a13a88bd0b525c3e66a9087a4e4a0e68f3861253697046fb7a8c408e4",
+    "herramientas": [
+        "XOR",
+        "Python",
+        "Ataque de texto conocido"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"xor repeating key crypto attack\"",
+            "url": "https://www.google.com/search?q=xor+repeating+key+crypto+attack"
+        },
+        {
+            "texto": "\"known plaintext attack xor\"",
+            "url": "https://www.google.com/search?q=known+plaintext+attack+xor"
+        }
+    ],
+    "juego": "Parábola",
+    "totalNiveles": 5,
+    "puertoSsh": 2223
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El mismo esquema XOR, pero ahora con una clave de seis letras que se repite a lo largo del mensaje.
+    </span>
+    <span slot="objetivo">
+        Sabes que el texto claro empieza por bypass&#123;. Usa ese texto conocido para derivar la clave y descifrar mensaje.xor.
+    </span>
+</ChallengeLayout>
