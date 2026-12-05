@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 2,
+    "etiqueta": "SALTO ENCADENADO",
+    "titulo": "Saltando de Nodo en Nodo",
+    "subtitulo": "Encadena un salto (ProxyJump) hasta un host de doble conexión y reenvía su panel privado de localhost.",
+    "ticket": "[TICKET #PRG-4003 // SALTO ENCADENADO]",
+    "severidad": "ALTA",
+    "hashObjetivo": "b44f21b8178f8d08a46ec0317c334e6a14c05b3553b378fdf408336b1a56eea5",
+    "herramientas": [
+        "ssh -J",
+        "ProxyJump",
+        "ssh -L"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"ssh proxyjump -J salto encadenado\"",
+            "url": "https://www.google.com/search?q=ssh+proxyjump+-J+salto+encadenado"
+        },
+        {
+            "texto": "\"ssh -J con reenvio de puerto local\"",
+            "url": "https://www.google.com/search?q=ssh+-J+con+reenvio+de+puerto+local"
+        }
+    ],
+    "juego": "Purgatorio",
+    "totalNiveles": 3,
+    "puertoSsh": 2226
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El objetivo (10.70.1.40) solo sirve su panel en su propio 127.0.0.1 y está detrás del pivote.
+    </span>
+    <span slot="objetivo">
+        Salta al objetivo pasando por el pivote (ssh -J) y reenvía su panel local 127.0.0.1:5000 hasta tu nodo para leer la flag.
+    </span>
+</ChallengeLayout>
