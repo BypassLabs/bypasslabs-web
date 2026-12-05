@@ -1,0 +1,40 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 3,
+    "etiqueta": "RET2WIN",
+    "titulo": "La Dirección de Retorno",
+    "subtitulo": "El desbordamiento de la dirección de retorno: redirige la ejecución a una función ganadora.",
+    "ticket": "[TICKET #APC-6004 // RET2WIN]",
+    "severidad": "CRÍTICA",
+    "hashObjetivo": "b43b5f9b25a42853a34cb73d55d94707d424d9b135083af1eca2566821c6f2b1",
+    "herramientas": [
+        "pwntools cyclic",
+        "ret2win",
+        "ret gadget"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"ret2win desbordar direccion de retorno\"",
+            "url": "https://www.google.com/search?q=ret2win+desbordar+direccion+de+retorno"
+        },
+        {
+            "texto": "\"pwntools cyclic encontrar offset eip rip\"",
+            "url": "https://www.google.com/search?q=pwntools+cyclic+encontrar+offset+eip+rip"
+        }
+    ],
+    "juego": "Apocalipsis",
+    "totalNiveles": 3,
+    "puertoSsh": 2228
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        reto3 desborda la dirección de retorno guardada de una función. Si una función usa instrucciones SSE puede fallar por alineación de pila.
+    </span>
+    <span slot="objetivo">
+        Encuentra el desplazamiento con un patrón cíclico, redirige el retorno a revelar() (intercala un gadget ret si hay desalineación) y captura la flag final de Apocalipsis como apocalipsis4.
+    </span>
+</ChallengeLayout>

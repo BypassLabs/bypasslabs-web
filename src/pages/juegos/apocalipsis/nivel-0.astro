@@ -1,0 +1,41 @@
+---
+import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
+
+const datosNivel = {
+    "nivel": 0,
+    "etiqueta": "DESBORDAMIENTO DE PILA",
+    "titulo": "Un Byte de Más",
+    "subtitulo": "El desbordamiento clásico: escribir más allá del buffer para corromper una variable contigua.",
+    "ticket": "[TICKET #APC-6001 // DESBORDAMIENTO DE PILA]",
+    "severidad": "ALTA",
+    "hashObjetivo": "ea708d1eee6261510f424cfc4213a5a773911195b3636117b1c98f9bcb6f8500",
+    "herramientas": [
+        "pwntools",
+        "gdb",
+        "p64()"
+    ],
+    "enlaces": [
+        {
+            "texto": "\"buffer overflow sobrescribir variable local\"",
+            "url": "https://www.google.com/search?q=buffer+overflow+sobrescribir+variable+local"
+        },
+        {
+            "texto": "\"pwntools p64 payload overflow\"",
+            "url": "https://www.google.com/search?q=pwntools+p64+payload+overflow"
+        }
+    ],
+    "juego": "Apocalipsis",
+    "totalNiveles": 3,
+    "puertoSsh": 2228,
+    "textoClaveInicial": "apocalipsis0"
+};
+---
+
+<ChallengeLayout {...datosNivel}>
+    <span slot="contexto">
+        El binario reto0 lee tu entrada en un buffer de 64 bytes sin comprobar el tamaño. Justo después vive una variable de control.
+    </span>
+    <span slot="objetivo">
+        Desborda el buffer para fijar esa variable al valor mágico que activa revelar(), obtén una shell como apocalipsis1 y lee su .flag.
+    </span>
+</ChallengeLayout>
