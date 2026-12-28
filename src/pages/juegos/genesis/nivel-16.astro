@@ -32,6 +32,6 @@ const datosNivel = {
         Al entrar, la terminal avisa que hay un proceso suspendido. Además, un agente de Vórtex corre en segundo plano con tu usuario y guarda un token en su entorno.
     </span>
     <span slot="objetivo">
-        Conéctate como <code class="codigo-linea">genesis16</code>, encuentra el agente y lee su entorno para la primera mitad. Luego libera el proceso suspendido para la segunda.
+        Conéctate como <code class="codigo-linea">genesis16</code>, encuentra el agente (con <code>ps</code>) y lee su entorno en <code>/proc</code> para la primera mitad. Para la segunda, usa <code>jobs</code> para ver el proceso suspendido y <code>fg</code> para reanudarlo: al reanudarlo te entrega la segunda mitad.
     </span>
 </ChallengeLayout>
