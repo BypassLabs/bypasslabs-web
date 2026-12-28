@@ -12,7 +12,7 @@
         let cambio = false;
         Object.entries(progreso || {}).forEach(function ([modulo, nivel]) {
             const actual = parseInt(localStorage.getItem(llaveDesbloqueo(modulo)) || '0', 10) || 0;
-            const meta = modulo === 'genesis' && window.bypasslabsGenesisV2 ? window.bypasslabsGenesisV2(nivel + 1) : nivel + 1;
+            const meta = nivel + 1;
             if (actual < meta) {
                 localStorage.setItem(llaveDesbloqueo(modulo), String(meta));
                 cambio = true;
