@@ -12,9 +12,10 @@
 
     function leer(id, total) {
         const ultimo = total - 1;
-        const desbloqueado = Math.min(parseInt(localStorage.getItem('bypasslabs_' + id + '_unlocked') || '0', 10) || 0, ultimo);
+        const guardado = parseInt(localStorage.getItem('bypasslabs_' + id + '_unlocked') || '0', 10) || 0;
+        const desbloqueado = Math.min(guardado, ultimo);
         const llaveFinal = id === 'genesis' ? 'bypasslabs_key_' + ultimo : 'bypasslabs_' + id + '_key_' + ultimo;
-        const terminado = desbloqueado >= ultimo && Boolean(localStorage.getItem(llaveFinal));
+        const terminado = guardado >= total || (desbloqueado >= ultimo && Boolean(localStorage.getItem(llaveFinal)));
         return { resueltos: desbloqueado + (terminado ? 1 : 0), siguiente: desbloqueado, terminado };
     }
 
