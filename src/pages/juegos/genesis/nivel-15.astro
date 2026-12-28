@@ -3,21 +3,21 @@ import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
 
 const datosNivel = {
     nivel: 15,
-    etiqueta: 'AUTENTICACIÓN ASIMÉTRICA',
+    etiqueta: 'LLAVES SSH',
     titulo: 'Llave Maestra',
-    subtitulo: 'Utiliza certificados criptográficos privados (RSA/Ed25519) para saltar entre cuentas sin contraseña.',
-    ticket: '[TICKET #VTX-4530 // MOVIMIENTO LATERAL SSH]',
+    subtitulo: 'Entra a otra cuenta con una llave privada en lugar de una contraseña.',
+    ticket: '[TICKET #VTX-4530 // LLAVES SSH]',
     severidad: 'ALTA',
-    hashObjetivo: 'a61364ae0f69981807bc1463da888a9fc6f6ad39e8e38c172c78768774302027',
-    herramientas: ['ssh', 'chmod', 'ls', 'cat'],
+    hashObjetivo: 'c8d1f425fbad95d74349cefbc294b06f13d6601e042e430b0282be42fd40dc2f',
+    herramientas: ['ssh -i', 'chmod', 'cp'],
     enlaces: [
         {
-            texto: '"como conectarse por ssh usando un archivo de llave privada -i"',
-            url: 'https://www.google.com/search?q=como+conectarse+por+ssh+usando+un+archivo+de+llave+privada+-i'
+            texto: '"como conectarse por ssh con llave privada -i"',
+            url: 'https://www.google.com/search?q=como+conectarse+por+ssh+con+llave+privada+-i'
         },
         {
-            texto: '"permisos correctos chmod 600 para llave privada ssh en linux"',
-            url: 'https://www.google.com/search?q=permisos+correctos+chmod+600+para+llave+privada+ssh+en+linux'
+            texto: '"por que ssh rechaza una llave con permisos 644"',
+            url: 'https://www.google.com/search?q=por+que+ssh+rechaza+una+llave+con+permisos+644'
         }
     ]
 };
@@ -25,9 +25,9 @@ const datosNivel = {
 
 <ChallengeLayout {...datosNivel}>
     <span slot="contexto">
-        En lugar de una contraseña en texto plano, este nodo almacena un archivo de llave privada SSH perteneciente al siguiente nivel. El cliente OpenSSH rechazará cualquier llave cuyos permisos de lectura sean demasiado abiertos para otros usuarios.
+        En esta cuenta quedó la llave privada de un operador. Con ella se puede entrar a la cuenta siguiente sin saber su contraseña.
     </span>
     <span slot="objetivo">
-        Ingresa como <code class="codigo-linea">genesis15</code>, localiza la llave privada, ajusta sus permisos si es necesario y realiza una conexión SSH interna hacia <code class="codigo-linea">localhost</code> para leer el secreto del siguiente usuario.
+        Conéctate como <code class="codigo-linea">genesis15</code>, usa la llave para entrar como <code class="codigo-linea">genesis16</code> al mismo servidor y lee su credencial.
     </span>
 </ChallengeLayout>

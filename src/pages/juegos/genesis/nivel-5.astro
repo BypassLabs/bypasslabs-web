@@ -3,21 +3,21 @@ import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
 
 const datosNivel = {
     nivel: 5,
-    etiqueta: 'INSPECCIÓN DECABECERAS',
-    titulo: 'Ruido Binario',
-    subtitulo: 'Distingue archivos de texto legibles entre múltiples flujos de datos binarios corruptos.',
-    ticket: '[TICKET #VTX-4180 // ANÁLISIS DE FORMATO]',
-    severidad: 'BAJA',
-    hashObjetivo: 'db80a015be98a13c70a05246abdcff065524fe9b0bb7d7710a2d21fd0080f5a8',
-    herramientas: ['file', 'ls', 'cat', 'find'],
+    etiqueta: 'BÚSQUEDA',
+    titulo: 'Cajas Gemelas',
+    subtitulo: 'Busca un archivo entre decenas de carpetas iguales y sigue el rastro de un grupo.',
+    ticket: '[TICKET #VTX-4210 // BÚSQUEDA]',
+    severidad: 'MEDIA',
+    hashObjetivo: '649f15bc6063ebcce97909367bd383732e05528d11c7bfd579dab165ab59460c',
+    herramientas: ['find', 'cat', 'id'],
     enlaces: [
         {
-            texto: '"como saber el tipo de datos de un archivo en linux comando file"',
-            url: 'https://www.google.com/search?q=como+saber+el+tipo+de+datos+de+un+archivo+en+linux+comando+file'
+            texto: '"como buscar un archivo por nombre con find en linux"',
+            url: 'https://www.google.com/search?q=como+buscar+un+archivo+por+nombre+con+find+en+linux'
         },
         {
-            texto: '"usar comodines asterisco en linux para analizar varios archivos"',
-            url: 'https://www.google.com/search?q=usar+comodines+asterisco+en+linux+para+analizar+varios+archivos'
+            texto: '"find por grupo y ocultar permission denied 2>/dev/null"',
+            url: 'https://www.google.com/search?q=find+por+grupo+y+ocultar+permission+denied+2%3E%2Fdev%2Fnull'
         }
     ]
 };
@@ -25,9 +25,9 @@ const datosNivel = {
 
 <ChallengeLayout {...datosNivel}>
     <span slot="contexto">
-        En el directorio de auditoría se han volcado decenas de fragmentos de datos sin extensión clara. La mayoría contienen secuencias de bytes aleatorios no imprimibles que corrompen la visualización de la consola si se leen directamente, salvo uno que conserva texto ASCII puro.
+        El equipo de redes copió la misma estructura de carpetas para cada nodo. En una de ellas quedó la mitad de una credencial, y la otra mitad la guarda un grupo del sistema.
     </span>
     <span slot="objetivo">
-        Ingresa como <code class="codigo-linea">genesis5</code>, analiza las firmas de tipo de todos los archivos del directorio sin abrirlos uno por uno, y muestra el contenido del único archivo legible por humanos.
+        Conéctate como <code class="codigo-linea">genesis5</code>, encuentra el archivo con la primera mitad sin entrar carpeta por carpeta, y luego busca en todo el sistema lo que pertenece a ese grupo.
     </span>
 </ChallengeLayout>

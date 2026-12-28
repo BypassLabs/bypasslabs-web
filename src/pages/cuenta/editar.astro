@@ -1,0 +1,606 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Editar perfil | BypassLabs" description="Edita tu perfil público de BypassLabs." noindex>
+    <div class="ed">
+      <p class="ed-volver"><a href="/cuenta">← Tu cuenta</a></p>
+      <h1>Editar perfil</h1>
+      <p id="ed-bienvenida" class="ed-bienvenida" hidden>
+        Tu cuenta ya está lista. Si quieres, completa tu perfil: todo es
+        opcional salvo el nombre y el apodo, y puedes cambiarlo cuando
+        quieras.
+      </p>
+      <div id="ed-carga" class="ed-carga" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <p id="ed-carga-error" class="ed-error-general" role="alert" hidden></p>
+      <form id="ed-form" novalidate hidden>
+        <section class="ed-seccion" aria-labelledby="ed-t-foto">
+          <h2 id="ed-t-foto">Foto</h2>
+          <div class="ed-foto">
+            <div id="ed-avatar" class="ed-avatar"></div>
+            <div>
+              <div class="ed-foto-botones">
+                <input
+                  type="file"
+                  id="ed-archivo"
+                  class="ed-oculto-visual"
+                  accept="image/png,image/jpeg,image/webp"
+                  aria-describedby="ed-foto-ayuda ed-foto-estado"
+                /><label for="ed-archivo" class="ed-btn ed-btn-sec ed-subir"
+                  >Subir foto</label
+                ><button
+                  type="button"
+                  id="ed-quitar"
+                  class="ed-btn ed-btn-texto"
+                >
+                  Quitar
+                </button>
+              </div>
+              <p id="ed-foto-ayuda" class="ed-ayuda">
+                PNG, JPG o WebP. Se recorta al cuadrado y se reduce a 256 ×
+                256 en tu navegador antes de subirla.
+              </p>
+              <p id="ed-foto-estado" class="ed-ayuda" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+        <section class="ed-seccion" aria-labelledby="ed-t-identidad">
+          <h2 id="ed-t-identidad">Identidad</h2>
+          <div class="ed-campo">
+            <label for="ed-nombre">Nombre visible</label
+            ><input
+              type="text"
+              id="ed-nombre"
+              name="nombre"
+              maxlength="40"
+              required
+              autocomplete="nickname"
+              aria-describedby="ed-e-nombre"
+            />
+            <p id="ed-e-nombre" class="ed-error" aria-live="polite"></p>
+          </div>
+          <div class="ed-campo">
+            <label for="ed-apodo">Apodo</label>
+            <div class="ed-prefijo">
+              <span aria-hidden="true">/u/</span
+              ><input
+                type="text"
+                id="ed-apodo"
+                name="apodo"
+                minlength="3"
+                maxlength="20"
+                required
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-describedby="ed-apodo-ayuda ed-e-apodo"
+              />
+            </div>
+            <p id="ed-apodo-ayuda" class="ed-ayuda">
+              De 3 a 20 caracteres: minúsculas, números, guion y guion bajo.
+              Solo puedes cambiarlo una vez cada 30 días.
+            </p>
+            <p id="ed-e-apodo" class="ed-error" aria-live="polite"></p>
+          </div>
+        </section>
+        <section class="ed-seccion" aria-labelledby="ed-t-sobre">
+          <h2 id="ed-t-sobre">Sobre ti</h2>
+          <div class="ed-campo">
+            <div class="ed-etiqueta-fila">
+              <label for="ed-descripcion">Descripción</label
+              ><span id="ed-contador" class="ed-contador">0/280</span>
+            </div>
+            <textarea
+              id="ed-descripcion"
+              name="descripcion"
+              rows="5"
+              maxlength="280"
+              aria-describedby="ed-contador ed-e-descripcion"
+            ></textarea>
+            <p id="ed-e-descripcion" class="ed-error" aria-live="polite"></p>
+          </div>
+          <fieldset class="ed-campo">
+            <legend>
+              Intereses
+              <span id="ed-etiquetas-cuenta" class="ed-contador">0 de 5</span>
+            </legend>
+            <div id="ed-etiquetas" class="ed-etiquetas"></div>
+            <p id="ed-e-etiquetas" class="ed-error" aria-live="polite"></p>
+          </fieldset>
+          <fieldset class="ed-campo">
+            <legend>Enlaces</legend>
+            <p class="ed-ayuda ed-ayuda-arriba">
+              Hasta 5, con https. En tu perfil se muestra solo el dominio.
+            </p>
+            <ol id="ed-enlaces" class="ed-enlaces"></ol>
+            <button type="button" id="ed-anadir" class="ed-btn ed-btn-sec">
+              Añadir enlace
+            </button>
+            <p id="ed-e-enlaces" class="ed-error" aria-live="polite"></p>
+          </fieldset>
+        </section>
+        <section class="ed-seccion" aria-labelledby="ed-t-visibilidad">
+          <h2 id="ed-t-visibilidad">Visibilidad</h2>
+          <div class="ed-interruptor">
+            <input
+              type="checkbox"
+              id="ed-publico"
+              name="publico"
+              role="switch"
+              aria-describedby="ed-publico-ayuda"
+            /><label for="ed-publico">Perfil público</label>
+          </div>
+          <p id="ed-publico-ayuda" class="ed-ayuda ed-ayuda-ancha">
+            Público: cualquiera con el enlace ve tu nombre, apodo, foto,
+            descripción, intereses, enlaces y progreso. Privado: tu página de
+            perfil responde como si no existiera para los demás. Tu progreso
+            se sigue guardando igual.
+          </p>
+        </section>
+        <div class="ed-guardar">
+          <button type="submit" id="ed-boton" class="ed-btn ed-btn-pri">
+            Guardar cambios
+          </button>
+          <p id="ed-resultado" class="ed-resultado" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+</Layout>
+<script is:inline src="/js/editar-perfil.js" defer></script>
+
+<style is:global>
+.ed {
+  color: #c9d1d9;
+  max-width: 760px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 96px 24px 120px;
+  font-family: Inter, system-ui, sans-serif;
+}
+.ed [hidden] {
+  display: none !important;
+}
+.ed h1 {
+  letter-spacing: -0.035em;
+  color: #fff;
+  margin-bottom: 16px;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.ed h2 {
+  letter-spacing: -0.035em;
+  color: #fff;
+  margin-bottom: 24px;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.ed-volver {
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+.ed-volver a {
+  color: #8b949e;
+  text-decoration: none;
+}
+.ed-volver a:hover {
+  color: #e2e8f0;
+}
+.ed-bienvenida {
+  color: #9ca3af;
+  max-width: 580px;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+.ed-oculto-visual {
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+}
+.ed-carga {
+  gap: 16px;
+  margin-top: 40px;
+  display: grid;
+}
+.ed-carga span {
+  background: #ffffff0d;
+  border-radius: 6px;
+  height: 120px;
+  animation: 1.4s ease-in-out infinite ed-pulso;
+  display: block;
+}
+@keyframes ed-pulso {
+  50% {
+    opacity: 0.5;
+  }
+}
+.ed-seccion {
+  border-top: 1px solid #ffffff17;
+  margin-top: 40px;
+  padding-top: 36px;
+}
+.ed-campo {
+  border: 0;
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: 0;
+}
+.ed label,
+.ed legend {
+  color: #e2e8f0;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: block;
+}
+.ed input[type="text"],
+.ed input[type="url"],
+.ed textarea {
+  color: #e2e8f0;
+  background: #0b0f14;
+  border: 1px solid #ffffff1f;
+  border-radius: 6px;
+  width: 100%;
+  padding: 10px 12px;
+  font:
+    400 1rem/1.5 Inter,
+    system-ui,
+    sans-serif;
+}
+.ed textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.ed input:focus,
+.ed textarea:focus {
+  border-color: #10b981;
+}
+.ed [aria-invalid="true"] {
+  border-color: #f87171 !important;
+}
+.ed :focus-visible {
+  outline-offset: 2px;
+  outline: 2px solid #10b981;
+}
+.ed-ayuda {
+  color: #8b949e;
+  max-width: 520px;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.ed-ayuda:empty {
+  display: none;
+}
+.ed-ayuda-arriba {
+  margin: 0 0 12px;
+}
+.ed-ayuda-ancha {
+  max-width: 600px;
+  margin-top: 14px;
+}
+.ed-ayuda.ed-ok {
+  color: #10b981;
+}
+.ed-error {
+  color: #f87171;
+  margin-top: 8px;
+  font-size: 0.82rem;
+}
+.ed-error:empty {
+  display: none;
+}
+.ed-error.ed-ok {
+  color: #10b981;
+}
+.ed-error-general {
+  color: #f87171;
+  margin-top: 32px;
+}
+.ed-btn {
+  cursor: pointer;
+  background: 0 0;
+  border: 1px solid #0000;
+  border-radius: 6px;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 10px 16px;
+  font:
+    600 0.95rem Inter,
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+  display: inline-flex;
+}
+.ed-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ed-btn-pri {
+  color: #04130d;
+  background: #10b981;
+  padding: 12px 20px;
+}
+.ed-btn-pri:hover:not(:disabled) {
+  background: #34d399;
+}
+.ed-btn-sec {
+  color: #e2e8f0;
+  border-color: #ffffff26;
+}
+.ed-btn-sec:hover:not(:disabled) {
+  border-color: #ffffff59;
+}
+.ed-btn-texto {
+  color: #8b949e;
+  font-weight: 500;
+}
+.ed-btn-texto:hover:not(:disabled) {
+  color: #f87171;
+}
+.ed-foto {
+  align-items: flex-start;
+  gap: 24px;
+  display: flex;
+}
+.ed-avatar {
+  color: #e2e8f0;
+  background: #0b0f14;
+  border: 1px solid #ffffff1f;
+  border-radius: 50%;
+  flex-shrink: 0;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  font-size: 2.4rem;
+  font-weight: 600;
+  display: grid;
+  overflow: hidden;
+}
+.ed-avatar img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ed-foto-botones {
+  flex-wrap: wrap;
+  gap: 8px;
+  display: flex;
+}
+.ed label.ed-subir {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.ed input[type="file"]:focus-visible + label {
+  outline-offset: 2px;
+  outline: 2px solid #10b981;
+}
+.ed-ocupado label.ed-subir {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.ed-prefijo {
+  background: #0b0f14;
+  border: 1px solid #ffffff1f;
+  border-radius: 6px;
+  align-items: stretch;
+  display: flex;
+}
+.ed-prefijo:focus-within {
+  border-color: #10b981;
+}
+.ed-prefijo span {
+  color: #8b949e;
+  white-space: nowrap;
+  align-items: center;
+  padding: 0 0 0 12px;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.85rem;
+  display: flex;
+}
+.ed .ed-prefijo input {
+  border: 0;
+  padding-left: 2px;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.95rem;
+}
+.ed-prefijo:has([aria-invalid="true"]) {
+  border-color: #f87171;
+}
+.ed input:disabled {
+  color: #8b949e;
+  cursor: not-allowed;
+}
+.ed-etiqueta-fila {
+  justify-content: space-between;
+  align-items: baseline;
+  display: flex;
+}
+.ed-contador {
+  color: #8b949e;
+  margin-left: 8px;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+.ed-contador.ed-limite {
+  color: #f59e0b;
+}
+.ed-etiquetas {
+  flex-wrap: wrap;
+  gap: 8px;
+  display: flex;
+}
+.ed-etiquetas label {
+  cursor: pointer;
+  margin: 0;
+  font-weight: 400;
+  position: relative;
+}
+.ed-etiquetas input {
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  position: absolute;
+}
+.ed-etiquetas span {
+  color: #c9d1d9;
+  border: 1px solid #ffffff1f;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.8rem;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+  display: inline-block;
+}
+.ed-etiquetas label:hover span {
+  border-color: #ffffff4d;
+}
+.ed-etiquetas input:checked + span {
+  color: #fff;
+  background: #10b9811f;
+  border-color: #10b981;
+}
+.ed-etiquetas input:checked + span:before {
+  content: "✓ ";
+  color: #10b981;
+}
+.ed-etiquetas input:disabled + span {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.ed-etiquetas input:focus-visible + span {
+  outline-offset: 2px;
+  outline: 2px solid #10b981;
+}
+.ed-enlaces {
+  gap: 8px;
+  margin-bottom: 12px;
+  list-style: none;
+  display: grid;
+}
+.ed-enlaces:empty {
+  display: none;
+}
+.ed-enlaces li {
+  gap: 8px;
+  display: flex;
+}
+.ed-enlaces input {
+  flex: 1;
+  min-width: 0;
+}
+.ed-interruptor {
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+.ed-interruptor label {
+  cursor: pointer;
+  margin: 0;
+}
+.ed-interruptor input {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  background: #ffffff26;
+  border-radius: 11px;
+  flex-shrink: 0;
+  width: 40px;
+  height: 22px;
+  transition: background 0.15s;
+  position: relative;
+}
+.ed-interruptor input:after {
+  content: "";
+  background: #e2e8f0;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.15s;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+}
+.ed-interruptor input:checked {
+  background: #10b981;
+}
+.ed-interruptor input:checked:after {
+  background: #04130d;
+  transform: translate(18px);
+}
+.ed-guardar {
+  border-top: 1px solid #ffffff17;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 40px;
+  padding-top: 32px;
+  display: flex;
+}
+.ed-resultado {
+  color: #c9d1d9;
+  font-size: 0.92rem;
+}
+.ed-resultado.ed-mal {
+  color: #f87171;
+}
+.ed-resultado a {
+  color: #10b981;
+}
+.ed-resultado a:hover {
+  color: #34d399;
+}
+@media (width<=600px) {
+  .ed {
+    padding: 64px 20px 80px;
+  }
+  .ed-foto {
+    gap: 16px;
+  }
+  .ed-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 1.8rem;
+  }
+  .ed-guardar .ed-btn-pri {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ed-carga span {
+    animation: none;
+  }
+  .ed-btn,
+  .ed-etiquetas span,
+  .ed-interruptor input,
+  .ed-interruptor input:after {
+    transition: none;
+  }
+}
+</style>

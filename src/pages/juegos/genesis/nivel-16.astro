@@ -3,21 +3,25 @@ import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
 
 const datosNivel = {
     nivel: 16,
-    etiqueta: 'SOCKETS DE RED LOCAL',
-    titulo: 'Escucha Interna',
-    subtitulo: 'Interactúa con demonios de red que escuchan exclusivamente en la interfaz de bucle local (loopback).',
-    ticket: '[TICKET #VTX-4575 // TRANSMISIÓN TCP]',
+    etiqueta: 'PROCESOS',
+    titulo: 'Proceso Fantasma',
+    subtitulo: 'Encuentra un programa que corre en segundo plano y libera uno que está congelado.',
+    ticket: '[TICKET #VTX-4547 // PROCESOS]',
     severidad: 'ALTA',
-    hashObjetivo: '457b6b87087f4c46670cb444783b2acc654ee8d86eff7628ac795a86c9700cf3',
-    herramientas: ['nc', 'ss', 'netstat', 'telnet'],
+    hashObjetivo: 'd69e1220a50b4dbf988a3140d332a5d061fd00e1d960aa04dc45306cb268139c',
+    herramientas: ['ps', 'jobs', 'fg', '/proc'],
     enlaces: [
         {
-            texto: '"como enviar texto a un puerto abierto en localhost usando netcat nc"',
-            url: 'https://www.google.com/search?q=como+enviar+texto+a+un+puerto+abierto+en+localhost+usando+netcat+nc'
+            texto: '"comando ps aux en linux"',
+            url: 'https://www.google.com/search?q=comando+ps+aux+en+linux'
         },
         {
-            texto: '"ver que puertos estan escuchando en localhost linux comando ss"',
-            url: 'https://www.google.com/search?q=ver+que+puertos+estan+escuchando+en+localhost+linux+comando+ss'
+            texto: '"que es /proc/PID/environ"',
+            url: 'https://www.google.com/search?q=que+es+%2Fproc%2FPID%2Fenviron'
+        },
+        {
+            texto: '"jobs fg bg en linux"',
+            url: 'https://www.google.com/search?q=jobs+fg+bg+en+linux'
         }
     ]
 };
@@ -25,9 +29,9 @@ const datosNivel = {
 
 <ChallengeLayout {...datosNivel}>
     <span slot="contexto">
-        Existe un servicio automatizado corriendo internamente en el puerto TCP <code class="codigo-linea">30000</code> de la máquina local. El demonio espera recibir la contraseña actual de tu nivel y, si es válida, devuelve la llave del siguiente nodo.
+        Al entrar, la terminal avisa que hay un proceso suspendido. Además, un agente de Vórtex corre en segundo plano con tu usuario y guarda un token en su entorno.
     </span>
     <span slot="objetivo">
-        Conéctate como <code class="codigo-linea">genesis16</code>, abre una conexión de socket TCP cruda hacia el puerto interno en <code class="codigo-linea">127.0.0.1</code> y transmite tu credencial actual para recibir el hash.
+        Conéctate como <code class="codigo-linea">genesis16</code>, encuentra el agente y lee su entorno para la primera mitad. Luego libera el proceso suspendido para la segunda.
     </span>
 </ChallengeLayout>

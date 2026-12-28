@@ -1,0 +1,457 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="BypassLabs: Iniciar sesión" description="Inicia sesión en BypassLabs con tu correo, GitHub o Google y sigue donde lo dejaste.">
+    <div class="acceso">
+      <h1>Iniciar sesión</h1>
+      <p class="bajada">Retoma tus módulos desde cualquier equipo.</p>
+      <p id="error-acceso" class="error-acceso" role="alert" hidden></p>
+      <form id="form-entrar" class="ac-form" novalidate>
+        <div class="ac-campo">
+          <label for="email">Correo</label
+          ><input
+            id="email"
+            name="email"
+            type="email"
+            class="ac-input"
+            autocomplete="email"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="254"
+            required
+            aria-describedby="email-error"
+          />
+          <p id="email-error" class="ac-error"></p>
+        </div>
+        <div class="ac-campo">
+          <div class="ac-etiqueta">
+            <label for="clave">Contraseña</label
+            ><a href="/recuperar">¿Olvidaste tu contraseña?</a>
+          </div>
+          <div class="ac-clave">
+            <input
+              id="clave"
+              name="clave"
+              type="password"
+              class="ac-input"
+              autocomplete="current-password"
+              maxlength="128"
+              required
+              aria-describedby="clave-error"
+            /><button
+              type="button"
+              class="ac-ver"
+              data-ver="clave"
+              aria-controls="clave"
+            >
+              Mostrar
+            </button>
+          </div>
+          <p id="clave-error" class="ac-error"></p>
+        </div>
+        <button type="submit" class="ac-btn" data-enviando="Entrando…">
+          Iniciar sesión
+        </button>
+      </form>
+      <p class="ac-separador">o continúa con</p>
+      <div class="proveedores">
+        <a href="/api/auth/github" class="proveedor"
+          ><svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
+            ></path></svg
+          >GitHub</a
+        ><a href="/api/auth/google" class="proveedor"
+          ><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path
+              fill="#4285F4"
+              d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.81z"
+            ></path>
+            <path
+              fill="#34A853"
+              d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.1A12 12 0 0 0 12 24z"
+            ></path>
+            <path
+              fill="#FBBC05"
+              d="M5.29 14.29A7.2 7.2 0 0 1 4.91 12c0-.8.14-1.57.38-2.29v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4.01-3.1z"
+            ></path>
+            <path
+              fill="#EA4335"
+              d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4.01 3.1C6.23 6.88 8.88 4.77 12 4.77z"
+            ></path></svg
+          >Google</a
+        >
+      </div>
+      <p class="cruce">
+        ¿No tienes cuenta? <a href="/registro">Crear cuenta</a>
+      </p>
+    </div>
+</Layout>
+<script is:inline src="/js/acceso-oauth.js" defer></script>
+<script is:inline src="/js/formularios.js" defer></script>
+<script is:inline src="/js/acceso-correo.js" defer></script>
+
+<style is:global>
+.acceso {
+  color: #c9d1d9;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 96px 24px 120px;
+  font-family: Inter, system-ui, sans-serif;
+}
+.acceso [hidden] {
+  display: none !important;
+}
+.acceso h1 {
+  letter-spacing: -0.035em;
+  color: #fff;
+  margin-bottom: 16px;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.acceso .bajada {
+  color: #9ca3af;
+  overflow-wrap: anywhere;
+  margin-bottom: 32px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.acceso .bajada strong {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+.acceso :focus-visible {
+  outline-offset: 3px;
+  outline: 2px solid #10b981;
+}
+.acceso a {
+  color: #c9d1d9;
+  text-underline-offset: 3px;
+}
+.acceso a:hover {
+  color: #34d399;
+}
+.error-acceso {
+  color: #fca5a5;
+  background: #f871710f;
+  border-left: 2px solid #f87171;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.ac-estado {
+  color: #c9d1d9;
+  background: #10b9810f;
+  border-left: 2px solid #10b981;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.ac-form {
+  gap: 20px;
+  display: grid;
+}
+.ac-campo {
+  gap: 8px;
+  display: grid;
+}
+.ac-etiqueta {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  display: flex;
+}
+.ac-campo label,
+.ac-etiqueta label {
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.ac-etiqueta a {
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+.ac-input {
+  color: #e2e8f0;
+  background: #0b0f14;
+  border: 1px solid #ffffff1f;
+  border-radius: 6px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  font:
+    400 1rem Inter,
+    system-ui,
+    sans-serif;
+  transition: border-color 0.15s;
+}
+.ac-input:focus {
+  outline-offset: 1px;
+  border-color: #10b981;
+  outline: 2px solid #10b98159;
+}
+.ac-input[aria-invalid="true"] {
+  border-color: #f87171;
+}
+.ac-input[aria-invalid="true"]:focus {
+  outline-color: #f8717159;
+}
+.ac-mono {
+  font-family:
+    JetBrains Mono,
+    monospace;
+}
+.ac-ayuda {
+  color: #8b949e;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.ac-error {
+  color: #f87171;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.ac-error:empty {
+  display: none;
+}
+.ac-clave {
+  position: relative;
+}
+.ac-clave .ac-input {
+  padding-right: 88px;
+}
+.ac-ver {
+  color: #9ca3af;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  border-radius: 4px;
+  min-height: 34px;
+  padding: 0 10px;
+  font:
+    500 0.82rem Inter,
+    system-ui,
+    sans-serif;
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+}
+.ac-ver:hover {
+  color: #e2e8f0;
+}
+.ac-medidor {
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+.ac-barra {
+  background: #ffffff14;
+  border-radius: 2px;
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+}
+.ac-barra span {
+  background: #f87171;
+  width: 0;
+  height: 100%;
+  transition: width 0.2s;
+  display: block;
+}
+.ac-medidor[data-nivel="2"] .ac-barra span {
+  background: #fbbf24;
+}
+.ac-medidor[data-nivel="3"] .ac-barra span,
+.ac-medidor[data-nivel="4"] .ac-barra span {
+  background: #10b981;
+}
+.ac-nivel {
+  text-align: right;
+  color: #8b949e;
+  min-width: 64px;
+  font:
+    400 0.78rem JetBrains Mono,
+    monospace;
+}
+.ac-check {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 10px;
+  display: grid;
+}
+.ac-check input {
+  accent-color: #10b981;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+.ac-check label {
+  color: #9ca3af;
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.ac-check .ac-error {
+  grid-column: 2;
+}
+.ac-codigo {
+  text-align: center;
+  letter-spacing: 0.4em;
+  min-height: 60px;
+  padding-left: calc(12px + 0.4em);
+  font:
+    500 1.75rem JetBrains Mono,
+    monospace;
+}
+.ac-btn {
+  color: #04130d;
+  cursor: pointer;
+  background: #10b981;
+  border: 1px solid #10b981;
+  border-radius: 6px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  font:
+    600 0.95rem Inter,
+    system-ui,
+    sans-serif;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  display: inline-flex;
+}
+.ac-btn:hover:not(:disabled) {
+  background: #34d399;
+  border-color: #34d399;
+}
+.ac-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ac-btn-sec {
+  color: #e2e8f0;
+  background: 0 0;
+  border-color: #ffffff26;
+}
+.ac-btn-sec:hover:not(:disabled) {
+  background: 0 0;
+  border-color: #ffffff59;
+}
+.ac-fila {
+  color: #8b949e;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+  font-size: 0.88rem;
+  display: flex;
+}
+.ac-enlace {
+  color: #10b981;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  padding: 4px 0;
+  font:
+    600 0.88rem Inter,
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+}
+.ac-enlace:hover:not(:disabled) {
+  color: #34d399;
+  text-decoration: underline;
+}
+.ac-enlace:disabled {
+  color: #8b949e;
+  cursor: default;
+}
+.ac-separador {
+  color: #8b949e;
+  align-items: center;
+  gap: 14px;
+  margin: 32px 0 20px;
+  font-size: 0.82rem;
+  display: flex;
+}
+.ac-separador:before,
+.ac-separador:after {
+  content: "";
+  border-top: 1px solid #ffffff17;
+  flex: 1;
+}
+.proveedores {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  display: grid;
+}
+.acceso .proveedor {
+  color: #e2e8f0;
+  background: #0b0f14;
+  border: 1px solid #ffffff26;
+  border-radius: 6px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s;
+  display: flex;
+}
+.acceso .proveedor:hover {
+  color: #fff;
+  border-color: #ffffff59;
+}
+.cruce {
+  color: #9ca3af;
+  border-top: 1px solid #ffffff17;
+  margin-top: 32px;
+  padding-top: 24px;
+  font-size: 0.92rem;
+}
+.acceso .cruce a {
+  color: #10b981;
+  font-weight: 600;
+  text-decoration: none;
+}
+.acceso .cruce a:hover {
+  color: #34d399;
+  text-decoration: underline;
+}
+@media (width<=600px) {
+  .acceso {
+    padding: 64px 20px 80px;
+  }
+}
+@media (width<=360px) {
+  .proveedores {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ac-input,
+  .ac-btn,
+  .acceso .proveedor,
+  .ac-barra span {
+    transition: none;
+  }
+}
+</style>

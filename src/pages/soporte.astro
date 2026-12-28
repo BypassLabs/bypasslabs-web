@@ -2,316 +2,417 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="BypassLabs: Soporte">
-    <div class="contenedor">
-        <header class="encabezado-pagina">
-            <div class="etiqueta-encabezado">HELPDESK // RESOLUCIÓN DE INCIDENTES</div>
-            <h1>Centro de Soporte</h1>
-            <p class="descripcion-encabezado">
-                Canales de comunicación directa con los arquitectos de infraestructura y base de conocimiento para diagnóstico en terminal.
-            </p>
-        </header>
-
-        <section class="seccion-soporte">
-            <h2 class="titulo-seccion">01. CANALES DE ASISTENCIA TÉCNICA</h2>
-            <div class="cuadricula-canales">
-                <a href="https://bypasslabs.org/discord" target="_blank" rel="noopener noreferrer" class="tarjeta-canal">
-                    <div class="cabecera-canal">
-                        <div class="icono-canal">
-                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-                            </svg>
-                        </div>
-                        <span class="insignia-canal">TIEMPO REAL</span>
-                    </div>
-                    <div class="cuerpo-canal">
-                        <h3>Comunidad de Discord</h3>
-                        <p>
-                            Únete al servidor oficial para pedir orientación táctica sin spoilers, debatir metodologías y conectar con otros operadores.
-                        </p>
-                    </div>
-                    <div class="pie-canal">
-                        <span class="estado-activo">CANAL ACTIVO</span>
-                        <span class="enlace-accion">Abrir servidor <span class="flecha">→</span></span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/BypassLabs" target="_blank" rel="noopener noreferrer" class="tarjeta-canal">
-                    <div class="cabecera-canal">
-                        <div class="icono-canal">
-                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                            </svg>
-                        </div>
-                        <span class="insignia-canal">ISSUE TRACKER</span>
-                    </div>
-                    <div class="cuerpo-canal">
-                        <h3>Reporte Técnico (GitHub)</h3>
-                        <p>
-                            Abre un Issue en nuestra organización si encuentras contenedores caídos, errores en los tickets o bugs no intencionados en la web.
-                        </p>
-                    </div>
-                    <div class="pie-canal">
-                        <span class="estado-activo">REPOSITORIO</span>
-                        <span class="enlace-accion">Crear ticket <span class="flecha">→</span></span>
-                    </div>
-                </a>
+<Layout title="BypassLabs: Soporte" description="Laboratorios aislados por SSH para aprender hacking ético, explotar vulnerabilidades Linux y dominar la ciberseguridad ofensiva paso a paso.">
+    <div class="pagina">
+      <header class="cabecera">
+        <h1>Soporte</h1>
+        <p class="intro">
+          Si algo no funciona o te quedaste atascado, aquí tienes dónde
+          preguntar y las respuestas a lo que más nos consultan.
+        </p>
+      </header>
+      <section
+        class="bloque"
+        aria-labelledby="contacto"
+      >
+        <h2 id="contacto">Contacto</h2>
+        <ul class="canales">
+          <li>
+            <span class="etiqueta">Discord</span>
+            <div>
+              <a
+                href="https://bypasslabs.org/discord"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Servidor de la comunidad</a
+              >
+              <p>
+                Para pedir una pista sin spoilers, comentar cómo resolviste
+                algo o hablar con otros jugadores.
+              </p>
             </div>
-        </section>
-
-        <section class="seccion-soporte">
-            <h2 class="titulo-seccion">02. PREGUNTAS FRECUENTES (FAQ)</h2>
-            <div class="cuadricula-faq">
-                <article class="tarjeta-faq">
-                    <div class="indice-faq">FAQ // 01</div>
-                    <h3>¿Por qué mi progreso desapareció?</h3>
-                    <p>
-                        BypassLabs opera sin bases de datos ni cuentas por privacidad. Tu avance y llaves se guardan mediante validación SHA-256 en el almacenamiento local de tu navegador (<code>localStorage</code>). Si borras la caché o usas modo incógnito, tendrás que reingresar tus banderas.
-                    </p>
-                </article>
-
-                <article class="tarjeta-faq">
-                    <div class="indice-faq">FAQ // 02</div>
-                    <h3>Los puertos 2220, 2221 o 2222 dan Connection Refused o Timeout</h3>
-                    <p>
-                        Muchas redes universitarias, corporativas o públicas bloquean conexiones salientes hacia puertos no estándar como <code>2220</code> (Génesis), <code>2221</code> (Babel), <code>2222</code> (Querubín), <code>2223</code> (Parábola) o <code>2224</code> (Lázaro) o <code>2225</code> (Ezequiel) o <code>2226</code> (Purgatorio) o <code>2227</code> (Lucifer) o <code>2228</code> (Apocalipsis). Verifica tu conexión probando desde una red doméstica, compartiendo datos móviles o utilizando una VPN.
-                    </p>
-                </article>
-
-                <article class="tarjeta-faq">
-                    <div class="indice-faq">FAQ // 03</div>
-                    <h3>Al escribir la clave SSH no aparece nada</h3>
-                    <p>
-                        No es un error de tu terminal. Por seguridad nativa en sistemas UNIX, el cliente OpenSSH oculta cualquier carácter al introducir contraseñas. Simplemente copia la bandera de la bóveda, pégala con clic derecho o <code>Ctrl + Shift + V</code> y presiona Enter.
-                    </p>
-                </article>
-
-                <article class="tarjeta-faq">
-                    <div class="indice-faq">FAQ // 04</div>
-                    <h3>El contenedor SSH no responde o va lento</h3>
-                    <p>
-                        Los nodos de Vórtex Corp son entornos Alpine Linux compartidos. Si un comando queda congelado, presiona <code>Ctrl + C</code> para enviar una señal de interrupción. Si la sesión cae por inactividad, vuelve a ejecutar el comando SSH de tu nivel actual.
-                    </p>
-                </article>
-
-                <article class="tarjeta-faq">
-                    <div class="indice-faq">FAQ // 05</div>
-                    <h3>En Babel el túnel conecta pero localhost no carga</h3>
-                    <p>
-                        Usa exactamente <code>127.0.0.1</code> en el comando del túnel, no <code>localhost</code>, y mantén abierta la terminal mientras juegas. Si tu equipo ya usa el puerto 8080, cambia el primer número, por ejemplo <code>-L 9090:127.0.0.1:8000</code>, y entra a <code>http://localhost:9090</code>.
-                    </p>
-                </article>
-
-                <article class="tarjeta-faq">
-                    <div class="indice-faq">FAQ // 06</div>
-                    <h3>¿Cómo reporto una vulnerabilidad real?</h3>
-                    <p>
-                        Si descubres un fallo que rompe un nivel, permite escapar del contenedor o afecta a nuestra web, no lo publiques en el chat general de Discord. Abre un Issue técnico en GitHub de forma responsable para que el equipo parchee la infraestructura.
-                    </p>
-                </article>
-
-                <article class="tarjeta-faq">
-                    <div class="indice-faq">FAQ // 07</div>
-                    <h3>¿Habrá más módulos después de Querubín?</h3>
-                    <p>
-                        Sí. Génesis (31 niveles, Linux), Babel (10 niveles, seguridad web), Querubín (10 niveles, redes), Parábola (6 niveles, criptografía), Lázaro (6 niveles, forense), Ezequiel (5 niveles, reversing), Purgatorio (4 niveles, pivoting) y Lucifer (5 niveles, escalada de privilegios) están operativos. Los nueve módulos están operativos: Génesis, Babel, Querubín, Parábola, Lázaro, Ezequiel, Purgatorio, Lucifer y Apocalipsis (4 niveles, explotación de binarios). Cada apertura se anuncia en Discord.
-                    </p>
-                </article>
+          </li>
+          <li>
+            <span class="etiqueta">GitHub</span>
+            <div>
+              <a
+                href="https://github.com/BypassLabs"
+                target="_blank"
+                rel="noopener noreferrer"
+                >github.com/BypassLabs</a
+              >
+              <p>
+                Abre un issue si un nivel no arranca, una contraseña no
+                coincide o encuentras un error en la web.
+              </p>
             </div>
-        </section>
+          </li>
+          <li>
+            <span class="etiqueta">Correo</span>
+            <div>
+              <a href="mailto:contact@bypasslabs.org"
+                >contact@bypasslabs.org</a
+              >
+              <p>
+                Para todo lo que no deba ser público: privacidad, tu cuenta o
+                un fallo de seguridad.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section
+        class="bloque"
+        aria-labelledby="preguntas"
+      >
+        <h2 id="preguntas">Preguntas frecuentes</h2>
+        <div class="faq">
+          <details>
+            <summary>
+              ¿Por qué desapareció mi progreso?
+            </summary>
+            <div class="respuesta">
+              <p>
+                Sin cuenta, el progreso se guarda solo en tu navegador (<code
+                  >localStorage</code
+                >). Si borras los datos del sitio, usas modo incógnito o
+                cambias de navegador, se pierde.
+              </p>
+              <p>
+                Si
+                <a href="/cuenta"
+                  >entras con GitHub o Google</a
+                >, el servidor guarda qué niveles resolviste y lo recuperas en
+                cualquier equipo. Las flags nunca se guardan. Los detalles
+                están en la
+                <a href="/privacidad"
+                  >política de privacidad</a
+                >.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              La conexión SSH da «Connection refused» o se queda esperando
+            </summary>
+            <div class="respuesta">
+              <p>
+                Muchas redes de universidades, empresas o cafeterías bloquean
+                las conexiones salientes a puertos poco comunes. Cada módulo
+                usa uno distinto:
+              </p>
+              <dl class="puertos">
+                <div>
+                  <dt>2220</dt>
+                  <dd>Génesis</dd>
+                </div>
+                <div>
+                  <dt>2221</dt>
+                  <dd>Babel</dd>
+                </div>
+                <div>
+                  <dt>2222</dt>
+                  <dd>Querubín</dd>
+                </div>
+                <div>
+                  <dt>2223</dt>
+                  <dd>Parábola</dd>
+                </div>
+                <div>
+                  <dt>2224</dt>
+                  <dd>Lázaro</dd>
+                </div>
+                <div>
+                  <dt>2225</dt>
+                  <dd>Ezequiel</dd>
+                </div>
+                <div>
+                  <dt>2226</dt>
+                  <dd>Purgatorio</dd>
+                </div>
+                <div>
+                  <dt>2227</dt>
+                  <dd>Lucifer</dd>
+                </div>
+                <div>
+                  <dt>2228</dt>
+                  <dd>Apocalipsis</dd>
+                </div>
+              </dl>
+              <p>
+                Prueba desde la red de tu casa, con los datos del móvil o a
+                través de una VPN.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              Al escribir la contraseña no aparece nada
+            </summary>
+            <div class="respuesta">
+              <p>
+                Es normal. OpenSSH no muestra lo que escribes en una
+                contraseña, ni siquiera asteriscos. Pega la flag con clic
+                derecho o <code>Ctrl+Shift+V</code> y
+                pulsa Enter.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              El servidor va lento o un comando se queda colgado
+            </summary>
+            <div class="respuesta">
+              <p>
+                Los contenedores son Alpine Linux y se comparten entre
+                jugadores. Si un comando no responde, pulsa
+                <code>Ctrl+C</code>. Si la sesión se
+                cierra por inactividad, vuelve a lanzar el comando SSH del
+                nivel en el que estabas.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              En Babel el túnel conecta, pero localhost no carga
+            </summary>
+            <div class="respuesta">
+              <p>
+                Escribe <code>127.0.0.1</code> en el
+                comando del túnel, no
+                <code>localhost</code>, y deja esa
+                terminal abierta mientras juegas. Si el puerto local ya está
+                ocupado, cambia el primer número, por ejemplo
+                <code>-L 9090:127.0.0.1:8000</code>, y
+                abre
+                <code>http://localhost:9090</code>.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              Encontré un fallo de seguridad de verdad
+            </summary>
+            <div class="respuesta">
+              <p>
+                Si permite saltarse un nivel, salir del contenedor o afecta a
+                la web, no lo publiques en Discord. Escríbenos a
+                <a
+                  href="mailto:contact@bypasslabs.org"
+                  >contact@bypasslabs.org</a
+                >
+                y lo corregimos lo antes posible.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>¿Cuántos módulos hay?</summary>
+            <div class="respuesta">
+              <p>
+                Nueve, todos abiertos: Génesis (22 niveles, Linux), Babel (10,
+                seguridad web), Querubín (10, redes), Parábola (6,
+                criptografía), Lázaro (6, forense), Ezequiel (5, ingeniería
+                inversa), Purgatorio (4, pivoting), Lucifer (5, escalada de
+                privilegios) y Apocalipsis (4, explotación de binarios). Los
+                módulos nuevos se anuncian en Discord.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
     </div>
 </Layout>
 
 <style>
-    .contenedor {
-        max-width: 1000px;
-        margin: 0 auto;
-        padding: 0 20px;
-    }
-
-    .encabezado-pagina {
-        padding: 80px 0 48px;
-        border-bottom: 1px solid var(--borde-sutil);
-        margin-bottom: 56px;
-    }
-    .etiqueta-encabezado {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.75rem;
-        color: var(--acento-terminal);
-        letter-spacing: 1px;
-        margin-bottom: 12px;
-    }
-    h1 {
-        font-size: clamp(2.2rem, 5vw, 3.2rem);
-        font-weight: 700;
-        color: var(--texto-principal);
-        letter-spacing: -1px;
-        margin-bottom: 16px;
-    }
-    .descripcion-encabezado {
-        color: var(--texto-secundario);
-        font-size: 1.05rem;
-        max-width: 680px;
-        line-height: 1.6;
-    }
-    .seccion-soporte {
-        margin-bottom: 64px;
-    }
-    .titulo-seccion {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.9rem;
-        font-weight: 700;
-        color: var(--texto-principal);
-        letter-spacing: 0.8px;
-        margin-bottom: 24px;
-        padding-bottom: 12px;
-    }
-    .cuadricula-canales {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-    }
-    .tarjeta-canal {
-        background: var(--fondo-superficie);
-        border: 1px solid var(--borde-sutil);
-        border-radius: 8px;
-        padding: 28px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        text-decoration: none;
-        color: inherit;
-        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .tarjeta-canal:hover {
-        border-color: var(--acento-terminal);
-        background: var(--fondo-superficie-elevada);
-        transform: translateY(-4px);
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 255, 102, 0.08);
-    }
-    .cabecera-canal {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-    }
-    .icono-canal {
-        width: 42px;
-        height: 42px;
-        border-radius: 8px;
-        background: rgba(0, 255, 102, 0.08);
-        border: 1px solid rgba(0, 255, 102, 0.25);
-        color: var(--acento-terminal);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .insignia-canal {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.65rem;
-        padding: 4px 8px;
-        border-radius: 4px;
-        background: #00ff6610;
-        border: 1px solid rgba(0, 255, 102, 0.3);
-        color: var(--acento-terminal);
-    }
-    .cuerpo-canal {
-        margin-bottom: 28px;
-    }
-    .cuerpo-canal h3 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        color: var(--texto-principal);
-        margin-bottom: 8px;
-    }
-    .cuerpo-canal p {
-        font-size: 0.92rem;
-        color: var(--texto-secundario);
-        line-height: 1.55;
-    }
-    .pie-canal {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 16px;
-        border-top: 1px solid var(--borde-sutil);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.75rem;
-    }
-    .estado-activo {
-        color: var(--acento-terminal);
-        font-weight: 700;
-    }
-    .enlace-accion {
-        color: var(--texto-secundario);
-        transition: color 0.2s ease;
-    }
-    .tarjeta-canal:hover .enlace-accion {
-        color: var(--acento-terminal);
-    }
-    .flecha {
-        display: inline-block;
-        transition: transform 0.2s ease;
-    }
-    .tarjeta-canal:hover .flecha {
-        transform: translateX(4px);
-    }
-    .cuadricula-faq {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-    }
-    .tarjeta-faq {
-        background: var(--fondo-superficie);
-        border: 1px solid var(--borde-sutil);
-        border-radius: 8px;
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        transition: border-color 0.2s ease;
-    }
-    .tarjeta-faq:hover {
-        border-color: rgba(0, 255, 102, 0.35);
-    }
-    .indice-faq {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.7rem;
-        color: var(--acento-terminal);
-        margin-bottom: 12px;
-        opacity: 0.85;
-    }
-    .tarjeta-faq h3 {
-        font-size: 1.05rem;
-        font-weight: 600;
-        color: var(--texto-principal);
-        margin-bottom: 10px;
-        line-height: 1.35;
-    }
-    .tarjeta-faq p {
-        font-size: 0.88rem;
-        color: var(--texto-secundario);
-        line-height: 1.6;
-    }
-    .tarjeta-faq code {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.8rem;
-        background: rgba(255, 255, 255, 0.06);
-        color: var(--acento-terminal);
-        padding: 2px 5px;
-        border-radius: 4px;
-    }
-    @media (max-width: 960px) {
-        .cuadricula-faq {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-    @media (max-width: 650px) {
-        .cuadricula-canales,
-        .cuadricula-faq {
-            grid-template-columns: 1fr;
-        }
-        .encabezado-pagina {
-            padding: 60px 0 36px;
-        }
-    }
+.pagina {
+  color: #c9d1d9;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 96px 20px 120px;
+}
+h1,
+h2 {
+  letter-spacing: -0.035em;
+  color: #fff;
+  text-align: left;
+  font-family: Inter, sans-serif;
+  font-weight: 700;
+  line-height: 1.05;
+}
+h1 {
+  margin: 0 0 20px;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+h2 {
+  margin: 0 0 28px;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+}
+.intro {
+  color: #9ca3af;
+  max-width: 600px;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+.bloque {
+  border-top: 1px solid #ffffff17;
+  margin-top: 72px;
+  padding-top: 40px;
+}
+a {
+  color: #fff;
+  text-underline-offset: 3px;
+  text-decoration: underline #10b98180;
+  transition:
+    text-decoration-color 0.15s,
+    color 0.15s;
+}
+a:hover {
+  color: #10b981;
+  text-decoration-color: #10b981;
+}
+a:focus-visible,
+summary:focus-visible {
+  outline-offset: 3px;
+  border-radius: 2px;
+  outline: 2px solid #10b981;
+}
+code {
+  color: #0f6;
+  overflow-wrap: anywhere;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.85em;
+}
+.canales {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.canales li {
+  border-top: 1px solid #ffffff17;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  padding: 20px 0;
+  display: grid;
+}
+.canales li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.etiqueta {
+  color: #8b949e;
+  padding-top: 3px;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.8rem;
+}
+.canales a {
+  overflow-wrap: anywhere;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.canales p {
+  color: #9ca3af;
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.faq details {
+  border-top: 1px solid #ffffff17;
+}
+.faq details:last-child {
+  border-bottom: 1px solid #ffffff17;
+}
+summary {
+  cursor: pointer;
+  color: #fff;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 20px 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  list-style: none;
+  display: flex;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: "+";
+  color: #8b949e;
+  flex-shrink: 0;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-weight: 400;
+  transition: color 0.15s;
+}
+details[open] summary:after {
+  content: "−";
+  color: #10b981;
+}
+summary:hover:after {
+  color: #10b981;
+}
+.respuesta {
+  padding: 0 40px 24px 0;
+}
+.respuesta p {
+  margin: 0 0 12px;
+  line-height: 1.7;
+}
+.respuesta p:last-child {
+  margin-bottom: 0;
+}
+.puertos {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px 24px;
+  margin: 4px 0 16px;
+  display: grid;
+}
+.puertos div {
+  gap: 12px;
+  display: flex;
+}
+.puertos dt {
+  color: #0f6;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.85rem;
+}
+.puertos dd {
+  color: #9ca3af;
+  margin: 0;
+  font-size: 0.95rem;
+}
+@media (width<=600px) {
+  .pagina {
+    padding-top: 64px;
+  }
+  .bloque {
+    margin-top: 56px;
+  }
+  .canales li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .respuesta {
+    padding-right: 0;
+  }
+  .puertos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a,
+  summary:after {
+    transition: none;
+  }
+}
 </style>

@@ -6,7 +6,7 @@ import FloatingActions from '../components/FloatingActions.astro';
 import FondoMatrix from '../components/FondoMatrix.astro';
 import MouseGlow from '../components/MouseGlow.astro';
 
-const { title, gameName, activeLevel, totalNiveles = 30 } = Astro.props;
+const { title, gameName, activeLevel, totalNiveles = 21 } = Astro.props;
 const listaNiveles = Array.from({ length: totalNiveles + 1 }, (_, i) => i);
 const rutaJuego = gameName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -22,8 +22,8 @@ const iconoDesbloqueado = '<svg xmlns="http://www.w3.org/2000/svg" height="24px"
         <link rel="icon" type="image/png" href="/favicon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-        <script data-goatcounter="https://bypasslabs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP&text=%E5%9C%9F%E6%97%A5%E6%9C%88%E6%9C%A8%E6%B0%B4%E7%81%AB%E9%87%91%EF%BD%B1%EF%BD%B2%EF%BD%B3%EF%BD%B4%EF%BD%B5%EF%BD%B6%EF%BD%B7%EF%BD%B8%EF%BD%B9%EF%BD%BA%EF%BD%BB%EF%BD%BC%EF%BD%BD%EF%BD%BE%EF%BD%BF%EF%BE%80%EF%BE%81%EF%BE%82%EF%BE%83%EF%BE%84%EF%BE%85%EF%BE%86%EF%BE%87%EF%BE%88%EF%BE%89%EF%BE%8A%EF%BE%8B%EF%BE%8C%EF%BE%8D%EF%BE%8E%EF%BE%8F%EF%BE%90%EF%BE%91%EF%BE%92%EF%BE%93%EF%BE%94%EF%BE%95%EF%BE%96%EF%BE%97%EF%BE%98%EF%BE%99%EF%BE%9A%EF%BE%9B%EF%BE%9C%EF%BE%9D&display=swap" rel="stylesheet" />
         <title>{title}</title>
     </head>
     <body>
@@ -81,119 +81,7 @@ const iconoDesbloqueado = '<svg xmlns="http://www.w3.org/2000/svg" height="24px"
         <FloatingActions />
         <Footer />
 
-        <script is:inline>
-            (function () {
-                const LLAVE_MENU = 'bypasslabs_sidebar_collapsed';
-                const espacioTrabajo = document.getElementById('espacio-juego');
-                const btnAlternar = document.getElementById('btn-alternar-menu');
-                const btnCerrar = document.getElementById('btn-cerrar-menu');
-                const fondoMenu = document.getElementById('fondo-menu');
-                const textoBtnMenu = document.getElementById('texto-btn-menu');
-                const contadorDesbloqueados = document.getElementById('contador-desbloqueados');
-
-                const svgBloqueado = '<svg xmlns="http://www.w3.org/2000/svg" height="16px" viewBox="0 -960 960 960" width="16px" fill="currentColor"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm296.5-143.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/></svg>';
-                const svgDesbloqueado = '<svg xmlns="http://www.w3.org/2000/svg" height="16px" viewBox="0 -960 960 960" width="16px" fill="currentColor"><path d="M240-640h360v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85h-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640Zm0 480h480v-400H240v400Zm296.5-143.5Q560-327 560-360t-23.5-56.5Q513-440 480-440t-56.5 23.5Q400-393 400-360t23.5 56.5Q447-280 480-280t56.5-23.5ZM240-160v-400 400Z"/></svg>';
-
-                if (!espacioTrabajo) return;
-
-                const nivelActivo = parseInt(espacioTrabajo.getAttribute('data-nivel-activo') || '0', 10);
-                const rutaJuego = espacioTrabajo.getAttribute('data-ruta-juego') || 'genesis';
-                const totalNiveles = parseInt(espacioTrabajo.getAttribute('data-total-niveles') || '30', 10);
-                const LLAVE_DESBLOQUEO = 'bypasslabs_' + rutaJuego + '_unlocked';
-
-                function esPantallaMovil() {
-                    return window.innerWidth <= 768;
-                }
-
-                function obtenerNivelDesbloqueado() {
-                    const valorGuardado = localStorage.getItem(LLAVE_DESBLOQUEO);
-                    const numeroConvertido = parseInt(valorGuardado || '0', 10);
-                    return isNaN(numeroConvertido) || numeroConvertido < 0 ? 0 : numeroConvertido;
-                }
-
-                function aplicarEstadoMenu(colapsado) {
-                    if (colapsado) {
-                        espacioTrabajo.classList.add('colapsado');
-                        if (textoBtnMenu) textoBtnMenu.textContent = 'Mostrar Niveles';
-                    } else {
-                        espacioTrabajo.classList.remove('colapsado');
-                        if (textoBtnMenu) textoBtnMenu.textContent = 'Ocultar Niveles';
-                    }
-                }
-
-                if (esPantallaMovil()) {
-                    aplicarEstadoMenu(true);
-                } else {
-                    const guardadoColapsado = localStorage.getItem(LLAVE_MENU) === 'true';
-                    aplicarEstadoMenu(guardadoColapsado);
-                }
-
-                if (btnAlternar) {
-                    btnAlternar.addEventListener('click', function () {
-                        const estaColapsado = espacioTrabajo.classList.contains('colapsado');
-                        const siguienteEstado = !estaColapsado;
-                        if (!esPantallaMovil()) {
-                            localStorage.setItem(LLAVE_MENU, String(siguienteEstado));
-                        }
-                        aplicarEstadoMenu(siguienteEstado);
-                    });
-                }
-
-                if (btnCerrar) {
-                    btnCerrar.addEventListener('click', function () {
-                        aplicarEstadoMenu(true);
-                    });
-                }
-
-                if (fondoMenu) {
-                    fondoMenu.addEventListener('click', function () {
-                        aplicarEstadoMenu(true);
-                    });
-                }
-
-                function sincronizarInterfazNiveles() {
-                    const desbloqueado = obtenerNivelDesbloqueado();
-                    const mostrarDesbloqueado = Math.min(desbloqueado, totalNiveles);
-
-                    if (nivelActivo > desbloqueado) {
-                        window.location.href = '/juegos/' + rutaJuego + '/nivel-' + desbloqueado;
-                        return;
-                    }
-
-                    if (contadorDesbloqueados) {
-                        contadorDesbloqueados.textContent = String(mostrarDesbloqueado).padStart(2, '0') + ' / ' + totalNiveles;
-                    }
-
-                    const elementosNivel = document.querySelectorAll('.item-nivel');
-                    elementosNivel.forEach(function (elemento) {
-                        const numeroNivel = parseInt(elemento.getAttribute('data-nivel') || '0', 10);
-                        const icono = elemento.querySelector('.icono-nivel');
-
-                        elemento.classList.remove('bloqueado', 'completado', 'activo');
-
-                        if (numeroNivel === nivelActivo) {
-                            elemento.classList.add('activo');
-                            elemento.setAttribute('href', '/juegos/' + rutaJuego + '/nivel-' + numeroNivel);
-                            if (icono) icono.innerHTML = '<span class="indicador-activo">&gt;</span>';
-                        } else if (numeroNivel < desbloqueado) {
-                            elemento.classList.add('completado');
-                            elemento.setAttribute('href', '/juegos/' + rutaJuego + '/nivel-' + numeroNivel);
-                            if (icono) icono.innerHTML = svgDesbloqueado;
-                        } else if (numeroNivel === desbloqueado) {
-                            elemento.setAttribute('href', '/juegos/' + rutaJuego + '/nivel-' + numeroNivel);
-                            if (icono) icono.innerHTML = svgDesbloqueado;
-                        } else {
-                            elemento.classList.add('bloqueado');
-                            elemento.setAttribute('href', '#');
-                            if (icono) icono.innerHTML = svgBloqueado;
-                        }
-                    });
-                }
-
-                sincronizarInterfazNiveles();
-                window.addEventListener('bypasslabs:level-unlocked', sincronizarInterfazNiveles);
-            })();
-        </script>
+        <script is:inline src="/js/menu-juego.js"></script>
     </body>
 </html>
 

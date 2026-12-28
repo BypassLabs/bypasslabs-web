@@ -16,68 +16,70 @@
 </div>
 
 <style>
-    .contenedor-flotante {
-        position: fixed;
-        top: 84px;
-        right: 24px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        z-index: 90;
-    }
-    .btn-flotante {
-        width: auto;
-        height: auto;
-        padding: 10px 16px;
-        border-radius: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.8rem;
-        font-weight: 700;
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        transition: all 0.2s ease;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-        white-space: nowrap;
-    }
-    .btn-neon {
-        background: rgba(0, 255, 102, 0.04);
-        color: var(--acento-terminal);
-        border: 1px solid rgba(0, 255, 102, 0.25);
-    }
-    .btn-neon:hover {
-        background: rgba(0, 255, 102, 0.12);
-        border-color: var(--acento-terminal);
-        transform: translateY(-2px);
-        box-shadow: 0 4px 15px rgba(0, 255, 102, 0.25);
-    }
-    .texto-accion {
-        display: inline-block;
-    }
-    :global(body:has(#espacio-juego:not(.colapsado))) .btn-flotante {
-        width: 42px;
-        height: 42px;
-        padding: 0;
-    }
-    :global(body:has(#espacio-juego:not(.colapsado))) .texto-accion {
-        display: none;
-    }
-    @media (max-width: 768px) {
-        .contenedor-flotante {
-            top: 158px;
-            right: 16px;
-            flex-direction: row;
-            gap: 8px;
-        }
-        .btn-flotante {
-            width: 38px;
-            height: 38px;
-            padding: 0;
-        }
-        .texto-accion {
-            display: none;
-        }
-    }
+.contenedor-flotante {
+  z-index: 90;
+  flex-direction: column;
+  gap: 12px;
+  display: flex;
+  position: fixed;
+  top: 84px;
+  right: 24px;
+}
+.btn-flotante {
+  white-space: nowrap;
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s;
+  display: flex;
+  box-shadow: 0 4px 12px #00000080;
+}
+.btn-neon {
+  color: var(--acento-terminal);
+  background: #00ff660a;
+  border: 1px solid #00ff6640;
+}
+.btn-neon:hover {
+  border-color: var(--acento-terminal);
+  background: #00ff661f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px #00ff6640;
+}
+.texto-accion {
+  display: inline-block;
+}
+body:has(#espacio-juego:not(.colapsado)) .btn-flotante {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+}
+body:has(#espacio-juego:not(.colapsado)) .texto-accion {
+  display: none;
+}
+@media (width<=768px) {
+  .contenedor-flotante {
+    top: auto;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    gap: 8px;
+    right: 16px;
+  }
+  .btn-flotante {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+  .texto-accion {
+    display: none;
+  }
+}
 </style>

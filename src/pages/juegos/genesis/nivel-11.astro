@@ -3,21 +3,21 @@ import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
 
 const datosNivel = {
     nivel: 11,
-    etiqueta: 'EXTRACCIÓN EN BINARIOS',
-    titulo: 'Cadenas Imprimibles',
-    subtitulo: 'Extrae secuencias de texto legibles incrustadas dentro de archivos binarios o volcados de memoria.',
-    ticket: '[TICKET #VTX-4388 // ANÁLISIS ESTÁTICO]',
+    etiqueta: 'CODIFICACIÓN',
+    titulo: 'Doble Disfraz',
+    subtitulo: 'Revierte dos capas de codificación: Base64 y una rotación de letras.',
+    ticket: '[TICKET #VTX-4402 // CODIFICACIÓN]',
     severidad: 'MEDIA',
-    hashObjetivo: '78e3dc373d31f909221c987515bab3ff08b6d539a54cc7468bceed837487cdda',
-    herramientas: ['strings', 'grep', 'file'],
+    hashObjetivo: '457b6b87087f4c46670cb444783b2acc654ee8d86eff7628ac795a86c9700cf3',
+    herramientas: ['base64', 'tr'],
     enlaces: [
         {
-            texto: '"extraer texto legible de un archivo binario en linux comando strings"',
-            url: 'https://www.google.com/search?q=extraer+texto+legible+de+un+archivo+binario+en+linux+comando+strings'
+            texto: '"como decodificar base64 en linux"',
+            url: 'https://www.google.com/search?q=como+decodificar+base64+en+linux'
         },
         {
-            texto: '"combinar strings y grep para buscar contraseñas en binarios"',
-            url: 'https://www.google.com/search?q=combinar+strings+y+grep+para+buscar+contrase%C3%B1as+en+binarios'
+            texto: '"rot13 con tr en linux"',
+            url: 'https://www.google.com/search?q=rot13+con+tr+en+linux'
         }
     ]
 };
@@ -25,9 +25,9 @@ const datosNivel = {
 
 <ChallengeLayout {...datosNivel}>
     <span slot="contexto">
-        Se ha interceptado un volcado binario crudo donde la credencial fue almacenada en texto claro, precedida por una secuencia de varios signos de igual (<code class="codigo-linea">====</code>). Intentar abrir el archivo con un lector convencional arroja basura ilegible.
+        Se interceptó una sesión guardada en Base64. Al decodificarla, el texto sigue sin leerse bien: alguien además rotó las letras del alfabeto.
     </span>
     <span slot="objetivo">
-        Conéctate como <code class="codigo-linea">genesis11</code>, extrae únicamente las cadenas de caracteres ASCII imprimibles del archivo binario y filtra aquellas precedidas por los marcadores de igualación.
+        Conéctate como <code class="codigo-linea">genesis11</code>, decodifica <code>sesion.b64</code> y luego revierte la rotación de letras para leer el mensaje.
     </span>
 </ChallengeLayout>

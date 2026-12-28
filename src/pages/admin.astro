@@ -1,0 +1,824 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="BypassLabs: Administración" description="Panel de administración de BypassLabs." noindex>
+    <div class="admin">
+      <p id="admin-estado" class="estado" role="status">Cargando…</p>
+      <div id="admin-panel" hidden>
+        <h1>Administración</h1>
+        <div class="pestanas" role="tablist" aria-label="Secciones">
+          <button
+            type="button"
+            role="tab"
+            id="tab-resumen"
+            aria-controls="sec-resumen"
+            aria-selected="true"
+          >
+            Resumen</button
+          ><button
+            type="button"
+            role="tab"
+            id="tab-usuarios"
+            aria-controls="sec-usuarios"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Usuarios</button
+          ><button
+            type="button"
+            role="tab"
+            id="tab-denuncias"
+            aria-controls="sec-denuncias"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Denuncias <span id="cuenta-denuncias" class="mono"></span></button
+          ><button
+            type="button"
+            role="tab"
+            id="tab-auditoria"
+            aria-controls="sec-auditoria"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Auditoría
+          </button>
+        </div>
+        <section
+          id="sec-resumen"
+          role="tabpanel"
+          aria-labelledby="tab-resumen"
+          tabindex="0"
+        >
+          <dl id="cifras" class="cifras"></dl>
+          <h2>Resoluciones, últimos 14 días</h2>
+          <div id="diario" class="diario"></div>
+          <div class="dos-columnas">
+            <div>
+              <h2>Por rango</h2>
+              <div id="rangos"></div>
+            </div>
+            <div>
+              <h2>Por proveedor</h2>
+              <div id="proveedores"></div>
+            </div>
+          </div>
+          <h2>Embudo por módulo</h2>
+          <p class="ayuda">
+            Jugadores que resolvieron cada nivel. Una caída marcada indica
+            dónde se atascan.
+          </p>
+          <div id="embudo" class="embudo"></div>
+        </section>
+        <section
+          id="sec-usuarios"
+          role="tabpanel"
+          aria-labelledby="tab-usuarios"
+          tabindex="0"
+          hidden
+        >
+          <div class="barra-filtros">
+            <label class="campo"
+              ><span>Buscar</span
+              ><input
+                id="buscar"
+                type="search"
+                autocomplete="off"
+                placeholder="Apodo o nombre" /></label
+            ><label class="campo"
+              ><span>Filtro</span
+              ><select id="filtro">
+                <option value="">Todos</option>
+                <option value="activos">Activos</option>
+                <option value="suspendidos">Suspendidos</option>
+                <option value="admins">Admins</option>
+                <option value="sin_apodo">Sin apodo</option>
+              </select></label
+            >
+          </div>
+          <p id="usuarios-error" class="error" role="alert" hidden></p>
+          <table class="tabla tabla-usuarios">
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr">Foto</span></th>
+                <th scope="col">Apodo</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Resueltos</th>
+                <th scope="col">Último acceso</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Denuncias</th>
+                <th scope="col">Sesiones</th>
+              </tr>
+            </thead>
+            <tbody id="usuarios"></tbody>
+          </table>
+          <div class="paginacion">
+            <button type="button" id="pag-anterior" class="btn">
+              Anterior</button
+            ><span id="pag-actual" class="mono"></span
+            ><button type="button" id="pag-siguiente" class="btn">
+              Siguiente
+            </button>
+          </div>
+        </section>
+        <section
+          id="sec-denuncias"
+          role="tabpanel"
+          aria-labelledby="tab-denuncias"
+          tabindex="0"
+          hidden
+        >
+          <p id="denuncias-error" class="error" role="alert" hidden></p>
+          <ul id="denuncias" class="lista-denuncias"></ul>
+        </section>
+        <section
+          id="sec-auditoria"
+          role="tabpanel"
+          aria-labelledby="tab-auditoria"
+          tabindex="0"
+          hidden
+        >
+          <p id="auditoria-error" class="error" role="alert" hidden></p>
+          <table class="tabla tabla-auditoria">
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Admin</th>
+                <th scope="col">Acción</th>
+                <th scope="col">Objetivo</th>
+                <th scope="col">Detalle</th>
+              </tr>
+            </thead>
+            <tbody id="auditoria"></tbody>
+          </table>
+        </section>
+      </div>
+      <dialog
+        id="detalle"
+        class="dialogo-detalle"
+        aria-labelledby="detalle-titulo"
+      >
+        <div class="detalle-cabecera">
+          <h2 id="detalle-titulo">Usuario</h2>
+          <button type="button" id="detalle-cerrar" class="btn">
+            Cerrar
+          </button>
+        </div>
+        <div id="detalle-cuerpo"></div>
+      </dialog>
+      <dialog
+        id="confirmar"
+        class="dialogo-confirmar"
+        aria-labelledby="confirmar-titulo"
+      >
+        <form id="confirmar-form" method="dialog">
+          <h2 id="confirmar-titulo"></h2>
+          <p id="confirmar-texto"></p>
+          <label class="campo" id="confirmar-motivo-campo"
+            ><span>Motivo</span
+            ><textarea
+              id="confirmar-motivo"
+              rows="3"
+              maxlength="500"
+            ></textarea></label
+          ><label class="campo" id="confirmar-escribir-campo"
+            ><span id="confirmar-escribir-etiqueta"></span
+            ><input
+              id="confirmar-escribir"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+          /></label>
+          <p id="confirmar-error" class="error" role="alert" hidden></p>
+          <div class="acciones-dialogo">
+            <button type="button" id="confirmar-cancelar" class="btn">
+              Cancelar</button
+            ><button
+              type="submit"
+              id="confirmar-aceptar"
+              class="btn btn-peligro"
+            >
+              Confirmar
+            </button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+</Layout>
+<script is:inline src="/js/admin.js" defer></script>
+
+<style is:global>
+.admin {
+  color: #c9d1d9;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 96px 24px 120px;
+  font-family: Inter, sans-serif;
+  position: relative;
+}
+.admin h1 {
+  letter-spacing: -0.035em;
+  color: #fff;
+  margin: 0 0 28px;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.admin h2 {
+  letter-spacing: -0.035em;
+  color: #fff;
+  margin: 36px 0 14px;
+  font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.admin h3 {
+  color: #e2e8f0;
+  margin: 22px 0 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.admin .mono {
+  font-family:
+    JetBrains Mono,
+    monospace;
+}
+.admin .ayuda {
+  color: #8b949e;
+  margin: -6px 0 14px;
+  font-size: 0.82rem;
+}
+.admin .error {
+  color: #f87171;
+  margin: 10px 0;
+  font-size: 0.85rem;
+}
+.admin .vacio {
+  color: #8b949e;
+  font-size: 0.9rem;
+}
+.admin .estado {
+  color: #9ca3af;
+}
+.admin .sr {
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+}
+.admin a {
+  color: #10b981;
+  text-decoration: none;
+}
+.admin a:hover {
+  color: #34d399;
+  text-decoration: underline;
+}
+.admin :focus-visible {
+  outline-offset: 2px;
+  outline: 2px solid #10b981;
+}
+.admin .btn {
+  color: #e2e8f0;
+  cursor: pointer;
+  background: 0 0;
+  border: 1px solid #ffffff26;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font:
+    500 0.85rem Inter,
+    sans-serif;
+}
+.admin .btn:hover:not(:disabled) {
+  border-color: #ffffff4d;
+}
+.admin .btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.admin .btn-peligro {
+  color: #f87171;
+  border-color: #f8717159;
+}
+.admin .btn-peligro:hover:not(:disabled) {
+  border-color: #f87171;
+}
+.admin .btn-primario {
+  color: #04130d;
+  background: #10b981;
+  border-color: #10b981;
+  font-weight: 600;
+}
+.admin .campo {
+  color: #c9d1d9;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+}
+.admin input,
+.admin select,
+.admin textarea {
+  color: #e2e8f0;
+  background: #0b0f14;
+  border: 1px solid #ffffff1f;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font:
+    400 0.9rem Inter,
+    sans-serif;
+}
+.admin input:focus,
+.admin select:focus,
+.admin textarea:focus {
+  outline-offset: 0;
+  border-color: #10b981;
+  outline: 2px solid #10b981;
+}
+.admin input[type="checkbox"] {
+  accent-color: #10b981;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+}
+.admin .pestanas {
+  border-bottom: 1px solid #ffffff17;
+  gap: 4px;
+  margin-bottom: 8px;
+  display: flex;
+  overflow-x: auto;
+}
+.admin [role="tab"] {
+  color: #9ca3af;
+  cursor: pointer;
+  white-space: nowrap;
+  background: 0 0;
+  border: 0;
+  border-bottom: 2px solid #0000;
+  padding: 10px 14px;
+  font:
+    500 0.95rem Inter,
+    sans-serif;
+}
+.admin [role="tab"][aria-selected="true"] {
+  color: #fff;
+  border-bottom-color: #10b981;
+}
+.admin [role="tab"]:hover {
+  color: #e2e8f0;
+}
+.admin [role="tabpanel"]:focus-visible {
+  outline-offset: 6px;
+}
+.admin .cifras {
+  border-top: 1px solid #ffffff17;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0;
+  margin: 24px 0 0;
+  display: grid;
+}
+.admin .cifras div {
+  border-bottom: 1px solid #ffffff17;
+  padding: 16px 12px 16px 0;
+}
+.admin .cifras dt {
+  color: #8b949e;
+  font-size: 0.8rem;
+}
+.admin .cifras dd {
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin: 4px 0 0;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 1.9rem;
+}
+.admin .diario {
+  border-bottom: 1px solid #ffffff17;
+  align-items: flex-end;
+  gap: 4px;
+  height: 150px;
+  display: flex;
+}
+.admin .diario .col {
+  flex-direction: column;
+  flex: 1;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+}
+.admin .diario .valor {
+  color: #9ca3af;
+  margin-bottom: 3px;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.7rem;
+}
+.admin .diario .bar {
+  background: #10b981;
+  border-radius: 2px 2px 0 0;
+  width: 100%;
+  min-height: 1px;
+}
+.admin .diario-etiquetas {
+  gap: 4px;
+  margin-top: 4px;
+  display: flex;
+}
+.admin .diario-etiquetas span {
+  text-align: center;
+  color: #8b949e;
+  flex: 1;
+  min-width: 0;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.65rem;
+  overflow: hidden;
+}
+.admin .dos-columnas {
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  display: grid;
+}
+.admin .fila-barra {
+  grid-template-columns: 120px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 0.88rem;
+  display: grid;
+}
+.admin .fila-barra .pista {
+  background: #ffffff0d;
+  border-radius: 2px;
+  height: 8px;
+  overflow: hidden;
+}
+.admin .fila-barra .relleno {
+  background: #10b981;
+  height: 100%;
+}
+.admin .fila-barra .num {
+  text-align: right;
+  color: #e2e8f0;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.8rem;
+}
+.admin .embudo {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 8px 40px;
+  display: grid;
+}
+.admin .embudo-modulo {
+  border-top: 1px solid #ffffff17;
+  padding-top: 10px;
+}
+.admin .embudo-modulo h3 {
+  margin: 0 0 6px;
+}
+.admin .embudo .fila-barra {
+  grid-template-columns: 44px 1fr 44px;
+  padding: 1px 0;
+  font-size: 0.78rem;
+}
+.admin .embudo .fila-barra .etq {
+  color: #8b949e;
+  font-family:
+    JetBrains Mono,
+    monospace;
+}
+.admin .embudo .fila-barra .pista {
+  height: 6px;
+}
+.admin .barra-filtros {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 16px;
+  display: flex;
+}
+.admin .barra-filtros .campo:first-child {
+  flex: 1;
+  min-width: 200px;
+}
+.admin .tabla {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.86rem;
+}
+.admin .tabla th {
+  text-align: left;
+  color: #8b949e;
+  border-bottom: 1px solid #ffffff17;
+  padding: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.admin .tabla td {
+  vertical-align: middle;
+  border-bottom: 1px solid #ffffff0f;
+  padding: 8px;
+}
+.admin .tabla .num {
+  font-family:
+    JetBrains Mono,
+    monospace;
+}
+.admin .tabla-usuarios tbody tr {
+  cursor: pointer;
+}
+.admin .tabla-usuarios tbody tr:hover {
+  background: #ffffff08;
+}
+.admin .tabla-usuarios tbody tr:focus-visible {
+  outline-offset: -2px;
+  outline: 2px solid #10b981;
+}
+.admin .tabla-auditoria td {
+  word-break: break-word;
+}
+.admin .tabla-auditoria td:first-child {
+  white-space: nowrap;
+  color: #9ca3af;
+}
+.admin .avatar {
+  object-fit: cover;
+  color: #9ca3af;
+  vertical-align: middle;
+  background: #161b22;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  width: 28px;
+  height: 28px;
+  font:
+    600 0.8rem Inter,
+    sans-serif;
+  display: inline-flex;
+}
+.admin .apodo {
+  font-family:
+    JetBrains Mono,
+    monospace;
+}
+.admin .marca {
+  color: #9ca3af;
+  border: 1px solid #ffffff26;
+  border-radius: 3px;
+  margin: 1px 4px 1px 0;
+  padding: 1px 5px;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.7rem;
+  display: inline-block;
+}
+.admin .marca.mala {
+  color: #f87171;
+  border-color: #f8717159;
+}
+.admin .marca.admin-m {
+  color: #10b981;
+  border-color: #10b98166;
+}
+.admin .paginacion {
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  display: flex;
+}
+.admin .paginacion span {
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+.admin .lista-denuncias {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.admin .lista-denuncias li {
+  border-top: 1px solid #ffffff17;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  padding: 14px 0;
+  display: grid;
+}
+.admin .lista-denuncias .motivo {
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  grid-column: 1;
+  margin: 0;
+}
+.admin .lista-denuncias .meta {
+  color: #8b949e;
+  grid-column: 1;
+  font-size: 0.82rem;
+}
+.admin .lista-denuncias .btn {
+  grid-area: 1/2 / span 2;
+  align-self: start;
+}
+.admin .enlace-btn {
+  color: #10b981;
+  font: inherit;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  padding: 0;
+  font-family:
+    JetBrains Mono,
+    monospace;
+}
+.admin .enlace-btn:hover {
+  color: #34d399;
+  text-decoration: underline;
+}
+.admin dialog {
+  color: #c9d1d9;
+  background: #0b0f14;
+  border: 1px solid #ffffff1f;
+  border-radius: 8px;
+  padding: 24px;
+}
+.admin dialog::backdrop {
+  background: #000000b3;
+}
+.admin .dialogo-detalle {
+  width: min(760px, 100vw - 24px);
+  max-height: calc(100vh - 24px);
+  margin: auto;
+}
+.admin .dialogo-confirmar {
+  width: min(460px, 100vw - 24px);
+}
+.admin .dialogo-confirmar h2 {
+  margin-top: 0;
+}
+.admin .dialogo-confirmar form {
+  flex-direction: column;
+  gap: 14px;
+  display: flex;
+}
+.admin .dialogo-confirmar p {
+  margin: 0;
+}
+.admin .detalle-cabecera {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+.admin .detalle-cabecera h2 {
+  word-break: break-all;
+  margin: 0;
+}
+.admin .datos {
+  grid-template-columns: 150px 1fr;
+  gap: 6px 14px;
+  margin: 16px 0 0;
+  font-size: 0.88rem;
+  display: grid;
+}
+.admin .datos dt {
+  color: #8b949e;
+}
+.admin .datos dd {
+  word-break: break-word;
+  white-space: pre-wrap;
+  margin: 0;
+}
+.admin .lista-simple {
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  list-style: none;
+}
+.admin .lista-simple li {
+  word-break: break-word;
+  border-bottom: 1px solid #ffffff0f;
+  padding: 6px 0;
+}
+.admin .lista-simple .sub {
+  color: #8b949e;
+  font-size: 0.78rem;
+  display: block;
+}
+.admin .grupo-acciones {
+  border-top: 1px solid #ffffff17;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.admin .grupo-acciones h3 {
+  margin-top: 0;
+}
+.admin .grupo-acciones .botones {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  display: flex;
+}
+.admin .grupo-acciones select {
+  padding: 6px 10px;
+}
+.admin .casilla {
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.88rem;
+  display: flex;
+}
+.admin .acciones-dialogo {
+  justify-content: flex-end;
+  gap: 10px;
+  display: flex;
+}
+@media (width<=760px) {
+  .admin .dos-columnas {
+    grid-template-columns: 1fr;
+  }
+  .admin .tabla-usuarios thead,
+  .admin .tabla-auditoria thead {
+    clip: rect(0 0 0 0);
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    overflow: hidden;
+  }
+  .admin .tabla-usuarios,
+  .admin .tabla-usuarios tbody,
+  .admin .tabla-usuarios tr,
+  .admin .tabla-usuarios td,
+  .admin .tabla-auditoria,
+  .admin .tabla-auditoria tbody,
+  .admin .tabla-auditoria tr,
+  .admin .tabla-auditoria td {
+    width: auto;
+    display: block;
+  }
+  .admin .tabla tr {
+    border-bottom: 1px solid #ffffff17;
+    padding: 10px 0;
+  }
+  .admin .tabla td {
+    border: 0;
+    padding: 2px 0;
+  }
+  .admin .tabla td[data-etiqueta]:before {
+    content: attr(data-etiqueta) ": ";
+    color: #8b949e;
+    font-size: 0.78rem;
+  }
+  .admin .tabla-usuarios td:first-child {
+    float: left;
+    margin-right: 10px;
+  }
+  .admin .datos {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .admin .datos dd {
+    margin-bottom: 8px;
+  }
+}
+@media (width<=600px) {
+  .admin {
+    padding: 64px 20px 80px;
+  }
+  .admin .cifras {
+    grid-template-columns: 1fr 1fr;
+  }
+  .admin .cifras dd {
+    font-size: 1.5rem;
+  }
+  .admin .fila-barra {
+    grid-template-columns: 90px 1fr 48px;
+  }
+  .admin .embudo {
+    grid-template-columns: 1fr;
+  }
+  .admin .diario .valor {
+    display: none;
+  }
+  .admin dialog {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>

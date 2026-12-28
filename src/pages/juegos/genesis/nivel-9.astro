@@ -3,21 +3,21 @@ import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
 
 const datosNivel = {
     nivel: 9,
-    etiqueta: 'EXPRESIONES REGULARES',
-    titulo: 'Minería de Logs',
-    subtitulo: 'Filtra patrones de texto específicos dentro de archivos de registro con miles de líneas.',
-    ticket: '[TICKET #VTX-4302 // EXTRACCIÓN EN LOGS]',
+    etiqueta: 'EXTRACCIÓN DE CAMPOS',
+    titulo: 'Planilla de Personal',
+    subtitulo: 'Saca una sola columna de un archivo separado por dos puntos.',
+    ticket: '[TICKET #VTX-4263 // EXTRACCIÓN DE CAMPOS]',
     severidad: 'MEDIA',
-    hashObjetivo: '649f15bc6063ebcce97909367bd383732e05528d11c7bfd579dab165ab59460c',
-    herramientas: ['grep', 'cat', 'wc', 'less'],
+    hashObjetivo: 'c0814d701dd9f9e09e610f8a65d5678e8f9edaa0705d600f1c59149b76979569',
+    herramientas: ['grep', 'cut', 'awk'],
     enlaces: [
         {
-            texto: '"como buscar una palabra dentro de un archivo de texto en linux grep"',
-            url: 'https://www.google.com/search?q=como+buscar+una+palabra+dentro+de+un+archivo+de+texto+en+linux+grep'
+            texto: '"comando cut en linux delimitador -d -f"',
+            url: 'https://www.google.com/search?q=comando+cut+en+linux+delimitador+-d+-f'
         },
         {
-            texto: '"filtrar lineas de texto usando expresiones regulares basicas en linux"',
-            url: 'https://www.google.com/search?q=filtrar+lineas+de+texto+usando+expresiones+regulares+basicas+en+linux'
+            texto: '"como leer un archivo csv en la terminal"',
+            url: 'https://www.google.com/search?q=como+leer+un+archivo+csv+en+la+terminal'
         }
     ]
 };
@@ -25,9 +25,9 @@ const datosNivel = {
 
 <ChallengeLayout {...datosNivel}>
     <span slot="contexto">
-        Un volcado de memoria de autenticación generó un archivo de registro masivo repleto de entradas basura. Sabemos que la credencial válida fue registrada inmediatamente al lado de la palabra clave <code class="codigo-linea">millonésimo</code> (o el marcador de auditoría interno).
+        La planilla de personal tiene cientos de operadores. El único auditor del equipo redteam tiene su token en una de las columnas.
     </span>
     <span slot="objetivo">
-        Conéctate como <code class="codigo-linea">genesis9</code>, inspecciona el archivo de datos masivos sin intentar leerlo manualmente línea por línea y filtra la coincidencia exacta para obtener el hash.
+        Conéctate como <code class="codigo-linea">genesis9</code>, encuentra la fila del equipo redteam y extrae solo la columna del token.
     </span>
 </ChallengeLayout>

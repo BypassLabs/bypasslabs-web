@@ -3,21 +3,21 @@ import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
 
 const datosNivel = {
     nivel: 7,
-    etiqueta: 'ATRIBUTOS DE PROPIEDAD',
-    titulo: 'Rastreo en Raíz',
-    subtitulo: 'Filtra archivos en todo el servidor según su propietario, grupo asignado y redirección de errores.',
-    ticket: '[TICKET #VTX-4219 // AUDITORÍA GLOBAL]',
+    etiqueta: 'TIPOS Y TAMAÑOS',
+    titulo: 'Camuflaje Binario',
+    subtitulo: 'Distingue el texto de la basura binaria y encuentra un archivo por su tamaño exacto.',
+    ticket: '[TICKET #VTX-4239 // TIPOS Y TAMAÑOS]',
     severidad: 'MEDIA',
-    hashObjetivo: '7306880ce75f5fe36f5a0350c035fb7f8872c053fe5fa99807a9fb91d1bb052b',
-    herramientas: ['find', 'id', 'cat'],
+    hashObjetivo: 'f5f5b0c27d5471d7b32dfde30d308be263e75818dae31827e4f8a7be2fe34369',
+    herramientas: ['file', 'find', 'ls -l'],
     enlaces: [
         {
-            texto: '"buscar archivos por usuario y grupo en linux con find"',
-            url: 'https://www.google.com/search?q=buscar+archivos+por+usuario+y+grupo+en+linux+con+find'
+            texto: '"comando file en linux para saber el tipo de archivo"',
+            url: 'https://www.google.com/search?q=comando+file+en+linux+para+saber+el+tipo+de+archivo'
         },
         {
-            texto: '"que significa 2>/dev/null en linux ocultar errores permiso denegado"',
-            url: 'https://www.google.com/search?q=que+significa+2%3E/dev/null+en+linux+ocultar+errores+permiso+denegado'
+            texto: '"find por tamaño exacto en bytes -size c"',
+            url: 'https://www.google.com/search?q=find+por+tama%C3%B1o+exacto+en+bytes+-size+c'
         }
     ]
 };
@@ -25,9 +25,9 @@ const datosNivel = {
 
 <ChallengeLayout {...datosNivel}>
     <span slot="contexto">
-        Esta vez la llave no se encuentra dentro de tu carpeta personal, sino dispersa en algún punto de todo el disco duro del servidor (<code class="codigo-linea">/</code>). El reporte forense indica que el archivo pertenece al usuario <code class="codigo-linea">genesis7</code> y al grupo <code class="codigo-linea">genesis6</code>.
+        En la carpeta de volcados hay archivos binarios y varios de texto que parecen útiles. Solo uno tiene la credencial, y el LEEME dice cuánto pesa.
     </span>
     <span slot="objetivo">
-        Inicia sesión como <code class="codigo-linea">genesis7</code>, ejecuta una búsqueda global desde la raíz filtrando por propietario y grupo, silencia los mensajes de acceso denegado enviándolos al dispositivo nulo, y recupera el hash.
+        Inicia sesión como <code class="codigo-linea">genesis7</code>, descubre qué archivos son texto sin abrirlos uno por uno y quédate con el que tiene el tamaño exacto.
     </span>
 </ChallengeLayout>

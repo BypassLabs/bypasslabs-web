@@ -3,21 +3,25 @@ import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
 
 const datosNivel = {
     nivel: 8,
-    etiqueta: 'FIRMA DE METADATOS',
-    titulo: 'Precisión Quirúrgica',
-    subtitulo: 'Localiza artefactos combinando filtros exactos de tamaño en bytes, legibilidad y permisos de ejecución.',
-    ticket: '[TICKET #VTX-4255 // FILTRADO FORENSE]',
+    etiqueta: 'TUBERÍAS',
+    titulo: 'Token Único',
+    subtitulo: 'Combina comandos con tuberías para encontrar el único valor válido que no se repite.',
+    ticket: '[TICKET #VTX-4250 // TUBERÍAS]',
     severidad: 'MEDIA',
-    hashObjetivo: '5a6bbe3975ad2394a2b5248bdc1753fb3a41c33cefafb808f2c194f37dc2f801',
-    herramientas: ['ls', 'cd', 'find', 'file', 'du', 'cat'],
+    hashObjetivo: '27262ef7ef0895c7227a734d35c6971f64103d43d953f04501f872c9b92b15c8',
+    herramientas: ['grep -E', 'sort', 'uniq', '|'],
     enlaces: [
         {
-            texto: '"buscar archivos por tamaño exacto en bytes con find linux"',
-            url: 'https://www.google.com/search?q=buscar+archivos+por+tama%C3%B1o+exacto+en+bytes+con+find+linux'
+            texto: '"tuberias en linux pipe para principiantes"',
+            url: 'https://www.google.com/search?q=tuberias+en+linux+pipe+para+principiantes'
         },
         {
-            texto: '"como excluir archivos ejecutables en busqueda find linux"',
-            url: 'https://www.google.com/search?q=como+excluir+archivos+ejecutables+en+busqueda+find+linux'
+            texto: '"sort y uniq -u en linux"',
+            url: 'https://www.google.com/search?q=sort+y+uniq+-u+en+linux'
+        },
+        {
+            texto: '"expresiones regulares grep -E"',
+            url: 'https://www.google.com/search?q=expresiones+regulares+grep+-E'
         }
     ]
 };
@@ -25,9 +29,9 @@ const datosNivel = {
 
 <ChallengeLayout {...datosNivel}>
     <span slot="contexto">
-        El atacante generó decenas de carpetas y archivos con nombres aleatorios para ocultar su rastro. Sin embargo, el equipo forense determinó que la bandera fue inyectada en un archivo de texto que pesa exactamente 1033 bytes, es legible por humanos y no es un binario ejecutable.
+        El archivo de tokens mezcla valores válidos repetidos, valores cortados y valores marcados como inválidos. Solo un token válido aparece una única vez.
     </span>
     <span slot="objetivo">
-        Explora el directorio actual y sus múltiples subdirectorios para localizar el único archivo que cumpla con esta firma de tamaño exacta. Una vez localizado, lee su contenido para recuperar la llave.
+        Conéctate como <code class="codigo-linea">genesis8</code>, quédate solo con las líneas que son tokens válidos y encuentra el que no se repite.
     </span>
 </ChallengeLayout>

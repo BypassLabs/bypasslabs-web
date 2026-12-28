@@ -1,133 +1,601 @@
 ---
 import { Image } from 'astro:assets';
 import logoImg from '../images/logo.jpeg';
+
+const actual = Astro.url.pathname;
 ---
 
-<header class="encabezado-cibernetico">
-    <div class="contenedor contenido-encabezado">
-        <a href="/" class="grupo-marca" aria-label="Inicio BypassLabs">
-            <Image src={logoImg} alt="BypassLabs" class="logo" width={32} height={32} loading="eager" />
-            <div class="texto-marca">
-                <span class="prompt-terminal">~/</span>bypasslabs
-            </div>
-            <span class="etiqueta-version">v0.3-beta</span>
-        </a>
-        <nav class="grupo-navegacion">
-            <ul class="enlaces-navegacion">
-                <li><a href="/">Inicio</a></li>
-                <li><a href="/reglas">Reglas</a></li>
-                <li><a href="/equipo">Equipo</a></li>
-            </ul>
+<header
+      class="encabezado-cibernetico"
+      data-sesion="cargando"
+    >
+      <div class="contenedor contenido-encabezado">
+        <a
+          href="/"
+          class="grupo-marca"
+          aria-label="Inicio BypassLabs"
+          ><Image src={logoImg} alt="BypassLabs" class="logo" width={32} height={32} loading="eager" />
+          <div class="texto-marca">
+            <span class="prompt-terminal">~/</span
+            >bypasslabs
+          </div>
+          <span class="etiqueta-version"
+            >v0.6-beta</span
+          ></a
+        >
+        <nav
+          class="grupo-navegacion"
+          id="menu-principal"
+          popover
+          aria-label="Principal"
+        >
+          <a
+            href="/entrar"
+            class="entrar-movil solo-fuera"
+            >Iniciar sesión</a
+          >
+          <ul class="enlaces-navegacion">
+            <li>
+              <a href="/" aria-current={actual === "/" ? "page" : undefined}
+                ><span class="indice-menu">01</span
+                >Inicio</a
+              >
+            </li>
+            <li>
+              <a href="/reglas" aria-current={actual.startsWith("/reglas") ? "page" : undefined}
+                ><span class="indice-menu">02</span
+                >Reglas</a
+              >
+            </li>
+            <li>
+              <a href="/equipo" aria-current={actual.startsWith("/equipo") ? "page" : undefined}
+                ><span class="indice-menu">03</span
+                >Equipo</a
+              >
+            </li>
+          </ul>
         </nav>
-    </div>
-</header>
+        <div class="zona-sesion">
+          <div class="bloque-fuera solo-fuera">
+            <a href="/entrar" class="enlace-entrar"
+              >Iniciar sesión</a
+            ><a href="/registro" class="boton-registro"
+              >Registrarse</a
+            >
+          </div>
+          <div class="bloque-dentro solo-dentro">
+            <a
+              href="/cuenta"
+              class="contador"
+              data-contador
+              ><svg
+                viewBox="0 0 24 24"
+                width="13"
+                height="13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 21V4m0 0h12l-2 4 2 4H4"
+                ></path></svg
+              ><span data-contador-texto></span
+              ><span
+                class="contador-barra"
+                aria-hidden="true"
+                ><span
+                  data-contador-barra
+                ></span></span></a
+            ><button
+              type="button"
+              class="boton-avatar"
+              popovertarget="menu-usuario"
+              aria-label="Menú de tu cuenta"
+            >
+              <img
+                class="avatar"
+                data-avatar-img
+                alt=""
+                width="28"
+                height="28"
+                hidden
+              /><span
+                class="avatar avatar-inicial"
+                data-avatar-inicial
+                aria-hidden="true"
+              ></span>
+            </button>
+            <div
+              class="menu-usuario"
+              id="menu-usuario"
+              popover
+            >
+              <div class="menu-identidad">
+                <span
+                  class="menu-nombre"
+                  data-nombre
+                ></span
+                ><span
+                  class="menu-apodo"
+                  data-apodo
+                ></span>
+              </div>
+              <ul>
+                <li>
+                  <a href="/cuenta" data-perfil
+                    >Mi perfil</a
+                  >
+                </li>
+                <li>
+                  <a href="/cuenta/editar"
+                    >Editar perfil</a
+                  >
+                </li>
+                <li>
+                  <a href="/cuenta">Mi progreso</a>
+                </li>
+                <li data-admin hidden>
+                  <a href="/admin">Admin</a>
+                </li>
+                <li class="separado">
+                  <button
+                    type="button"
+                    class="boton-salir"
+                    data-salir
+                  >
+                    Cerrar sesión
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="boton-menu"
+          popovertarget="menu-principal"
+          aria-label="Abrir menú"
+        >
+          <span></span
+          ><span></span>
+        </button>
+      </div>
+    </header>
+<noscript><style is:inline>.encabezado-cibernetico .bloque-fuera { visibility: visible !important; }</style></noscript>
+<script is:inline src="/js/genesis-v2.js"></script>
+<script is:inline src="/js/sesion.js" defer></script>
 
 <style>
-    .encabezado-cibernetico {
-        position: sticky;
-        top: 0;
-        width: 100%;
-        min-height: 64px;
-        background: rgba(0, 0, 0, 0.82);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-bottom: 1px solid var(--borde-sutil);
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-        z-index: 100;
-        display: flex;
-        align-items: center;
-    }
-    .contenido-encabezado {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        width: 100%;
-        padding-top: 12px;
-        padding-bottom: 12px;
-    }
-    .grupo-marca {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        text-decoration: none;
-        transition: transform 0.2s ease;
-        flex-shrink: 0;
-    }
-    .grupo-marca:hover {
-        transform: translateX(2px);
-    }
-    .logo {
-        border-radius: 4px;
-        object-fit: cover;
-    }
-    .texto-marca {
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 700;
-        font-size: 1rem;
-        color: var(--texto-principal);
-        letter-spacing: -0.5px;
-    }
-    .prompt-terminal {
-        color: var(--acento-terminal);
-    }
-    .etiqueta-version {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.65rem;
-        background: #00ff6615;
-        color: var(--acento-terminal);
-        border: 1px solid var(--acento-terminal);
-        padding: 2px 6px;
-        border-radius: 4px;
-    }
-    .grupo-navegacion {
-        display: flex;
-        align-items: center;
-    }
-    .enlaces-navegacion {
-        display: flex;
-        gap: 24px;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
-    .enlaces-navegacion a {
-        font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        color: var(--texto-secundario);
-        text-decoration: none;
-        font-size: 0.85rem;
-        font-weight: 500;
-        transition: color 0.2s ease, text-shadow 0.2s ease;
-        white-space: nowrap;
-    }
-    .enlaces-navegacion a:hover {
-        color: var(--acento-terminal);
-        text-shadow: 0 0 8px rgba(0, 255, 102, 0.3);
-    }
-    @media (max-width: 680px) {
-        .contenido-encabezado {
-            flex-direction: column;
-            gap: 10px;
-            padding-top: 10px;
-            padding-bottom: 10px;
-        }
-        .grupo-marca {
-            width: 100%;
-            justify-content: center;
-        }
-        .grupo-navegacion {
-            width: 100%;
-            justify-content: center;
-            border-top: 1px solid var(--borde-sutil);
-            padding-top: 8px;
-        }
-        .enlaces-navegacion {
-            width: 100%;
-            justify-content: space-around;
-            gap: 8px;
-        }
-        .enlaces-navegacion a {
-            font-size: 0.8rem;
-        }
-    }
+@keyframes abrir-menu {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.encabezado-cibernetico {
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--borde-sutil);
+  z-index: 100;
+  background: #000000d1;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  position: sticky;
+  top: 0;
+  box-shadow: 0 4px 30px #00000080;
+}
+.contenido-encabezado {
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  display: flex;
+}
+.grupo-marca {
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  transition: transform 0.2s;
+  display: flex;
+}
+.grupo-marca:hover {
+  transform: translate(2px);
+}
+.logo {
+  object-fit: cover;
+  border-radius: 4px;
+}
+.texto-marca {
+  color: var(--texto-principal);
+  letter-spacing: -0.5px;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.prompt-terminal {
+  color: var(--acento-terminal);
+}
+.etiqueta-version {
+  color: var(--acento-terminal);
+  border: 1px solid var(--acento-terminal);
+  background: #00ff6615;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.65rem;
+}
+[data-sesion="cargando"] .bloque-fuera {
+  visibility: hidden;
+}
+[data-sesion="cargando"] .solo-dentro,
+[data-sesion="cargando"] .entrar-movil,
+[data-sesion="fuera"] .solo-dentro,
+[data-sesion="dentro"] .solo-fuera {
+  display: none !important;
+}
+.grupo-navegacion[popover] {
+  color: inherit;
+  background: 0 0;
+  border: 0;
+  align-items: center;
+  margin: 0 0 0 28px;
+  padding: 0;
+  display: flex;
+  position: static;
+  inset: auto;
+  overflow: visible;
+}
+.enlaces-navegacion {
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+.enlaces-navegacion a {
+  color: var(--texto-secundario);
+  white-space: nowrap;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.enlaces-navegacion a:hover,
+.enlaces-navegacion a:focus-visible,
+.enlaces-navegacion a[aria-current="page"] {
+  color: var(--acento-terminal);
+}
+.entrar-movil,
+.indice-menu,
+.boton-menu {
+  display: none;
+}
+.zona-sesion {
+  align-items: center;
+  margin-left: auto;
+  display: flex;
+}
+.bloque-fuera,
+.bloque-dentro {
+  align-items: center;
+  gap: 18px;
+  display: flex;
+}
+.enlace-entrar {
+  color: #e2e8f0;
+  white-space: nowrap;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.enlace-entrar:hover,
+.enlace-entrar[aria-current="page"] {
+  color: #fff;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+.boton-registro {
+  color: #04130d;
+  white-space: nowrap;
+  background: #10b981;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.boton-registro:hover {
+  background: #34d399;
+}
+.contador {
+  color: #c9d1d9;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #ffffff1f;
+  border-radius: 999px;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  margin-right: 4px;
+  padding: 0 12px;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.75rem;
+  text-decoration: none;
+  transition: border-color 0.15s;
+  display: inline-flex;
+  position: relative;
+  overflow: hidden;
+}
+.contador svg {
+  color: var(--acento-terminal);
+}
+.contador:hover {
+  border-color: var(--acento-terminal);
+  color: #fff;
+}
+.contador[data-vacio] {
+  color: var(--acento-terminal);
+  border-color: #10b98173;
+}
+.contador-barra {
+  background: #ffffff0f;
+  height: 2px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+.contador-barra span {
+  background: var(--acento-terminal);
+  width: 0;
+  height: 100%;
+  display: block;
+}
+.boton-avatar {
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  display: inline-flex;
+}
+.avatar {
+  object-fit: cover;
+  border: 1px solid #ffffff26;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+}
+.avatar-inicial {
+  color: #34d399;
+  text-transform: uppercase;
+  background: #0f2a20;
+  justify-content: center;
+  align-items: center;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+}
+.avatar-inicial[hidden] {
+  display: none;
+}
+.boton-avatar:hover .avatar {
+  border-color: #10b981;
+}
+.menu-usuario[popover] {
+  min-width: 220px;
+  color: inherit;
+  background: #0b0f14;
+  border: 1px solid #ffffff1f;
+  border-radius: 8px;
+  margin: 0;
+  padding: 6px;
+  position: fixed;
+  inset: 58px max(20px, 50vw - 580px) auto auto;
+}
+.menu-identidad {
+  border-bottom: 1px solid #ffffff17;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 6px;
+  padding: 10px 10px 12px;
+  display: flex;
+}
+.menu-nombre {
+  color: #fff;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+.menu-apodo {
+  color: #8b949e;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.75rem;
+}
+.menu-usuario ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu-usuario a,
+.boton-salir {
+  color: #c9d1d9;
+  text-align: left;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  border-radius: 4px;
+  width: 100%;
+  padding: 8px 10px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.88rem;
+  text-decoration: none;
+  display: block;
+}
+.menu-usuario a:hover,
+.boton-salir:hover {
+  color: #fff;
+  background: #ffffff0f;
+}
+.separado {
+  border-top: 1px solid #ffffff17;
+  margin-top: 6px;
+  padding-top: 6px;
+}
+.boton-salir {
+  color: #f87171;
+}
+.encabezado-cibernetico a:focus-visible,
+.encabezado-cibernetico button:focus-visible {
+  outline-offset: 3px;
+  outline: 2px solid #10b981;
+}
+@media (width<=680px) {
+  .contador {
+    display: none;
+  }
+  .encabezado-cibernetico {
+    min-height: 56px;
+  }
+  .contenido-encabezado {
+    gap: 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .etiqueta-version,
+  .enlace-entrar {
+    display: none;
+  }
+  .boton-registro {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+  }
+  .bloque-dentro {
+    gap: 12px;
+  }
+  .menu-usuario[popover] {
+    top: 52px;
+    right: 12px;
+  }
+  .boton-menu {
+    border: 1px solid var(--borde-sutil);
+    cursor: pointer;
+    background: 0 0;
+    border-radius: 6px;
+    flex-direction: column;
+    flex-shrink: 0;
+    justify-content: center;
+    gap: 6px;
+    width: 40px;
+    height: 40px;
+    padding: 0 9px;
+    display: inline-flex;
+  }
+  .boton-menu span {
+    background: var(--texto-principal);
+    height: 1.5px;
+    transition: transform 0.25s;
+    display: block;
+  }
+  .boton-menu span:last-child {
+    width: 60%;
+    margin-left: auto;
+  }
+  .grupo-navegacion[popover] {
+    border-bottom: 1px solid var(--borde-sutil);
+    -webkit-backdrop-filter: blur(16px);
+    background: #000000f5;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 16px 20px 28px;
+    display: none;
+    position: fixed;
+    inset: 56px 0 auto;
+  }
+  .grupo-navegacion[popover]:popover-open {
+    animation: 0.22s ease-out abrir-menu;
+    display: block;
+  }
+  .grupo-navegacion::backdrop {
+    background: #00000080;
+  }
+  .entrar-movil {
+    color: #e2e8f0;
+    text-align: center;
+    border: 1px solid #ffffff26;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    padding: 12px 16px;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: block;
+  }
+  .enlaces-navegacion {
+    flex-direction: column;
+    gap: 0;
+  }
+  .enlaces-navegacion li + li {
+    border-top: 1px solid var(--borde-sutil);
+  }
+  .enlaces-navegacion a {
+    letter-spacing: -0.02em;
+    color: var(--texto-principal);
+    align-items: baseline;
+    gap: 14px;
+    padding: 18px 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+    display: flex;
+  }
+  .indice-menu {
+    color: var(--acento-terminal);
+    font-family:
+      JetBrains Mono,
+      monospace;
+    font-size: 0.75rem;
+    font-weight: 400;
+    display: inline;
+  }
+}
+@media (width<=360px) {
+  .texto-marca {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grupo-navegacion[popover]:popover-open {
+    animation: none;
+  }
+  .grupo-marca,
+  .boton-registro {
+    transition: none;
+  }
+}
 </style>

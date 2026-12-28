@@ -3,21 +3,21 @@ import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
 
 const datosNivel = {
     nivel: 6,
-    etiqueta: 'ENUMERACIÓN PROFUNDA',
-    titulo: 'Aguja en el Pajar',
-    subtitulo: 'Automatiza la búsqueda de archivos a través de cientos de subdirectorios anidados.',
-    ticket: '[TICKET #VTX-4201 // BÚSQUEDA EN ÁRBOL]',
+    etiqueta: 'ANÁLISIS DE LOGS',
+    titulo: 'Aguja en el Registro',
+    subtitulo: 'Lee solo el final de un archivo enorme y filtra la línea exacta.',
+    ticket: '[TICKET #VTX-4224 // ANÁLISIS DE LOGS]',
     severidad: 'MEDIA',
-    hashObjetivo: 'df5f781bbe6aabc7a562def7283805252a65148b1e0086caeb241b3fb5694ae1',
-    herramientas: ['find', 'file', 'ls', 'cat'],
+    hashObjetivo: '1e708ef11fc159dd2d1058cd11566a9b5bd8d6795f31c4fc6bc6afd29f868d24',
+    herramientas: ['tail', 'grep', 'wc'],
     enlaces: [
         {
-            texto: '"como buscar archivos en subdirectorios con comando find linux"',
-            url: 'https://www.google.com/search?q=como+buscar+archivos+en+subdirectorios+con+comando+find+linux'
+            texto: '"como ver las ultimas lineas de un archivo con tail"',
+            url: 'https://www.google.com/search?q=como+ver+las+ultimas+lineas+de+un+archivo+con+tail'
         },
         {
-            texto: '"ejecutar comando dentro de find usando parametro -exec"',
-            url: 'https://www.google.com/search?q=ejecutar+comando+dentro+de+find+usando+parametro+-exec'
+            texto: '"como buscar una palabra en un archivo con grep"',
+            url: 'https://www.google.com/search?q=como+buscar+una+palabra+en+un+archivo+con+grep'
         }
     ]
 };
@@ -25,9 +25,9 @@ const datosNivel = {
 
 <ChallengeLayout {...datosNivel}>
     <span slot="contexto">
-        El sistema de almacenamiento temporal ha generado un laberinto de carpetas y subcarpetas automáticas. Revisar cada directorio manualmente con <code class="codigo-linea">cd</code> y <code class="codigo-linea">ls</code> tomaría horas de trabajo improductivo.
+        El auditor dejó una nota al final de un documento de 2000 líneas, y un registro de accesos con miles de entradas casi iguales.
     </span>
     <span slot="objetivo">
-        Conéctate como <code class="codigo-linea">genesis6</code> y realiza un barrido recursivo automatizado sobre todo el árbol de directorios actual hasta localizar el único archivo que contiene la credencial de acceso.
+        Conéctate como <code class="codigo-linea">genesis6</code>, lee la nota del auditor sin recorrer todo el documento y úsala para filtrar el registro.
     </span>
 </ChallengeLayout>

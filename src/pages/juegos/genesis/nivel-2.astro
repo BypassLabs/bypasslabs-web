@@ -5,19 +5,19 @@ const datosNivel = {
     nivel: 2,
     etiqueta: 'ARCHIVOS OCULTOS',
     titulo: 'Rastros Invisibles',
-    subtitulo: 'Identifica artefactos ocultos en el sistema de archivos que no aparecen en listados convencionales.',
-    ticket: '[TICKET #VTX-4118 // PERSISTENCIA OCULTA]',
+    subtitulo: 'Encuentra la configuración que no aparece con un listado normal.',
+    ticket: '[TICKET #VTX-4118 // ARCHIVOS OCULTOS]',
     severidad: 'BAJA',
-    hashObjetivo: 'ade4d4e0b8669b8ccdd3bc6116e77c7e07a490f0e550c5d76cd8dcf5893fba42',
-    herramientas: ['ls', 'cat', 'pwd'],
+    hashObjetivo: 'bf7775f805b433d8ba3699cf8f26be2a1c9129b758c6cb1c0b96ee3aa52e6f09',
+    herramientas: ['ls', 'cat'],
     enlaces: [
         {
-            texto: '"como ver archivos ocultos en linux terminal"',
-            url: 'https://www.google.com/search?q=como+ver+archivos+ocultos+en+linux+terminal'
+            texto: '"como ver archivos ocultos en linux"',
+            url: 'https://www.google.com/search?q=como+ver+archivos+ocultos+en+linux'
         },
         {
-            texto: '"que son los dotfiles o archivos que empiezan con punto en unix"',
-            url: 'https://www.google.com/search?q=que+son+los+dotfiles+o+archivos+que+empiezan+con+punto+en+unix'
+            texto: '"que es un archivo .env"',
+            url: 'https://www.google.com/search?q=que+es+un+archivo+.env'
         }
     ]
 };
@@ -25,9 +25,9 @@ const datosNivel = {
 
 <ChallengeLayout {...datosNivel}>
     <span slot="contexto">
-        Un administrador de sistemas intentó esconder una llave de respaldo dentro de su directorio personal aprovechando la convención de nomenclatura de UNIX que oculta elementos de la vista estándar. A simple vista, el directorio parece completamente vacío.
+        El servicio de autenticación lee su configuración al arrancar, pero en la carpeta solo hay un archivo de texto que dice que no está a la vista.
     </span>
     <span slot="objetivo">
-        Accede a la cuenta <code class="codigo-linea">genesis2</code>, fuerza el listado completo de todos los elementos presentes en el directorio de trabajo (incluyendo los ocultos) y extrae el contenido del archivo encubierto.
+        Accede como <code class="codigo-linea">genesis2</code>, lista todo el contenido de tu carpeta, incluidos los archivos ocultos, y lee la configuración del servicio.
     </span>
 </ChallengeLayout>

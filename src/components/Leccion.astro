@@ -1,0 +1,164 @@
+---
+const { leccion, modulo, nivel, parte } = Astro.props;
+---
+
+{leccion && parte === 'saber' && (
+    <section class="caja-saber">
+        <h3>Lo que necesitas saber</h3>
+        {leccion.saber.map((p: string) => <p set:html={p} />)}
+    </section>
+)}
+
+{leccion && parte === 'pistas' && (
+    <section class="caja-pistas" data-pistas data-modulo={modulo} data-nivel={nivel}>
+        <div class="cabecera-pistas">
+            <h3>Pistas</h3>
+            <span class="estado-pistas" data-estado-pistas>Ábrelas solo si te trabas</span>
+        </div>
+        <ol>
+            {leccion.pistas.map((texto: string, i: number) => (
+                <li class="pista" data-pista={i}>
+                    <button type="button" class="boton-pista">
+                        <span class="numero-pista">Pista {i + 1}</span>
+                        <span class="espera-pista" data-espera>ver pista</span>
+                    </button>
+                    <p class="texto-pista" hidden set:html={texto} />
+                </li>
+            ))}
+        </ol>
+    </section>
+)}
+
+{leccion && parte === 'aprendiste' && (
+    <section class="caja-aprendiste" data-aprendiste hidden>
+        <div class="cabecera-pistas">
+            <h3>Lo que aprendiste</h3>
+            <span class="sello-sin-pistas" data-sin-pistas hidden>Resuelto sin pistas</span>
+        </div>
+        {leccion.aprendiste.map((p: string) => <p set:html={p} />)}
+    </section>
+)}
+
+<style>
+.caja-saber,
+.caja-pistas,
+.caja-aprendiste {
+    background: #0d0d0d;
+    border: 1px solid var(--borde-sutil);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+}
+.caja-saber {
+    border-left: 3px solid rgba(0, 255, 102, 0.45);
+}
+.caja-aprendiste {
+    border-color: rgba(0, 255, 102, 0.35);
+    margin-top: 24px;
+}
+h3 {
+    color: #fff;
+    font-size: 0.95rem;
+    margin: 0 0 10px;
+}
+.caja-saber p,
+.caja-aprendiste p {
+    color: #c9d1d9;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin: 0 0 8px;
+}
+.caja-saber p:last-child,
+.caja-aprendiste p:last-child {
+    margin-bottom: 0;
+}
+section :global(code),
+section :global(kbd) {
+    background: #1a1a1a;
+    color: var(--acento-terminal);
+    border: 1px solid var(--borde-enfocado);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82em;
+}
+section :global(kbd) {
+    color: #e2e8f0;
+}
+.cabecera-pistas {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+.cabecera-pistas h3 {
+    margin: 0;
+}
+.estado-pistas {
+    color: var(--texto-atenuado);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+}
+.caja-pistas ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.boton-pista {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    background: transparent;
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: #c9d1d9;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-align: left;
+}
+.boton-pista:disabled {
+    color: #6b7280;
+    cursor: not-allowed;
+}
+.boton-pista:not(:disabled):hover {
+    border-color: rgba(0, 255, 102, 0.5);
+}
+.boton-pista:focus-visible {
+    outline: 2px solid var(--acento-terminal);
+    outline-offset: 2px;
+}
+.espera-pista {
+    color: #6b7280;
+}
+.pista[data-lista] .espera-pista {
+    color: var(--acento-terminal);
+}
+.pista[data-abierta] .boton-pista {
+    display: none;
+}
+.texto-pista {
+    color: #c9d1d9;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+    padding: 10px 12px;
+    border-left: 2px solid var(--acento-terminal);
+    background: rgba(0, 255, 102, 0.04);
+}
+.sello-sin-pistas {
+    color: var(--acento-terminal);
+    border: 1px solid rgba(0, 255, 102, 0.35);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+}
+</style>

@@ -3,21 +3,21 @@ import ChallengeLayout from '../../../layouts/ChallengeLayout.astro';
 
 const datosNivel = {
     nivel: 14,
-    etiqueta: 'COMPRESIÓN MULTICAPA',
-    titulo: 'Muñeca Rusa',
-    subtitulo: 'Reconstruye binarios desde volcados hexadecimales y descomprime contenedores anidados en distintos formatos.',
-    ticket: '[TICKET #VTX-4499 // DESEMPAQUETADO FORENSE]',
+    etiqueta: 'PERMISOS',
+    titulo: 'Permisos Cero',
+    subtitulo: 'Lee un archivo que es tuyo pero que nadie puede leer.',
+    ticket: '[TICKET #VTX-4458 // PERMISOS]',
     severidad: 'ALTA',
-    hashObjetivo: 'd68ef9224b4e346da100f7e22aa0291e195a84a9139ef5daf152120d3115ff52',
-    herramientas: ['xxd', 'file', 'gzip', 'bzip2', 'tar', 'mktemp'],
+    hashObjetivo: '2b17582fc7f43f749cc318f2a754e02bda393800ca30f48e0bf16b3d179489a7',
+    herramientas: ['ls -l', 'chmod', 'cat'],
     enlaces: [
         {
-            texto: '"como revertir un hexdump a archivo binario con xxd -r en linux"',
-            url: 'https://www.google.com/search?q=como+revertir+un+hexdump+a+archivo+binario+con+xxd+-r+en+linux'
+            texto: '"permisos en linux rwx explicados"',
+            url: 'https://www.google.com/search?q=permisos+en+linux+rwx+explicados'
         },
         {
-            texto: '"descomprimir archivos gzip bzip2 y tar desde la terminal linux"',
-            url: 'https://www.google.com/search?q=descomprimir+archivos+gzip+bzip2+y+tar+desde+la+terminal+linux'
+            texto: '"como usar chmod en linux"',
+            url: 'https://www.google.com/search?q=como+usar+chmod+en+linux'
         }
     ]
 };
@@ -25,9 +25,9 @@ const datosNivel = {
 
 <ChallengeLayout {...datosNivel}>
     <span slot="contexto">
-        El archivo objetivo es un volcado hexadecimal (<code class="codigo-linea">hexdump</code>) de un paquete que fue comprimido repetidas veces alternando algoritmos (<code class="codigo-linea">gzip</code>, <code class="codigo-linea">bzip2</code> y <code class="codigo-linea">tar</code>). Tu directorio personal no tiene permisos de escritura, por lo que deberás trabajar en una carpeta temporal.
+        La caja fuerte es tuya, pero alguien le quitó todos los permisos. Ni siquiera su dueño puede abrirla así.
     </span>
     <span slot="objetivo">
-        Conéctate como <code class="codigo-linea">genesis14</code>, crea un directorio de trabajo en <code class="codigo-linea">/tmp</code>, revierte el volcado hexadecimal a binario e identifica con <code class="codigo-linea">file</code> cada capa de compresión hasta llegar al texto plano final.
+        Conéctate como <code class="codigo-linea">genesis14</code>, revisa los permisos de <code>caja_fuerte.key</code>, devuélvete el permiso de lectura y léela.
     </span>
 </ChallengeLayout>

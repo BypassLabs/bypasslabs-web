@@ -1,0 +1,778 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Tu cuenta | BypassLabs" description="Tu progreso, tu perfil y tus datos en BypassLabs." noindex>
+    <div class="cu">
+      <div id="cu-carga" class="cu-carga" aria-hidden="true">
+        <span class="cu-esq-avatar"></span><span class="cu-esq-titulo"></span
+        ><span class="cu-esq-bloque"></span>
+      </div>
+      <p id="cu-error" class="cu-error" role="alert" hidden></p>
+      <div id="cu-panel" hidden>
+        <header class="cu-cabecera">
+          <div id="cu-avatar" class="cu-avatar" aria-hidden="true"></div>
+          <div>
+            <p class="cu-saludo">Sesión iniciada como</p>
+            <h1 id="cu-nombre"></h1>
+            <p id="cu-apodo" class="cu-apodo"></p>
+          </div>
+        </header>
+        <div class="cu-acciones">
+          <a id="cu-ver" class="cu-btn cu-btn-sec" href="/cuenta"
+            >Ver perfil público</a
+          ><a class="cu-btn cu-btn-sec" href="/cuenta/editar">Editar perfil</a
+          ><span id="cu-privado" class="cu-nota-inline" hidden
+            >Tu perfil es privado: solo tú puedes verlo.</span
+          >
+        </div>
+        <section class="cu-seccion" aria-labelledby="cu-t-progreso">
+          <div class="cu-titulo-fila">
+            <h2 id="cu-t-progreso">Progreso</h2>
+            <p id="cu-resumen" class="cu-resumen"></p>
+          </div>
+          <ol class="cu-modulos">
+            <li data-modulo="genesis" data-total="22">
+              <span class="cu-mod-nombre">Génesis</span
+              ><span class="cu-mod-cifra">0/22</span
+              ><span
+                class="cu-barra"
+                role="progressbar"
+                aria-label="Génesis"
+                aria-valuemin="0"
+                aria-valuemax="22"
+                aria-valuenow="0"
+                ><span></span></span
+              ><a class="cu-mod-seguir" href="/juegos/genesis/nivel-0"
+                >Empezar</a
+              >
+            </li>
+            <li data-modulo="babel" data-total="10">
+              <span class="cu-mod-nombre">Babel</span
+              ><span class="cu-mod-cifra">0/10</span
+              ><span
+                class="cu-barra"
+                role="progressbar"
+                aria-label="Babel"
+                aria-valuemin="0"
+                aria-valuemax="10"
+                aria-valuenow="0"
+                ><span></span></span
+              ><a class="cu-mod-seguir" href="/juegos/babel/nivel-0"
+                >Empezar</a
+              >
+            </li>
+            <li data-modulo="querubin" data-total="10">
+              <span class="cu-mod-nombre">Querubín</span
+              ><span class="cu-mod-cifra">0/10</span
+              ><span
+                class="cu-barra"
+                role="progressbar"
+                aria-label="Querubín"
+                aria-valuemin="0"
+                aria-valuemax="10"
+                aria-valuenow="0"
+                ><span></span></span
+              ><a class="cu-mod-seguir" href="/juegos/querubin/nivel-0"
+                >Empezar</a
+              >
+            </li>
+            <li data-modulo="parabola" data-total="6">
+              <span class="cu-mod-nombre">Parábola</span
+              ><span class="cu-mod-cifra">0/6</span
+              ><span
+                class="cu-barra"
+                role="progressbar"
+                aria-label="Parábola"
+                aria-valuemin="0"
+                aria-valuemax="6"
+                aria-valuenow="0"
+                ><span></span></span
+              ><a class="cu-mod-seguir" href="/juegos/parabola/nivel-0"
+                >Empezar</a
+              >
+            </li>
+            <li data-modulo="lazaro" data-total="6">
+              <span class="cu-mod-nombre">Lázaro</span
+              ><span class="cu-mod-cifra">0/6</span
+              ><span
+                class="cu-barra"
+                role="progressbar"
+                aria-label="Lázaro"
+                aria-valuemin="0"
+                aria-valuemax="6"
+                aria-valuenow="0"
+                ><span></span></span
+              ><a class="cu-mod-seguir" href="/juegos/lazaro/nivel-0"
+                >Empezar</a
+              >
+            </li>
+            <li data-modulo="ezequiel" data-total="5">
+              <span class="cu-mod-nombre">Ezequiel</span
+              ><span class="cu-mod-cifra">0/5</span
+              ><span
+                class="cu-barra"
+                role="progressbar"
+                aria-label="Ezequiel"
+                aria-valuemin="0"
+                aria-valuemax="5"
+                aria-valuenow="0"
+                ><span></span></span
+              ><a class="cu-mod-seguir" href="/juegos/ezequiel/nivel-0"
+                >Empezar</a
+              >
+            </li>
+            <li data-modulo="purgatorio" data-total="4">
+              <span class="cu-mod-nombre">Purgatorio</span
+              ><span class="cu-mod-cifra">0/4</span
+              ><span
+                class="cu-barra"
+                role="progressbar"
+                aria-label="Purgatorio"
+                aria-valuemin="0"
+                aria-valuemax="4"
+                aria-valuenow="0"
+                ><span></span></span
+              ><a class="cu-mod-seguir" href="/juegos/purgatorio/nivel-0"
+                >Empezar</a
+              >
+            </li>
+            <li data-modulo="lucifer" data-total="5">
+              <span class="cu-mod-nombre">Lucifer</span
+              ><span class="cu-mod-cifra">0/5</span
+              ><span
+                class="cu-barra"
+                role="progressbar"
+                aria-label="Lucifer"
+                aria-valuemin="0"
+                aria-valuemax="5"
+                aria-valuenow="0"
+                ><span></span></span
+              ><a class="cu-mod-seguir" href="/juegos/lucifer/nivel-0"
+                >Empezar</a
+              >
+            </li>
+            <li data-modulo="apocalipsis" data-total="4">
+              <span class="cu-mod-nombre">Apocalipsis</span
+              ><span class="cu-mod-cifra">0/4</span
+              ><span
+                class="cu-barra"
+                role="progressbar"
+                aria-label="Apocalipsis"
+                aria-valuemin="0"
+                aria-valuemax="4"
+                aria-valuenow="0"
+                ><span></span></span
+              ><a class="cu-mod-seguir" href="/juegos/apocalipsis/nivel-0"
+                >Empezar</a
+              >
+            </li>
+          </ol>
+        </section>
+        <section
+          id="cu-seguridad"
+          class="cu-seccion"
+          aria-labelledby="cu-t-seguridad"
+          hidden
+        >
+          <h2 id="cu-t-seguridad">Seguridad</h2>
+          <p class="cu-dato-texto">
+            Correo de la cuenta: <span id="cu-email" class="cu-email"></span>
+          </p>
+          <form id="cu-form-clave" class="cu-form" novalidate>
+            <h3 class="cu-dato-titulo">Cambiar contraseña</h3>
+            <input
+              id="cu-usuario"
+              type="email"
+              name="usuario"
+              autocomplete="username"
+              hidden
+            />
+            <p
+              id="cu-clave-general"
+              class="cu-form-error"
+              role="alert"
+              hidden
+            ></p>
+            <p id="cu-clave-ok" class="cu-form-ok" role="status" hidden></p>
+            <div class="cu-campo">
+              <label for="cu-actual">Contraseña actual</label
+              ><input
+                id="cu-actual"
+                name="actual"
+                type="password"
+                autocomplete="current-password"
+                maxlength="128"
+                required
+                aria-describedby="cu-actual-error"
+              />
+              <p id="cu-actual-error" class="cu-campo-error"></p>
+            </div>
+            <div class="cu-campo">
+              <label for="cu-nueva">Contraseña nueva</label
+              ><input
+                id="cu-nueva"
+                name="nueva"
+                type="password"
+                autocomplete="new-password"
+                minlength="10"
+                maxlength="128"
+                required
+                aria-describedby="cu-nueva-ayuda cu-nueva-error"
+              />
+              <p id="cu-nueva-ayuda" class="cu-campo-ayuda">
+                Mínimo 10 caracteres. Se cerrarán las demás sesiones abiertas.
+              </p>
+              <p id="cu-nueva-error" class="cu-campo-error"></p>
+            </div>
+            <div class="cu-campo">
+              <label for="cu-repetir">Repite la contraseña nueva</label
+              ><input
+                id="cu-repetir"
+                name="repetir"
+                type="password"
+                autocomplete="new-password"
+                maxlength="128"
+                required
+                aria-describedby="cu-repetir-error"
+              />
+              <p id="cu-repetir-error" class="cu-campo-error"></p>
+            </div>
+            <div>
+              <button
+                type="submit"
+                class="cu-btn cu-btn-pri"
+                data-enviando="Guardando…"
+              >
+                Cambiar contraseña
+              </button>
+            </div>
+          </form>
+        </section>
+        <section class="cu-seccion" aria-labelledby="cu-t-datos">
+          <h2 id="cu-t-datos">Tus datos</h2>
+          <ul class="cu-datos">
+            <li>
+              <div>
+                <p class="cu-dato-titulo">Exportar</p>
+                <p class="cu-dato-texto">
+                  Un archivo JSON con todo lo que guardamos de ti: perfil,
+                  cuentas vinculadas y cada nivel resuelto con su fecha.
+                </p>
+              </div>
+              <a
+                class="cu-btn cu-btn-sec"
+                href="/api/cuenta/exportar"
+                download
+                >Descargar JSON</a
+              >
+            </li>
+            <li>
+              <div>
+                <p class="cu-dato-titulo">Cerrar sesión</p>
+                <p class="cu-dato-texto">
+                  Cierra la sesión en este navegador. El progreso guardado
+                  aquí no se borra.
+                </p>
+              </div>
+              <button type="button" id="cu-salir" class="cu-btn cu-btn-sec">
+                Cerrar sesión
+              </button>
+            </li>
+            <li>
+              <div>
+                <p class="cu-dato-titulo">Borrar cuenta</p>
+                <p class="cu-dato-texto">
+                  Elimina tu cuenta, tu perfil y el progreso guardado en el
+                  servidor. No se puede deshacer.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="cu-borrar"
+                class="cu-btn cu-btn-peligro"
+              >
+                Borrar cuenta
+              </button>
+            </li>
+          </ul>
+          <p class="cu-nota">
+            Más detalles en la
+            <a href="/privacidad">política de privacidad</a>.
+          </p>
+        </section>
+      </div>
+      <dialog
+        id="cu-dialogo"
+        class="cu-dialogo"
+        aria-labelledby="cu-d-titulo"
+        aria-describedby="cu-d-texto"
+      >
+        <form id="cu-form-borrar" novalidate>
+          <h2 id="cu-d-titulo">Borrar tu cuenta</h2>
+          <p id="cu-d-texto" class="cu-dato-texto">
+            Se eliminan tu perfil, tu foto y todo el progreso guardado en el
+            servidor. Tu apodo quedará libre. Esta acción no se puede
+            deshacer.
+          </p>
+          <label for="cu-confirmar"
+            >Escribe <span id="cu-d-apodo" class="cu-mono"></span> para
+            confirmar</label
+          ><input
+            type="text"
+            id="cu-confirmar"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-describedby="cu-d-error"
+          />
+          <p id="cu-d-error" class="cu-d-error" aria-live="polite"></p>
+          <div class="cu-d-botones">
+            <button
+              type="button"
+              id="cu-d-cancelar"
+              class="cu-btn cu-btn-sec"
+            >
+              Cancelar</button
+            ><button
+              type="submit"
+              id="cu-d-borrar"
+              class="cu-btn cu-btn-peligro"
+              disabled
+            >
+              Borrar definitivamente
+            </button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+</Layout>
+<script is:inline src="/js/formularios.js" defer></script>
+<script is:inline src="/js/cuenta.js" defer></script>
+
+<style is:global>
+.cu {
+  color: #c9d1d9;
+  max-width: 760px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 96px 24px 120px;
+  font-family: Inter, system-ui, sans-serif;
+}
+.cu [hidden] {
+  display: none !important;
+}
+.cu h1 {
+  letter-spacing: -0.035em;
+  color: #fff;
+  overflow-wrap: anywhere;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.cu h2 {
+  letter-spacing: -0.035em;
+  color: #fff;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.cu :focus-visible {
+  outline-offset: 2px;
+  outline: 2px solid #10b981;
+}
+.cu-mono {
+  color: #0f6;
+  font-family:
+    JetBrains Mono,
+    monospace;
+}
+.cu-carga {
+  gap: 16px;
+  display: grid;
+}
+.cu-carga span {
+  background: #ffffff0d;
+  border-radius: 6px;
+  animation: 1.4s ease-in-out infinite cu-pulso;
+  display: block;
+}
+.cu-esq-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50% !important;
+}
+.cu-esq-titulo {
+  width: 60%;
+  height: 44px;
+}
+.cu-esq-bloque {
+  height: 320px;
+  margin-top: 40px;
+}
+@keyframes cu-pulso {
+  50% {
+    opacity: 0.5;
+  }
+}
+.cu-error {
+  color: #f87171;
+}
+.cu-cabecera {
+  align-items: center;
+  gap: 20px;
+  display: flex;
+}
+.cu-avatar {
+  color: #e2e8f0;
+  background: #0b0f14;
+  border: 1px solid #ffffff1f;
+  border-radius: 50%;
+  flex-shrink: 0;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  display: grid;
+  overflow: hidden;
+}
+.cu-avatar img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cu-saludo {
+  color: #8b949e;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+.cu-apodo {
+  color: #0f6;
+  margin-top: 8px;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.92rem;
+}
+.cu-acciones {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 28px;
+  display: flex;
+}
+.cu-nota-inline {
+  color: #8b949e;
+  font-size: 0.85rem;
+}
+.cu-btn {
+  cursor: pointer;
+  white-space: nowrap;
+  background: 0 0;
+  border: 1px solid #0000;
+  border-radius: 6px;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 16px;
+  font:
+    600 0.95rem Inter,
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+  display: inline-flex;
+}
+.cu-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.cu-btn-sec {
+  color: #e2e8f0;
+  border-color: #ffffff26;
+}
+.cu-btn-sec:hover {
+  border-color: #ffffff59;
+}
+.cu-btn-pri {
+  color: #04130d;
+  background: #10b981;
+  border-color: #10b981;
+  padding: 12px 20px;
+}
+.cu-btn-pri:hover:not(:disabled) {
+  background: #34d399;
+  border-color: #34d399;
+}
+.cu-email {
+  color: #e2e8f0;
+  overflow-wrap: anywhere;
+}
+.cu-form {
+  gap: 18px;
+  max-width: 420px;
+  margin-top: 28px;
+  display: grid;
+}
+.cu-form .cu-dato-titulo {
+  margin: 0;
+}
+.cu-campo {
+  gap: 8px;
+  display: grid;
+}
+.cu-campo label {
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.cu-campo input {
+  color: #e2e8f0;
+  background: #0b0f14;
+  border: 1px solid #ffffff1f;
+  border-radius: 6px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  font:
+    400 1rem Inter,
+    system-ui,
+    sans-serif;
+}
+.cu-campo input:focus {
+  border-color: #10b981;
+}
+.cu-campo input[aria-invalid="true"] {
+  border-color: #f87171;
+}
+.cu-campo-ayuda {
+  color: #8b949e;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.cu-campo-error {
+  color: #f87171;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.cu-campo-error:empty {
+  display: none;
+}
+.cu-form-error,
+.cu-form-ok {
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.cu-form-error {
+  color: #fca5a5;
+  background: #f871710f;
+  border-left: 2px solid #f87171;
+}
+.cu-form-ok {
+  color: #c9d1d9;
+  background: #10b9810f;
+  border-left: 2px solid #10b981;
+}
+.cu-btn-peligro {
+  color: #f87171;
+  border-color: #f8717159;
+}
+.cu-btn-peligro:hover:not(:disabled) {
+  background: #f8717114;
+  border-color: #f87171;
+}
+.cu-seccion {
+  border-top: 1px solid #ffffff17;
+  margin-top: 48px;
+  padding-top: 40px;
+}
+.cu-seccion h2 {
+  margin-bottom: 24px;
+}
+.cu-titulo-fila {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 24px;
+  display: flex;
+}
+.cu-titulo-fila h2 {
+  margin: 0;
+}
+.cu-resumen {
+  color: #8b949e;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.85rem;
+}
+.cu-modulos {
+  gap: 18px;
+  list-style: none;
+  display: grid;
+}
+.cu-modulos li {
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 8px 16px;
+  display: grid;
+}
+.cu-mod-nombre {
+  color: #e2e8f0;
+  font-size: 0.98rem;
+}
+.cu-mod-cifra {
+  color: #8b949e;
+  font-family:
+    JetBrains Mono,
+    monospace;
+  font-size: 0.82rem;
+}
+.cu-completo .cu-mod-cifra {
+  color: #10b981;
+}
+.cu-barra {
+  background: #ffffff14;
+  border-radius: 2px;
+  grid-column: 1/-1;
+  height: 3px;
+  overflow: hidden;
+}
+.cu-barra span {
+  background: #10b981;
+  width: 0;
+  height: 100%;
+  display: block;
+}
+.cu-mod-seguir {
+  color: #10b981;
+  grid-column: 1/-1;
+  justify-self: start;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.cu-mod-seguir:hover {
+  color: #34d399;
+  text-decoration: underline;
+}
+.cu-completo .cu-mod-seguir {
+  color: #8b949e;
+}
+.cu-datos {
+  list-style: none;
+}
+.cu-datos li {
+  border-bottom: 1px solid #ffffff0f;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 20px 0;
+  display: flex;
+}
+.cu-datos li:first-child {
+  padding-top: 0;
+}
+.cu-dato-titulo {
+  color: #e2e8f0;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.cu-dato-texto {
+  color: #8b949e;
+  max-width: 480px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.cu-nota {
+  color: #6b7280;
+  margin-top: 24px;
+  font-size: 0.85rem;
+}
+.cu-nota a {
+  color: #9ca3af;
+}
+.cu-dialogo {
+  color: #c9d1d9;
+  background: #0b0f14;
+  border: 1px solid #ffffff1f;
+  border-radius: 8px;
+  width: min(460px, 100% - 32px);
+  margin: auto;
+  padding: 28px 24px 24px;
+}
+.cu-dialogo::backdrop {
+  background: #000000b3;
+}
+.cu-dialogo h2 {
+  margin-bottom: 12px;
+}
+.cu-dialogo label {
+  color: #e2e8f0;
+  margin: 20px 0 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: block;
+}
+.cu-dialogo input {
+  color: #e2e8f0;
+  background: #000;
+  border: 1px solid #ffffff1f;
+  border-radius: 6px;
+  width: 100%;
+  padding: 10px 12px;
+  font:
+    400 1rem JetBrains Mono,
+    monospace;
+}
+.cu-dialogo input:focus {
+  border-color: #f87171;
+}
+.cu-d-error {
+  color: #f87171;
+  min-height: 1.3em;
+  margin-top: 6px;
+  font-size: 0.82rem;
+}
+.cu-d-botones {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+  display: flex;
+}
+@media (width<=600px) {
+  .cu {
+    padding: 64px 20px 80px;
+  }
+  .cu-cabecera {
+    gap: 16px;
+  }
+  .cu-avatar,
+  .cu-esq-avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 1.4rem;
+  }
+  .cu-datos li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cu-seccion {
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cu-carga span {
+    animation: none;
+  }
+  .cu-btn {
+    transition: none;
+  }
+}
+</style>
